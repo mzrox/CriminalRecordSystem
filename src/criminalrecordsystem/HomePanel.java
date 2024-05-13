@@ -1,10 +1,12 @@
 
 package criminalrecordsystem;
+import java.beans.Statement;
 import javax.swing.JOptionPane;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
+import java.sql.ResultSet;
 public class HomePanel extends javax.swing.JFrame {
     private int n = 0;
     private Criminal addCriminal = new Criminal();
@@ -25,6 +27,22 @@ public class HomePanel extends javax.swing.JFrame {
 
         buttonGroup1 = new javax.swing.ButtonGroup();
         Crimirecord = new javax.swing.JPanel();
+        SearchTab = new javax.swing.JTabbedPane();
+        jPanel3 = new javax.swing.JPanel();
+        jLabel22 = new javax.swing.JLabel();
+        searchCnicField = new javax.swing.JTextField();
+        jButton5 = new javax.swing.JButton();
+        jLabel19 = new javax.swing.JLabel();
+        jPanel1 = new javax.swing.JPanel();
+        jLabel20 = new javax.swing.JLabel();
+        jTextField16 = new javax.swing.JTextField();
+        jButton3 = new javax.swing.JButton();
+        jLabel27 = new javax.swing.JLabel();
+        jPanel2 = new javax.swing.JPanel();
+        jLabel21 = new javax.swing.JLabel();
+        searchNameField = new javax.swing.JTextField();
+        jButton4 = new javax.swing.JButton();
+        jLabel23 = new javax.swing.JLabel();
         add = new javax.swing.JButton();
         edit = new javax.swing.JButton();
         search = new javax.swing.JButton();
@@ -72,22 +90,6 @@ public class HomePanel extends javax.swing.JFrame {
         jLabel18 = new javax.swing.JLabel();
         jLabel17 = new javax.swing.JLabel();
         jButton6 = new javax.swing.JButton();
-        SearchTab = new javax.swing.JTabbedPane();
-        jPanel3 = new javax.swing.JPanel();
-        jLabel22 = new javax.swing.JLabel();
-        jTextField18 = new javax.swing.JTextField();
-        jButton5 = new javax.swing.JButton();
-        jLabel19 = new javax.swing.JLabel();
-        jPanel1 = new javax.swing.JPanel();
-        jLabel20 = new javax.swing.JLabel();
-        jTextField16 = new javax.swing.JTextField();
-        jButton3 = new javax.swing.JButton();
-        jLabel27 = new javax.swing.JLabel();
-        jPanel2 = new javax.swing.JPanel();
-        jLabel21 = new javax.swing.JLabel();
-        jTextField17 = new javax.swing.JTextField();
-        jButton4 = new javax.swing.JButton();
-        jLabel23 = new javax.swing.JLabel();
         DeletePanel = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
         jTextField20 = new javax.swing.JTextField();
@@ -109,6 +111,90 @@ public class HomePanel extends javax.swing.JFrame {
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         Crimirecord.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        SearchTab.setBackground(new java.awt.Color(22, 41, 42));
+        SearchTab.setForeground(new java.awt.Color(170, 171, 171));
+        SearchTab.setFont(new java.awt.Font("SimSun", 1, 12)); // NOI18N
+
+        jPanel3.setBackground(new java.awt.Color(22, 41, 42));
+        jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel22.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel22.setText("Enter Criminal's CNIC:");
+        jPanel3.add(jLabel22, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 60, 150, 20));
+        jPanel3.add(searchCnicField, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 60, 120, 20));
+
+        jButton5.setBackground(new java.awt.Color(22, 41, 42));
+        jButton5.setForeground(new java.awt.Color(170, 171, 171));
+        jButton5.setText("SEARCH");
+        jButton5.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton5ActionPerformed(evt);
+            }
+        });
+        jPanel3.add(jButton5, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 60, 80, 20));
+
+        jLabel19.setFont(new java.awt.Font("SimSun", 1, 24)); // NOI18N
+        jLabel19.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel19.setText("Search Record");
+        jPanel3.add(jLabel19, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 10, -1, -1));
+
+        SearchTab.addTab("BY CNIC", jPanel3);
+
+        jPanel1.setBackground(new java.awt.Color(22, 41, 42));
+        jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel20.setBackground(new java.awt.Color(153, 153, 153));
+        jLabel20.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel20.setText("Enter the Criminal ID:");
+        jPanel1.add(jLabel20, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 60, 130, 20));
+        jPanel1.add(jTextField16, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 60, 120, 20));
+
+        jButton3.setBackground(new java.awt.Color(22, 41, 42));
+        jButton3.setForeground(new java.awt.Color(170, 171, 171));
+        jButton3.setText("SEARCH");
+        jPanel1.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 60, -1, -1));
+
+        jLabel27.setFont(new java.awt.Font("SimSun", 1, 24)); // NOI18N
+        jLabel27.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel27.setText("Search Record");
+        jPanel1.add(jLabel27, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 10, -1, -1));
+
+        SearchTab.addTab("BY ID", jPanel1);
+
+        jPanel2.setBackground(new java.awt.Color(22, 41, 42));
+        jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel21.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel21.setText("Enter Criminal name:");
+        jPanel2.add(jLabel21, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 60, 130, 20));
+
+        searchNameField.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                searchNameFieldActionPerformed(evt);
+            }
+        });
+        jPanel2.add(searchNameField, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 60, 120, 20));
+
+        jButton4.setBackground(new java.awt.Color(22, 41, 42));
+        jButton4.setForeground(new java.awt.Color(170, 171, 171));
+        jButton4.setText("SEARCH");
+        jButton4.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton4ActionPerformed(evt);
+            }
+        });
+        jPanel2.add(jButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 60, -1, -1));
+
+        jLabel23.setFont(new java.awt.Font("SimSun", 1, 24)); // NOI18N
+        jLabel23.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel23.setText("Search Record");
+        jPanel2.add(jLabel23, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 10, -1, -1));
+
+        SearchTab.addTab("BY NAME", jPanel2);
+
+        Crimirecord.add(SearchTab, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 130, 710, 400));
+        SearchTab.getAccessibleContext().setAccessibleName("");
 
         add.setBackground(new java.awt.Color(22, 41, 42));
         add.setFont(new java.awt.Font("SimSun", 0, 14)); // NOI18N
@@ -377,80 +463,6 @@ public class HomePanel extends javax.swing.JFrame {
 
         Crimirecord.add(EditPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 130, 710, 400));
 
-        SearchTab.setBackground(new java.awt.Color(22, 41, 42));
-        SearchTab.setForeground(new java.awt.Color(170, 171, 171));
-        SearchTab.setFont(new java.awt.Font("SimSun", 1, 12)); // NOI18N
-
-        jPanel3.setBackground(new java.awt.Color(22, 41, 42));
-        jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        jLabel22.setForeground(new java.awt.Color(170, 171, 171));
-        jLabel22.setText("Enter Criminal's CNIC:");
-        jPanel3.add(jLabel22, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 60, 150, 20));
-        jPanel3.add(jTextField18, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 60, 120, 20));
-
-        jButton5.setBackground(new java.awt.Color(22, 41, 42));
-        jButton5.setForeground(new java.awt.Color(170, 171, 171));
-        jButton5.setText("SEARCH");
-        jPanel3.add(jButton5, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 60, 80, 20));
-
-        jLabel19.setFont(new java.awt.Font("SimSun", 1, 24)); // NOI18N
-        jLabel19.setForeground(new java.awt.Color(170, 171, 171));
-        jLabel19.setText("Search Record");
-        jPanel3.add(jLabel19, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 10, -1, -1));
-
-        SearchTab.addTab("BY CNIC", jPanel3);
-
-        jPanel1.setBackground(new java.awt.Color(22, 41, 42));
-        jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        jLabel20.setBackground(new java.awt.Color(153, 153, 153));
-        jLabel20.setForeground(new java.awt.Color(170, 171, 171));
-        jLabel20.setText("Enter the Criminal ID:");
-        jPanel1.add(jLabel20, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 60, 130, 20));
-        jPanel1.add(jTextField16, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 60, 120, 20));
-
-        jButton3.setBackground(new java.awt.Color(22, 41, 42));
-        jButton3.setForeground(new java.awt.Color(170, 171, 171));
-        jButton3.setText("SEARCH");
-        jPanel1.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 60, -1, -1));
-
-        jLabel27.setFont(new java.awt.Font("SimSun", 1, 24)); // NOI18N
-        jLabel27.setForeground(new java.awt.Color(170, 171, 171));
-        jLabel27.setText("Search Record");
-        jPanel1.add(jLabel27, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 10, -1, -1));
-
-        SearchTab.addTab("BY ID", jPanel1);
-
-        jPanel2.setBackground(new java.awt.Color(22, 41, 42));
-        jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        jLabel21.setForeground(new java.awt.Color(170, 171, 171));
-        jLabel21.setText("Enter Criminal name:");
-        jPanel2.add(jLabel21, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 60, 130, 20));
-
-        jTextField17.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jTextField17ActionPerformed(evt);
-            }
-        });
-        jPanel2.add(jTextField17, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 60, 120, 20));
-
-        jButton4.setBackground(new java.awt.Color(22, 41, 42));
-        jButton4.setForeground(new java.awt.Color(170, 171, 171));
-        jButton4.setText("SEARCH");
-        jPanel2.add(jButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 60, -1, -1));
-
-        jLabel23.setFont(new java.awt.Font("SimSun", 1, 24)); // NOI18N
-        jLabel23.setForeground(new java.awt.Color(170, 171, 171));
-        jLabel23.setText("Search Record");
-        jPanel2.add(jLabel23, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 10, -1, -1));
-
-        SearchTab.addTab("BY NAME", jPanel2);
-
-        Crimirecord.add(SearchTab, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 130, 710, 400));
-        SearchTab.getAccessibleContext().setAccessibleName("");
-
         DeletePanel.setBackground(new java.awt.Color(22, 41, 42));
         DeletePanel.setForeground(new java.awt.Color(170, 171, 171));
         DeletePanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -602,6 +614,7 @@ public class HomePanel extends javax.swing.JFrame {
        addRecord.setVisible(false);
        DeletePanel.setVisible(false);
        SearchTab.setVisible(true);     
+       
     }//GEN-LAST:event_searchActionPerformed
 
     private void hearingActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_hearingActionPerformed
@@ -704,7 +717,7 @@ public class HomePanel extends javax.swing.JFrame {
             cnicField.setText("");
             maleRadioButton.setSelected(false);
             femaleRadioButton.setSelected(false);
-
+           // displaySavedData(conn);
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(this, "Error saving data: " + e.getMessage(), "Database Error", JOptionPane.ERROR_MESSAGE);
         } finally {
@@ -769,10 +782,86 @@ public class HomePanel extends javax.swing.JFrame {
         addCriminal = null;
         addI = 0;
     }//GEN-LAST:event_SaveActionPerformed
+private void displaySavedData(Connection conn, String cnic) {
+    try {
+        // SQL query to fetch criminal and charges data based on CNIC
+        String sql = "SELECT * FROM criminal c INNER JOIN charges ch ON c.cnic = ch.Ccnic WHERE c.cnic = ?";
 
-    private void jTextField17ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField17ActionPerformed
+        PreparedStatement pstmt = conn.prepareStatement(sql);
+        pstmt.setString(1, cnic); // Set the CNIC parameter
+
+        ResultSet rs = pstmt.executeQuery();
+
+        // Print column headers
+        System.out.println("Name\tDOB\tAddress\tCNIC\tGender\tOffense\tOffense Date\tOffense Location\tPenalty");
+
+        // Iterate through the result set and print each row
+        while (rs.next()) {
+            String name = rs.getString("name");
+            String dob = rs.getString("dob");
+            String address = rs.getString("address");
+            String gender = rs.getString("gender");
+            String offense = rs.getString("offense");
+            String offenseDate = rs.getString("offenseDate");
+            String offenseLocation = rs.getString("offenseLocation");
+            String penalty = rs.getString("penalty");
+
+            // Print the data for each row
+            System.out.println(name + "\t" + dob + "\t" + address + "\t" + cnic + "\t" +
+                               gender + "\t" + offense + "\t" + offenseDate + "\t" +
+                               offenseLocation + "\t" + penalty);
+        }
+
+        // Close ResultSet and PreparedStatement
+        rs.close();
+        pstmt.close();
+
+    } catch (SQLException e) {
+        System.err.println("Error fetching data: " + e.getMessage());
+    }
+}
+private void displaySavedDataName(Connection conn, String n) {
+    try {
+        // SQL query to fetch criminal and charges data based on CNIC
+        String sql = "SELECT * FROM criminal c INNER JOIN charges ch ON c.cnic = ch.Ccnic WHERE c.name = ?";
+
+        PreparedStatement pstmt = conn.prepareStatement(sql);
+        pstmt.setString(1, n); // Set the CNIC parameter
+
+        ResultSet rs = pstmt.executeQuery();
+
+        // Print column headers
+        System.out.println("Name\t\tDOB\t\tAddress\t\tCNIC\t\tGender\t\tOffense\t\tOffense Date\t\tOffense Location\t\tPenalty");
+
+        // Iterate through the result set and print each row
+        while (rs.next()) {
+            String cnic = rs.getString("Cnic");
+            String dob = rs.getString("dob");
+            String address = rs.getString("address");
+            String gender = rs.getString("gender");
+            String offense = rs.getString("offense");
+            String offenseDate = rs.getString("offenseDate");
+            String offenseLocation = rs.getString("offenseLocation");
+            String penalty = rs.getString("penalty");
+
+            // Print the data for each row
+            System.out.println(n + "\t" + dob + "\t" + address + "\t" + cnic + "\t" +
+                               gender + "\t" + offense + "\t" + offenseDate + "\t" +
+                               offenseLocation + "\t" + penalty);
+        }
+
+        // Close ResultSet and PreparedStatement
+        rs.close();
+        pstmt.close();
+
+    } catch (SQLException e) {
+        System.err.println("Error fetching data: " + e.getMessage());
+    }
+}
+
+    private void searchNameFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchNameFieldActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField17ActionPerformed
+    }//GEN-LAST:event_searchNameFieldActionPerformed
 
     private void chargesAddButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chargesAddButtonActionPerformed
         
@@ -816,6 +905,74 @@ public class HomePanel extends javax.swing.JFrame {
     private void femaleRadioButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_femaleRadioButtonActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_femaleRadioButtonActionPerformed
+
+    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
+          
+    String cnic = searchCnicField.getText().trim(); // Assuming cnicField is a JTextField for CNIC input
+
+    if (cnic.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Please enter a CNIC to search.", "Error", JOptionPane.ERROR_MESSAGE);
+        return;
+    }
+
+    Connection conn = null;
+    try {
+        // Establish database connection
+        String url = "jdbc:mysql://localhost:3306/mysql";
+        String user = "root";
+        String password = "1234";
+        conn = DriverManager.getConnection(url, user, password);
+
+        // Call displaySavedData method with the provided CNIC
+        displaySavedData(conn, cnic);
+
+    } catch (SQLException e) {
+        JOptionPane.showMessageDialog(this, "Error connecting to database: " + e.getMessage(), "Database Error", JOptionPane.ERROR_MESSAGE);
+    } finally {
+        // Close the database connection
+        if (conn != null) {
+            try {
+                conn.close();
+            } catch (SQLException e) {
+                System.err.println("Error closing connection: " + e.getMessage());
+            }
+        }
+    }
+    }//GEN-LAST:event_jButton5ActionPerformed
+
+    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+                 String name = searchNameField.getText().trim(); // Assuming cnicField is a JTextField for CNIC input
+
+    if (name.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Please enter a CNIC to search.", "Error", JOptionPane.ERROR_MESSAGE);
+        return;
+    }
+
+    Connection conn = null;
+    try {
+        // Establish database connection
+        String url = "jdbc:mysql://localhost:3306/mysql";
+        String user = "root";
+        String password = "1234";
+        conn = DriverManager.getConnection(url, user, password);
+
+        // Call displaySavedData method with the provided CNIC
+        displaySavedDataName(conn, name);
+
+    } catch (SQLException e) {
+        JOptionPane.showMessageDialog(this, "Error connecting to database: " + e.getMessage(), "Database Error", JOptionPane.ERROR_MESSAGE);
+    } finally {
+        // Close the database connection
+        if (conn != null) {
+            try {
+                conn.close();
+            } catch (SQLException e) {
+                System.err.println("Error closing connection: " + e.getMessage());
+            }
+        }
+    }
+    
+    }//GEN-LAST:event_jButton4ActionPerformed
 
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
@@ -920,14 +1077,14 @@ public class HomePanel extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JTextField jTextField16;
-    private javax.swing.JTextField jTextField17;
-    private javax.swing.JTextField jTextField18;
     private javax.swing.JTextField jTextField20;
     private javax.swing.JTextField jTextField8;
     private javax.swing.JTextField jTextField9;
     private javax.swing.JToggleButton jToggleButton1;
     private javax.swing.JRadioButton maleRadioButton;
     private javax.swing.JButton search;
+    private javax.swing.JTextField searchCnicField;
+    private javax.swing.JTextField searchNameField;
     private javax.swing.JButton setting;
     private javax.swing.JButton visitor;
     // End of variables declaration//GEN-END:variables
