@@ -669,7 +669,10 @@ public class HomePanel extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void SaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SaveActionPerformed
+        System.out.println("HELLO");
+            
         String name = fullNameField.getText();
+       
         String dob = DOBField.getText();
         String address = addressField.getText();
         String cnic = cnicField.getText();
