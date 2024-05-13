@@ -30,17 +30,17 @@ public class HomePanel extends javax.swing.JFrame {
         search = new javax.swing.JButton();
         delete = new javax.swing.JButton();
         jToggleButton1 = new javax.swing.JToggleButton();
-        addRecord = new javax.swing.JPanel();
         chargesFrame = new javax.swing.JInternalFrame();
         jLabel5 = new javax.swing.JLabel();
         jLabel8 = new javax.swing.JLabel();
         jLabel9 = new javax.swing.JLabel();
         jLabel16 = new javax.swing.JLabel();
         PenaltyField = new javax.swing.JTextField();
-        OffenseField = new javax.swing.JTextField();
         OffenseDateField = new javax.swing.JTextField();
         OffenseLocationField = new javax.swing.JTextField();
         chargesAddNewButton = new javax.swing.JButton();
+        OffenseField = new javax.swing.JComboBox<>();
+        addRecord = new javax.swing.JPanel();
         chargesAddButton = new javax.swing.JButton();
         jLabel25 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
@@ -49,6 +49,7 @@ public class HomePanel extends javax.swing.JFrame {
         fullNameField = new javax.swing.JTextField();
         DOBField = new javax.swing.JTextField();
         jLabel24 = new javax.swing.JLabel();
+        cnicField1 = new javax.swing.JTextField();
         cnicField = new javax.swing.JTextField();
         jLabel30 = new javax.swing.JLabel();
         addressField = new javax.swing.JTextField();
@@ -56,23 +57,21 @@ public class HomePanel extends javax.swing.JFrame {
         maleRadioButton = new javax.swing.JRadioButton();
         femaleRadioButton = new javax.swing.JRadioButton();
         jLabel10 = new javax.swing.JLabel();
-        EditPanel = new javax.swing.JPanel();
-        jLabel11 = new javax.swing.JLabel();
         jLabel12 = new javax.swing.JLabel();
         jLabel13 = new javax.swing.JLabel();
+        cnicField2 = new javax.swing.JTextField();
         jLabel14 = new javax.swing.JLabel();
-        jLabel15 = new javax.swing.JLabel();
+        jComboBox2 = new javax.swing.JComboBox<>();
+        EditPanel = new javax.swing.JPanel();
+        jLabel11 = new javax.swing.JLabel();
         jTextField8 = new javax.swing.JTextField();
         jTextField9 = new javax.swing.JTextField();
-        jTextField10 = new javax.swing.JTextField();
-        jTextField11 = new javax.swing.JTextField();
-        jTextField12 = new javax.swing.JTextField();
-        jTextField13 = new javax.swing.JTextField();
         jButton2 = new javax.swing.JButton();
-        jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jComboBox1 = new javax.swing.JComboBox<>();
         jLabel18 = new javax.swing.JLabel();
+        jLabel17 = new javax.swing.JLabel();
+        jButton6 = new javax.swing.JButton();
         SearchTab = new javax.swing.JTabbedPane();
         jPanel3 = new javax.swing.JPanel();
         jLabel22 = new javax.swing.JLabel();
@@ -165,9 +164,6 @@ public class HomePanel extends javax.swing.JFrame {
         });
         Crimirecord.add(jToggleButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 70, 20));
 
-        addRecord.setBackground(new java.awt.Color(22, 41, 42));
-        addRecord.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
         chargesFrame.setBackground(new java.awt.Color(24, 41, 42));
         chargesFrame.setClosable(true);
         chargesFrame.setCursor(new java.awt.Cursor(java.awt.Cursor.SE_RESIZE_CURSOR));
@@ -185,16 +181,9 @@ public class HomePanel extends javax.swing.JFrame {
 
         jLabel16.setText("Offense Location");
         chargesFrame.getContentPane().add(jLabel16, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 110, 90, -1));
-        chargesFrame.getContentPane().add(PenaltyField, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 140, 120, -1));
-
-        OffenseField.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                OffenseFieldActionPerformed(evt);
-            }
-        });
-        chargesFrame.getContentPane().add(OffenseField, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 50, 120, -1));
-        chargesFrame.getContentPane().add(OffenseDateField, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 80, 120, -1));
-        chargesFrame.getContentPane().add(OffenseLocationField, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 110, 120, -1));
+        chargesFrame.getContentPane().add(PenaltyField, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 140, 160, -1));
+        chargesFrame.getContentPane().add(OffenseDateField, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 80, 160, -1));
+        chargesFrame.getContentPane().add(OffenseLocationField, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 110, 160, -1));
 
         chargesAddNewButton.setText("Submit");
         chargesAddNewButton.addActionListener(new java.awt.event.ActionListener() {
@@ -204,7 +193,13 @@ public class HomePanel extends javax.swing.JFrame {
         });
         chargesFrame.getContentPane().add(chargesAddNewButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 190, -1, -1));
 
-        addRecord.add(chargesFrame, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 40, 420, 310));
+        OffenseField.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Homicide", "Assault", "Robbery", "Sexual Assault", "Kidnapping", "Burglary Theft", "Motor Vehicle Theft", "Arson", "Vandalism", "Fraud", "Embezzlement", "Identity Theft", "Money Laundering", "Counterfeiting", "Drug Possession", "Drug Trafficking", "Drug Manufacturing", "Possession of Drug Paraphernalia", "Weapons Offenses", "Illegal Possession of Firearms", "Possession of Weapons", "Unlawful Discharge of a Firearm", "Sex Offenses", "Rape", "Sexual Assault", "Sexual Abuse", "Indecent Exposure", "Traffic Violations", "Reckless Driving", "Driving Under the Influence (DUI)", "Hit and Run", "Insider Trading", "Tax Evasion", "Ponzi Schemes", "Corporate Fraud", "Hacking", "Phishing", "Cyberstalking", "Identity Theft (Online)", "Domestic Violence", "Spousal Abuse", "Child Abuse", "Elder Abuse", "Public Order Offenses", "Disorderly Conduct", "Public Intoxication", "Trespassing", "Illegal Dumping", "Pollution Violations", "Wildlife Trafficking" }));
+        chargesFrame.getContentPane().add(OffenseField, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 50, 160, -1));
+
+        Crimirecord.add(chargesFrame, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 420, 310));
+
+        addRecord.setBackground(new java.awt.Color(22, 41, 42));
+        addRecord.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         chargesAddButton.setBackground(new java.awt.Color(22, 41, 42));
         chargesAddButton.setFont(new java.awt.Font("SimSun", 0, 14)); // NOI18N
@@ -215,7 +210,7 @@ public class HomePanel extends javax.swing.JFrame {
                 chargesAddButtonActionPerformed(evt);
             }
         });
-        addRecord.add(chargesAddButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 240, 150, 30));
+        addRecord.add(chargesAddButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 190, 150, 30));
 
         jLabel25.setFont(new java.awt.Font("SimSun", 1, 24)); // NOI18N
         jLabel25.setForeground(new java.awt.Color(170, 171, 171));
@@ -225,17 +220,17 @@ public class HomePanel extends javax.swing.JFrame {
         jLabel4.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(153, 153, 153));
         jLabel4.setText("Full name");
-        addRecord.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 100, -1, -1));
+        addRecord.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 90, -1, -1));
 
         jLabel6.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(153, 153, 153));
         jLabel6.setText("DateOfBirth");
-        addRecord.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 100, -1, -1));
+        addRecord.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 90, -1, -1));
 
         jLabel7.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(170, 171, 171));
         jLabel7.setText("Address");
-        addRecord.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 170, -1, -1));
+        addRecord.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 140, -1, -1));
 
         fullNameField.setBackground(new java.awt.Color(204, 204, 204));
         fullNameField.addActionListener(new java.awt.event.ActionListener() {
@@ -243,26 +238,29 @@ public class HomePanel extends javax.swing.JFrame {
                 fullNameFieldActionPerformed(evt);
             }
         });
-        addRecord.add(fullNameField, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 100, 150, 30));
+        addRecord.add(fullNameField, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 90, 150, 30));
 
         DOBField.setBackground(new java.awt.Color(204, 204, 204));
-        addRecord.add(DOBField, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 100, 150, 30));
+        addRecord.add(DOBField, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 90, 150, 30));
 
         jLabel24.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
         jLabel24.setForeground(new java.awt.Color(153, 153, 153));
         jLabel24.setText("Gender");
-        addRecord.add(jLabel24, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 170, -1, -1));
+        addRecord.add(jLabel24, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 140, -1, -1));
+
+        cnicField1.setBackground(new java.awt.Color(204, 204, 204));
+        addRecord.add(cnicField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 240, 150, 30));
 
         cnicField.setBackground(new java.awt.Color(204, 204, 204));
-        addRecord.add(cnicField, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 240, 150, 30));
+        addRecord.add(cnicField, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 190, 150, 30));
 
         jLabel30.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
         jLabel30.setForeground(new java.awt.Color(153, 153, 153));
         jLabel30.setText("Charges");
-        addRecord.add(jLabel30, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 240, -1, -1));
+        addRecord.add(jLabel30, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 190, -1, -1));
 
         addressField.setBackground(new java.awt.Color(204, 204, 204));
-        addRecord.add(addressField, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 170, 150, 30));
+        addRecord.add(addressField, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 140, 150, 30));
 
         Save.setBackground(new java.awt.Color(75, 75, 75));
         Save.setForeground(new java.awt.Color(170, 171, 171));
@@ -278,18 +276,45 @@ public class HomePanel extends javax.swing.JFrame {
         maleRadioButton.setFont(new java.awt.Font("SimSun", 0, 12)); // NOI18N
         maleRadioButton.setForeground(new java.awt.Color(170, 171, 171));
         maleRadioButton.setText("Male");
-        addRecord.add(maleRadioButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 170, -1, -1));
+        addRecord.add(maleRadioButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 150, -1, -1));
 
         buttonGroup1.add(femaleRadioButton);
         femaleRadioButton.setFont(new java.awt.Font("SimSun", 0, 12)); // NOI18N
         femaleRadioButton.setForeground(new java.awt.Color(170, 171, 171));
         femaleRadioButton.setText("Female");
-        addRecord.add(femaleRadioButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 170, -1, -1));
+        femaleRadioButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                femaleRadioButtonActionPerformed(evt);
+            }
+        });
+        addRecord.add(femaleRadioButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 150, -1, -1));
 
         jLabel10.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
         jLabel10.setForeground(new java.awt.Color(153, 153, 153));
-        jLabel10.setText("CNIC");
-        addRecord.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 240, -1, -1));
+        jLabel10.setText("Date(Start)");
+        addRecord.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 240, -1, -1));
+
+        jLabel12.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel12.setForeground(new java.awt.Color(153, 153, 153));
+        jLabel12.setText("CNIC");
+        addRecord.add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 190, -1, -1));
+
+        jLabel13.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel13.setForeground(new java.awt.Color(153, 153, 153));
+        jLabel13.setText("JAIL");
+        addRecord.add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 300, -1, -1));
+
+        cnicField2.setBackground(new java.awt.Color(204, 204, 204));
+        addRecord.add(cnicField2, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 240, 150, 30));
+
+        jLabel14.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel14.setForeground(new java.awt.Color(153, 153, 153));
+        jLabel14.setText("Date(End)");
+        addRecord.add(jLabel14, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 240, -1, -1));
+
+        jComboBox2.setBackground(new java.awt.Color(170, 171, 171));
+        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        addRecord.add(jComboBox2, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 290, 150, 30));
 
         Crimirecord.add(addRecord, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 130, 710, 400));
 
@@ -299,27 +324,7 @@ public class HomePanel extends javax.swing.JFrame {
         jLabel11.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
         jLabel11.setForeground(new java.awt.Color(170, 171, 171));
         jLabel11.setText("First Name");
-        EditPanel.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 120, 100, -1));
-
-        jLabel12.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
-        jLabel12.setForeground(new java.awt.Color(170, 171, 171));
-        jLabel12.setText("Last Name");
-        EditPanel.add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 120, 90, -1));
-
-        jLabel13.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
-        jLabel13.setForeground(new java.awt.Color(170, 171, 171));
-        jLabel13.setText("DOB");
-        EditPanel.add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 170, 190, -1));
-
-        jLabel14.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
-        jLabel14.setForeground(new java.awt.Color(170, 171, 171));
-        jLabel14.setText("State/Country");
-        EditPanel.add(jLabel14, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 170, 180, 20));
-
-        jLabel15.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
-        jLabel15.setForeground(new java.awt.Color(170, 171, 171));
-        jLabel15.setText("Charges");
-        EditPanel.add(jLabel15, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 220, 150, -1));
+        EditPanel.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 140, 120, -1));
 
         jTextField8.setBackground(new java.awt.Color(204, 204, 204));
         jTextField8.addActionListener(new java.awt.event.ActionListener() {
@@ -327,7 +332,7 @@ public class HomePanel extends javax.swing.JFrame {
                 jTextField8ActionPerformed(evt);
             }
         });
-        EditPanel.add(jTextField8, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 120, 170, -1));
+        EditPanel.add(jTextField8, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 140, 160, -1));
 
         jTextField9.setBackground(new java.awt.Color(204, 204, 204));
         jTextField9.addActionListener(new java.awt.event.ActionListener() {
@@ -335,39 +340,17 @@ public class HomePanel extends javax.swing.JFrame {
                 jTextField9ActionPerformed(evt);
             }
         });
-        EditPanel.add(jTextField9, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 270, 170, -1));
-
-        jTextField10.setBackground(new java.awt.Color(204, 204, 204));
-        EditPanel.add(jTextField10, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 170, 170, -1));
-
-        jTextField11.setBackground(new java.awt.Color(204, 204, 204));
-        EditPanel.add(jTextField11, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 120, 170, -1));
-
-        jTextField12.setBackground(new java.awt.Color(204, 204, 204));
-        EditPanel.add(jTextField12, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 170, 170, -1));
-
-        jTextField13.setBackground(new java.awt.Color(204, 204, 204));
-        jTextField13.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jTextField13ActionPerformed(evt);
-            }
-        });
-        EditPanel.add(jTextField13, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 220, 170, -1));
+        EditPanel.add(jTextField9, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 250, 160, -1));
 
         jButton2.setBackground(new java.awt.Color(22, 41, 42));
         jButton2.setForeground(new java.awt.Color(170, 171, 171));
         jButton2.setText("Save");
         EditPanel.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 410, -1, -1));
 
-        jLabel1.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(170, 171, 171));
-        jLabel1.setText("Relief");
-        EditPanel.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 270, 60, -1));
-
         jLabel2.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(170, 171, 171));
         jLabel2.setText("Behaviour");
-        EditPanel.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 330, -1, -1));
+        EditPanel.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 200, -1, -1));
 
         jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Best", "Good", "Moderate", "Bad" }));
         jComboBox1.addActionListener(new java.awt.event.ActionListener() {
@@ -375,12 +358,22 @@ public class HomePanel extends javax.swing.JFrame {
                 jComboBox1ActionPerformed(evt);
             }
         });
-        EditPanel.add(jComboBox1, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 330, -1, -1));
+        EditPanel.add(jComboBox1, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 200, 160, -1));
 
         jLabel18.setFont(new java.awt.Font("SimSun", 1, 24)); // NOI18N
         jLabel18.setForeground(new java.awt.Color(170, 171, 171));
         jLabel18.setText("Edit Record");
         EditPanel.add(jLabel18, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 40, 200, -1));
+
+        jLabel17.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel17.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel17.setText("Relief");
+        EditPanel.add(jLabel17, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 250, 90, -1));
+
+        jButton6.setBackground(new java.awt.Color(22, 41, 42));
+        jButton6.setForeground(new java.awt.Color(170, 171, 171));
+        jButton6.setText("Save");
+        EditPanel.add(jButton6, new org.netbeans.lib.awtextra.AbsoluteConstraints(560, 340, -1, -1));
 
         Crimirecord.add(EditPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 130, 710, 400));
 
@@ -640,26 +633,10 @@ public class HomePanel extends javax.swing.JFrame {
         Menu.setVisible(true);
     }//GEN-LAST:event_jToggleButton1ActionPerformed
 
-    private void jTextField8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField8ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField8ActionPerformed
-
-    private void jTextField13ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField13ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField13ActionPerformed
-
-    private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jComboBox1ActionPerformed
-
     private void editActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_editActionPerformed
         addRecord.setVisible(false);
         EditPanel.setVisible(true);
     }//GEN-LAST:event_editActionPerformed
-
-    private void jTextField9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField9ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField9ActionPerformed
 
     private void jTextField20ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField20ActionPerformed
         // TODO add your handling code here:
@@ -803,17 +780,13 @@ public class HomePanel extends javax.swing.JFrame {
         
     }//GEN-LAST:event_chargesAddButtonActionPerformed
 
-    private void OffenseFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_OffenseFieldActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_OffenseFieldActionPerformed
-
     private void chargesAddNewButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chargesAddNewButtonActionPerformed
         
-        if(OffenseField.getText().equals("") || OffenseDateField.getText().equals("") || OffenseLocationField.getText().equals("") || PenaltyField.getText().equals("")){
+        if(OffenseField.getSelectedItem().equals("") || OffenseDateField.getText().equals("") || OffenseLocationField.getText().equals("") || PenaltyField.getText().equals("")){
             JOptionPane.showMessageDialog(this, "Fill all the input Fields");
             return;
         }
-        addCriminal.charge[addI].Offense = OffenseField.getText();
+        addCriminal.charge[addI].Offense = (String) OffenseField.getSelectedItem();
         addCriminal.charge[addI].OffenseDate = OffenseDateField.getText();
         addCriminal.charge[addI].OffenseLocation = OffenseLocationField.getText();
         addCriminal.charge[addI].penalty = PenaltyField.getText();
@@ -821,12 +794,28 @@ public class HomePanel extends javax.swing.JFrame {
         addCriminal.setNoc(addI + 1);
         addI++;
         chargesFrame.setVisible(false);
-        OffenseField.setText("");
+        OffenseField.setSelectedItem(null);
         OffenseDateField.setText("");
         OffenseLocationField.setText("");
         PenaltyField.setText("");
         
     }//GEN-LAST:event_chargesAddNewButtonActionPerformed
+
+    private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jComboBox1ActionPerformed
+
+    private void jTextField9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField9ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextField9ActionPerformed
+
+    private void jTextField8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField8ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextField8ActionPerformed
+
+    private void femaleRadioButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_femaleRadioButtonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_femaleRadioButtonActionPerformed
 
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
@@ -869,7 +858,7 @@ public class HomePanel extends javax.swing.JFrame {
     private javax.swing.JPanel EditPanel;
     private javax.swing.JPanel Menu;
     private javax.swing.JTextField OffenseDateField;
-    private javax.swing.JTextField OffenseField;
+    private javax.swing.JComboBox<String> OffenseField;
     private javax.swing.JTextField OffenseLocationField;
     private javax.swing.JTextField PenaltyField;
     private javax.swing.JButton Save;
@@ -882,6 +871,8 @@ public class HomePanel extends javax.swing.JFrame {
     private javax.swing.JButton chargesAddNewButton;
     private javax.swing.JInternalFrame chargesFrame;
     private javax.swing.JTextField cnicField;
+    private javax.swing.JTextField cnicField1;
+    private javax.swing.JTextField cnicField2;
     private javax.swing.JButton crimestat;
     private javax.swing.JButton criminaldata;
     private javax.swing.JButton criminalrec;
@@ -895,15 +886,16 @@ public class HomePanel extends javax.swing.JFrame {
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
     private javax.swing.JButton jButton5;
+    private javax.swing.JButton jButton6;
     private javax.swing.JComboBox<String> jComboBox1;
-    private javax.swing.JLabel jLabel1;
+    private javax.swing.JComboBox<String> jComboBox2;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel14;
-    private javax.swing.JLabel jLabel15;
     private javax.swing.JLabel jLabel16;
+    private javax.swing.JLabel jLabel17;
     private javax.swing.JLabel jLabel18;
     private javax.swing.JLabel jLabel19;
     private javax.swing.JLabel jLabel2;
@@ -927,10 +919,6 @@ public class HomePanel extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
-    private javax.swing.JTextField jTextField10;
-    private javax.swing.JTextField jTextField11;
-    private javax.swing.JTextField jTextField12;
-    private javax.swing.JTextField jTextField13;
     private javax.swing.JTextField jTextField16;
     private javax.swing.JTextField jTextField17;
     private javax.swing.JTextField jTextField18;
