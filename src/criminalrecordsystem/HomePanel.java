@@ -13,7 +13,8 @@ public class HomePanel extends javax.swing.JFrame {
     public HomePanel() {
         initComponents();
         Crimirecord.setVisible(false);
-        imageChooser.setVisible(false);
+       
+        
         Menu.setVisible(true);
         chargesFrame.setVisible(false);
     }
@@ -619,7 +620,7 @@ public class HomePanel extends javax.swing.JFrame {
     }//GEN-LAST:event_crimestatActionPerformed
 
     private void addActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addActionPerformed
-       imageChooser.setVisible(false);
+  
         addRecord.setVisible(true);
     }//GEN-LAST:event_addActionPerformed
 
@@ -669,7 +670,7 @@ public class HomePanel extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void SaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SaveActionPerformed
-        System.out.println("HELLO");
+        
             
         String name = fullNameField.getText();
        
