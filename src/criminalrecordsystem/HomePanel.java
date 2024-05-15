@@ -1,4 +1,4 @@
-//Hello Friends Chayee Pee Loo
+
 package criminalrecordsystem;
 import javax.swing.JOptionPane;
 import java.sql.Connection;
