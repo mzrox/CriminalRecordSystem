@@ -64,7 +64,7 @@ public class HomePanel extends javax.swing.JFrame {
         jLabel13 = new javax.swing.JLabel();
         cnicField2 = new javax.swing.JTextField();
         jLabel14 = new javax.swing.JLabel();
-        jComboBox2 = new javax.swing.JComboBox<>();
+        Jail = new javax.swing.JComboBox<>();
         EditPanel = new javax.swing.JPanel();
         jTextField9 = new javax.swing.JTextField();
         jButton2 = new javax.swing.JButton();
@@ -90,6 +90,13 @@ public class HomePanel extends javax.swing.JFrame {
         searchNameField = new javax.swing.JTextField();
         jButton4 = new javax.swing.JButton();
         jLabel23 = new javax.swing.JLabel();
+        jPanel4 = new javax.swing.JPanel();
+        jLabel27 = new javax.swing.JLabel();
+        jButton7 = new javax.swing.JButton();
+        jLabel29 = new javax.swing.JLabel();
+        searchJailField = new javax.swing.JComboBox<>();
+        JailSearchScrollPanel = new javax.swing.JScrollPane();
+        JailSearchPanel = new javax.swing.JPanel();
         Bg = new javax.swing.JLabel();
         Menu = new javax.swing.JPanel();
         criminalrec = new javax.swing.JButton();
@@ -189,10 +196,10 @@ public class HomePanel extends javax.swing.JFrame {
         });
         chargesFrame.getContentPane().add(chargesAddNewButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 190, -1, -1));
 
-        OffenseField.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Homicide", "Assault", "Robbery", "Sexual Assault", "Kidnapping", "Burglary Theft", "Motor Vehicle Theft", "Arson", "Vandalism", "Fraud", "Embezzlement", "Identity Theft", "Money Laundering", "Counterfeiting", "Drug Possession", "Drug Trafficking", "Drug Manufacturing", "Possession of Drug Paraphernalia", "Weapons Offenses", "Illegal Possession of Firearms", "Possession of Weapons", "Unlawful Discharge of a Firearm", "Sex Offenses", "Rape", "Sexual Assault", "Sexual Abuse", "Indecent Exposure", "Traffic Violations", "Reckless Driving", "Driving Under the Influence (DUI)", "Hit and Run", "Insider Trading", "Tax Evasion", "Ponzi Schemes", "Corporate Fraud", "Hacking", "Phishing", "Cyberstalking", "Identity Theft (Online)", "Domestic Violence", "Spousal Abuse", "Child Abuse", "Elder Abuse", "Public Order Offenses", "Disorderly Conduct", "Public Intoxication", "Trespassing", "Illegal Dumping", "Pollution Violations", "Wildlife Trafficking" }));
+        OffenseField.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "           -- Select Jail -- ", "Homicide", "Assault", "Robbery", "Sexual Assault", "Kidnapping", "Burglary Theft", "Motor Vehicle Theft", "Arson", "Vandalism", "Fraud", "Embezzlement", "Identity Theft", "Money Laundering", "Counterfeiting", "Drug Possession", "Drug Trafficking", "Drug Manufacturing", "Possession of Drug Paraphernalia", "Weapons Offenses", "Illegal Possession of Firearms", "Possession of Weapons", "Unlawful Discharge of a Firearm", "Sex Offenses", "Rape", "Sexual Assault", "Sexual Abuse", "Indecent Exposure", "Traffic Violations", "Reckless Driving", "Driving Under the Influence (DUI)", "Hit and Run", "Insider Trading", "Tax Evasion", "Ponzi Schemes", "Corporate Fraud", "Hacking", "Phishing", "Cyberstalking", "Identity Theft (Online)", "Domestic Violence", "Spousal Abuse", "Child Abuse", "Elder Abuse", "Public Order Offenses", "Disorderly Conduct", "Public Intoxication", "Trespassing", "Illegal Dumping", "Pollution Violations", "Wildlife Trafficking" }));
         chargesFrame.getContentPane().add(OffenseField, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 50, 160, -1));
 
-        Crimirecord.add(chargesFrame, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 420, 310));
+        Crimirecord.add(chargesFrame, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 175, 420, 290));
 
         addRecord.setBackground(new java.awt.Color(22, 41, 42));
         addRecord.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -308,9 +315,14 @@ public class HomePanel extends javax.swing.JFrame {
         jLabel14.setText("Date(End)");
         addRecord.add(jLabel14, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 240, -1, -1));
 
-        jComboBox2.setBackground(new java.awt.Color(170, 171, 171));
-        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-        addRecord.add(jComboBox2, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 290, 150, 30));
+        Jail.setBackground(new java.awt.Color(170, 171, 171));
+        Jail.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "             -- Select Jail -- ", "Kot Lakhpat Jail (Lahore)", "District Jail ", "Lahore Camp Jail", "Lahore Adiala Jail", "(Central Jail Rawalpindi)", "Central Jail Gujranwala", "Central Jail Faisalabad", "District Jail Sheikhupura", "District Jail Sialkot", "District Jail Multan", "District Jail Bahawalpur", "Central Prison Karachi", "Malir Jail Women Jail", "Karachi Central Jail", "Hyderabad District Jail", "Sukkur District Jail Larkana", "Central Prison Peshawar", "Haripur Central Jail", "District Jail Dera Ismail Khan", "District Jail Mardan", "Central Jail Quetta", "District Jail Gwadar", "District Jail Khuzdar", "Central Jail Gilgit", "Central Jail Mirpur", "District Jail Muzaffarabad" }));
+        Jail.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                JailActionPerformed(evt);
+            }
+        });
+        addRecord.add(Jail, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 290, 180, 30));
 
         Crimirecord.add(addRecord, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 130, 710, 400));
 
@@ -455,6 +467,48 @@ public class HomePanel extends javax.swing.JFrame {
         jPanel2.add(jLabel23, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 10, -1, -1));
 
         SearchTab.addTab("BY NAME", jPanel2);
+
+        jPanel4.setBackground(new java.awt.Color(22, 41, 42));
+        jPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel27.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel27.setText("Name of Jail:");
+        jPanel4.add(jLabel27, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 60, 80, 20));
+
+        jButton7.setBackground(new java.awt.Color(22, 41, 42));
+        jButton7.setForeground(new java.awt.Color(170, 171, 171));
+        jButton7.setText("SEARCH");
+        jButton7.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton7ActionPerformed(evt);
+            }
+        });
+        jPanel4.add(jButton7, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 60, -1, -1));
+
+        jLabel29.setFont(new java.awt.Font("SimSun", 1, 24)); // NOI18N
+        jLabel29.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel29.setText("Search Record");
+        jPanel4.add(jLabel29, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 10, -1, -1));
+
+        searchJailField.setBackground(new java.awt.Color(170, 171, 171));
+        searchJailField.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "             -- Select Jail -- ", "Kot Lakhpat Jail (Lahore)", "District Jail ", "Lahore Camp Jail", "Lahore Adiala Jail", "(Central Jail Rawalpindi)", "Central Jail Gujranwala", "Central Jail Faisalabad", "District Jail Sheikhupura", "District Jail Sialkot", "District Jail Multan", "District Jail Bahawalpur", "Central Prison Karachi", "Malir Jail Women Jail", "Karachi Central Jail", "Hyderabad District Jail", "Sukkur District Jail Larkana", "Central Prison Peshawar", "Haripur Central Jail", "District Jail Dera Ismail Khan", "District Jail Mardan", "Central Jail Quetta", "District Jail Gwadar", "District Jail Khuzdar", "Central Jail Gilgit", "Central Jail Mirpur", "District Jail Muzaffarabad" }));
+        searchJailField.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                searchJailFieldActionPerformed(evt);
+            }
+        });
+        jPanel4.add(searchJailField, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 60, 180, 20));
+
+        JailSearchScrollPanel.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
+
+        JailSearchPanel.setBackground(new java.awt.Color(22, 41, 42));
+        JailSearchPanel.setForeground(new java.awt.Color(170, 171, 171));
+        JailSearchPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        JailSearchScrollPanel.setViewportView(JailSearchPanel);
+
+        jPanel4.add(JailSearchScrollPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 100, 690, 260));
+
+        SearchTab.addTab("BY JAIL", jPanel4);
 
         Crimirecord.add(SearchTab, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 130, 710, 400));
         SearchTab.getAccessibleContext().setAccessibleName("");
@@ -652,14 +706,13 @@ public class HomePanel extends javax.swing.JFrame {
     }//GEN-LAST:event_deleteRecordButtonActionPerformed
 
     private void SaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SaveActionPerformed
-        
-            
         String name = fullNameField.getText();
        
         String dob = DOBField.getText();
         String address = addressField.getText();
         String cnic = cnicField.getText();
         String gender;
+        String jail = (String) Jail.getSelectedItem();
         if(name.equals("") || dob.equals("") || address.equals("") || cnic.equals("")){
             JOptionPane.showMessageDialog(this, "Please Fill all Fields");
             return;
@@ -682,7 +735,7 @@ public class HomePanel extends javax.swing.JFrame {
             conn = DriverManager.getConnection(url, user, password);
 
             // SQL insert statement
-            String sql = "INSERT INTO criminal (name, dob, address, cnic, gender, noOfCharges) VALUES (?, ?, ?, ?, ?, ?)";
+            String sql = "INSERT INTO criminal (name, dob, address, cnic, gender, noOfCharges, Jail) VALUES (?, ?, ?, ?, ?, ?, ?)";
             pstmt = conn.prepareStatement(sql);
 
             // Set parameters for the prepared statement
@@ -692,6 +745,7 @@ public class HomePanel extends javax.swing.JFrame {
             pstmt.setString(4, cnic);
             pstmt.setString(5, gender);
             pstmt.setInt(6, addI);
+            pstmt.setString(7, jail);
             // Execute the insert statement
             int rowsAffected = pstmt.executeUpdate();
             System.out.println(rowsAffected + " row(s) inserted.");
@@ -821,7 +875,7 @@ private void displaySavedDataName(Connection conn, String n) {
         ResultSet rs = pstmt.executeQuery();
 
         // Print column headers
-        System.out.println("Name\t\tDOB\t\tAddress\t\tCNIC\t\tGender\t\tOffense\t\tOffense Date\t\tOffense Location\t\tPenalty");
+        System.out.println("Name\t\tDOB\t\tAddress\t\tCNIC\t\tGender\t\tOffense\t\tOffense Date\t\tOffense Location\t\tPenalty\t\tJail");
 
         // Iterate through the result set and print each row
         while (rs.next()) {
@@ -834,6 +888,7 @@ private void displaySavedDataName(Connection conn, String n) {
             String offenseDate = rs.getString("offenseDate");
             String offenseLocation = rs.getString("offenseLocation");
             String penalty = rs.getString("penalty");
+            String jail = rs.getString("Jail");
             if (name == null) {
                 name = "N/A"; // Replace null name with "N/A"
             }
@@ -861,10 +916,13 @@ private void displaySavedDataName(Connection conn, String n) {
             if (penalty == null) {
                 penalty = "N/A"; // Replace null penalty with "N/A"
             }
+            if (jail == null){
+                jail = "N/A";
+            }
             // Print the data for each row
             System.out.println(name + "\t" + dob + "\t" + address + "\t" + cnic + "\t" +
                                gender + "\t" + offense + "\t" + offenseDate + "\t" +
-                               offenseLocation + "\t" + penalty);
+                               offenseLocation + "\t" + penalty + "\t" + jail);
         }
 
         // Close ResultSet and PreparedStatement
@@ -892,7 +950,6 @@ private void displaySavedDataName(Connection conn, String n) {
         addCriminal.charge[addI].OffenseDate = OffenseDateField.getText();
         addCriminal.charge[addI].OffenseLocation = OffenseLocationField.getText();
         addCriminal.charge[addI].penalty = PenaltyField.getText();
-        
         addCriminal.setNoc(addI + 1);
         addI++;
         chargesFrame.setVisible(false);
@@ -987,6 +1044,116 @@ private void displaySavedDataName(Connection conn, String n) {
         // TODO add your handling code here:
     }//GEN-LAST:event_searchNameFieldActionPerformed
 
+    private void JailActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_JailActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_JailActionPerformed
+private void displaySavedDataJail(Connection conn, String j) {
+    try {
+        // SQL query to fetch criminal and charges data based on CNIC
+        String sql = "SELECT * FROM criminal c INNER JOIN charges ch ON c.cnic = ch.Ccnic WHERE c.Jail LIKE ?";
+
+        String jailPattern = "%" + j + "%";
+        PreparedStatement pstmt = conn.prepareStatement(sql);
+        pstmt.setString(1, jailPattern); // Set the CNIC parameter
+
+        ResultSet rs = pstmt.executeQuery();
+
+        // Print column headers
+        System.out.println("Name\t\tDOB\t\tAddress\t\tCNIC\t\tGender\t\tOffense\t\tOffense Date\t\tOffense Location\t\tPenalty\t\tJail");
+
+        // Iterate through the result set and print each row
+        while (rs.next()) {
+            String name = rs.getString("Name");
+            String cnic = rs.getString("Cnic");
+            String dob = rs.getString("dob");
+            String address = rs.getString("address");
+            String gender = rs.getString("gender");
+            String offense = rs.getString("offense");
+            String offenseDate = rs.getString("offenseDate");
+            String offenseLocation = rs.getString("offenseLocation");
+            String penalty = rs.getString("penalty");
+            String jail = rs.getString("Jail");
+            if (name == null) {
+                name = "N/A"; // Replace null name with "N/A"
+            }
+            if (cnic == null) {
+                cnic = "N/A"; // Replace null CNIC with "N/A"
+            }
+            if (dob == null) {
+                dob = "N/A"; // Replace null date of birth with "N/A"
+            }
+            if (address == null) {
+                address = "N/A"; // Replace null address with "N/A"
+            }
+            if (gender == null) {
+                gender = "N/A"; // Replace null gender with "N/A"
+            }
+            if (offense == null) {
+                offense = "N/A"; // Replace null offense with "N/A"
+            }
+            if (offenseDate == null) {
+                offenseDate = "N/A"; // Replace null offense date with "N/A"
+            }
+            if (offenseLocation == null) {
+                offenseLocation = "N/A"; // Replace null offense location with "N/A"
+            }
+            if (penalty == null) {
+                penalty = "N/A"; // Replace null penalty with "N/A"
+            }
+            if (jail == null){
+                jail = "N/A";
+            }
+            // Print the data for each row
+            System.out.println(name + "\t" + dob + "\t" + address + "\t" + cnic + "\t" +
+                               gender + "\t" + offense + "\t" + offenseDate + "\t" +
+                               offenseLocation + "\t" + penalty + "\t" + jail);
+        }
+
+        // Close ResultSet and PreparedStatement
+        rs.close();
+        pstmt.close();
+
+    } catch (SQLException e) {
+        System.err.println("Error fetching data: " + e.getMessage());
+    }
+}
+    private void jButton7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton7ActionPerformed
+            String jail = (String) searchJailField.getSelectedItem(); // Assuming cnicField is a JTextField for CNIC input
+
+        if (jail.equals("-- Select Jail --")) {
+            JOptionPane.showMessageDialog(this, "Please select Jail to search.", "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        Connection conn = null;
+        try {
+            // Establish database connection
+            String url = "jdbc:mysql://localhost:3306/mysql";
+            String user = "root";
+            String password = "1234";
+            conn = DriverManager.getConnection(url, user, password);
+
+            // Call displaySavedData method with the provided CNIC
+            displaySavedDataJail(conn, jail);
+
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(this, "Error connecting to database: " + e.getMessage(), "Database Error", JOptionPane.ERROR_MESSAGE);
+        } finally {
+            // Close the database connection
+            if (conn != null) {
+                try {
+                    conn.close();
+                } catch (SQLException e) {
+                    System.err.println("Error closing connection: " + e.getMessage());
+                }
+            }
+        }
+    }//GEN-LAST:event_jButton7ActionPerformed
+
+    private void searchJailFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchJailFieldActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_searchJailFieldActionPerformed
+
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
@@ -1026,6 +1193,9 @@ private void displaySavedDataName(Connection conn, String n) {
     private javax.swing.JTextField DOBField;
     private javax.swing.JPanel DeletePanel;
     private javax.swing.JPanel EditPanel;
+    private javax.swing.JComboBox<String> Jail;
+    private javax.swing.JPanel JailSearchPanel;
+    private javax.swing.JScrollPane JailSearchScrollPanel;
     private javax.swing.JPanel Menu;
     private javax.swing.JTextField OffenseDateField;
     private javax.swing.JComboBox<String> OffenseField;
@@ -1057,8 +1227,8 @@ private void displaySavedDataName(Connection conn, String n) {
     private javax.swing.JButton jButton4;
     private javax.swing.JButton jButton5;
     private javax.swing.JButton jButton6;
+    private javax.swing.JButton jButton7;
     private javax.swing.JComboBox<String> jComboBox1;
-    private javax.swing.JComboBox<String> jComboBox2;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel13;
@@ -1074,7 +1244,9 @@ private void displaySavedDataName(Connection conn, String n) {
     private javax.swing.JLabel jLabel24;
     private javax.swing.JLabel jLabel25;
     private javax.swing.JLabel jLabel26;
+    private javax.swing.JLabel jLabel27;
     private javax.swing.JLabel jLabel28;
+    private javax.swing.JLabel jLabel29;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel30;
     private javax.swing.JLabel jLabel4;
@@ -1085,11 +1257,13 @@ private void displaySavedDataName(Connection conn, String n) {
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
+    private javax.swing.JPanel jPanel4;
     private javax.swing.JTextField jTextField9;
     private javax.swing.JToggleButton jToggleButton1;
     private javax.swing.JRadioButton maleRadioButton;
     private javax.swing.JButton search;
     private javax.swing.JTextField searchCnicField;
+    private javax.swing.JComboBox<String> searchJailField;
     private javax.swing.JTextField searchNameField;
     private javax.swing.JButton setting;
     private javax.swing.JButton visitor;
