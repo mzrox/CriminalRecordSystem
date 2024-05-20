@@ -1,6 +1,7 @@
 // Hel;o Friends Chayee Pee lo
 package criminalrecordsystem;
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridLayout;
 import javax.swing.JOptionPane;
@@ -11,6 +12,8 @@ import java.sql.SQLException;
 import java.sql.ResultSet;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 public class HomePanel extends javax.swing.JFrame {
@@ -86,15 +89,49 @@ public class HomePanel extends javax.swing.JFrame {
         jLabel26 = new javax.swing.JLabel();
         SearchTab = new javax.swing.JTabbedPane();
         jPanel3 = new javax.swing.JPanel();
-        jLabel22 = new javax.swing.JLabel();
         searchCnicField = new javax.swing.JTextField();
         jButton5 = new javax.swing.JButton();
         jLabel19 = new javax.swing.JLabel();
+        jLabel31 = new javax.swing.JLabel();
+        jLabel32 = new javax.swing.JLabel();
+        jLabel33 = new javax.swing.JLabel();
+        jLabel34 = new javax.swing.JLabel();
+        jLabel35 = new javax.swing.JLabel();
+        jLabel36 = new javax.swing.JLabel();
+        jLabel37 = new javax.swing.JLabel();
+        jLabel38 = new javax.swing.JLabel();
+        searchByCnicJail = new javax.swing.JLabel();
+        jLabel40 = new javax.swing.JLabel();
+        jLabel41 = new javax.swing.JLabel();
+        jLabel42 = new javax.swing.JLabel();
+        jLabel43 = new javax.swing.JLabel();
+        jLabel44 = new javax.swing.JLabel();
+        jLabel45 = new javax.swing.JLabel();
+        jLabel46 = new javax.swing.JLabel();
+        jLabel47 = new javax.swing.JLabel();
+        jLabel48 = new javax.swing.JLabel();
+        jLabel49 = new javax.swing.JLabel();
+        jLabel50 = new javax.swing.JLabel();
+        jLabel51 = new javax.swing.JLabel();
+        jLabel52 = new javax.swing.JLabel();
+        jLabel53 = new javax.swing.JLabel();
+        jLabel54 = new javax.swing.JLabel();
+        jLabel55 = new javax.swing.JLabel();
+        searchByCnicName = new javax.swing.JLabel();
+        searchByCnicCnic = new javax.swing.JLabel();
+        searchByCnicAddress = new javax.swing.JLabel();
+        searchByCnicDob = new javax.swing.JLabel();
+        searchByCnicCharges = new javax.swing.JLabel();
+        searchByCnicGender = new javax.swing.JLabel();
+        searchByCnicScrollPanel = new javax.swing.JScrollPane();
+        searchByCnicPanel = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
         jLabel21 = new javax.swing.JLabel();
         searchNameField = new javax.swing.JTextField();
         jButton4 = new javax.swing.JButton();
         jLabel23 = new javax.swing.JLabel();
+        NameSearchScrollPanel = new javax.swing.JScrollPane();
+        NameSearchPanel = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
         jLabel27 = new javax.swing.JLabel();
         jButton7 = new javax.swing.JButton();
@@ -419,13 +456,10 @@ public class HomePanel extends javax.swing.JFrame {
 
         jPanel3.setBackground(new java.awt.Color(22, 41, 42));
         jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        jLabel22.setForeground(new java.awt.Color(170, 171, 171));
-        jLabel22.setText("Enter Criminal's CNIC:");
-        jPanel3.add(jLabel22, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 60, 150, 20));
         jPanel3.add(searchCnicField, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 60, 120, 20));
 
         jButton5.setBackground(new java.awt.Color(22, 41, 42));
+        jButton5.setFont(new java.awt.Font("SimSun", 0, 12)); // NOI18N
         jButton5.setForeground(new java.awt.Color(170, 171, 171));
         jButton5.setText("SEARCH");
         jButton5.addActionListener(new java.awt.event.ActionListener() {
@@ -439,6 +473,161 @@ public class HomePanel extends javax.swing.JFrame {
         jLabel19.setForeground(new java.awt.Color(170, 171, 171));
         jLabel19.setText("Search Record");
         jPanel3.add(jLabel19, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 10, -1, -1));
+
+        jLabel31.setFont(new java.awt.Font("SimSun", 0, 12)); // NOI18N
+        jLabel31.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel31.setText("Enter Criminal's CNIC:");
+        jPanel3.add(jLabel31, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 60, 150, 20));
+
+        jLabel32.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel32.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel32.setText("JAIL:");
+        jPanel3.add(jLabel32, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 300, 80, 20));
+
+        jLabel33.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel33.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel33.setText("|");
+        jPanel3.add(jLabel33, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 290, 20, 40));
+
+        jLabel34.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel34.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel34.setText("CNIC:");
+        jPanel3.add(jLabel34, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 150, 90, 20));
+
+        jLabel35.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel35.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel35.setText("ADDRESS:");
+        jPanel3.add(jLabel35, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 180, 90, 20));
+
+        jLabel36.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel36.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel36.setText("DOB:");
+        jPanel3.add(jLabel36, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 210, 80, 20));
+
+        jLabel37.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel37.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel37.setText("CHARGES:");
+        jPanel3.add(jLabel37, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 240, 90, 20));
+
+        jLabel38.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel38.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel38.setText("GENDER:");
+        jPanel3.add(jLabel38, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 270, 90, 20));
+
+        searchByCnicJail.setFont(new java.awt.Font("SimSun", 0, 18)); // NOI18N
+        searchByCnicJail.setForeground(new java.awt.Color(170, 171, 171));
+        jPanel3.add(searchByCnicJail, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 300, 320, 20));
+
+        jLabel40.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel40.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel40.setText("-----------------------------------------");
+        jPanel3.add(jLabel40, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 110, 420, 10));
+
+        jLabel41.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel41.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel41.setText("-----------------------------------------");
+        jPanel3.add(jLabel41, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 140, 420, 10));
+
+        jLabel42.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel42.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel42.setText("-----------------------------------------");
+        jPanel3.add(jLabel42, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 170, 420, 10));
+
+        jLabel43.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel43.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel43.setText("-----------------------------------------");
+        jPanel3.add(jLabel43, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 200, 420, 10));
+
+        jLabel44.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel44.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel44.setText("-----------------------------------------");
+        jPanel3.add(jLabel44, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 230, 420, 10));
+
+        jLabel45.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel45.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel45.setText("-----------------------------------------");
+        jPanel3.add(jLabel45, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 260, 420, 10));
+
+        jLabel46.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel46.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel46.setText("-----------------------------------------");
+        jPanel3.add(jLabel46, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 290, 420, 10));
+
+        jLabel47.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel47.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel47.setText("-----------------------------------------");
+        jPanel3.add(jLabel47, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 320, 420, 10));
+
+        jLabel48.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel48.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel48.setText("-----------------------------------------");
+        jPanel3.add(jLabel48, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 320, 420, 10));
+
+        jLabel49.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel49.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel49.setText("|");
+        jPanel3.add(jLabel49, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 110, 20, 40));
+
+        jLabel50.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel50.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel50.setText("|");
+        jPanel3.add(jLabel50, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 140, 20, 40));
+
+        jLabel51.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel51.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel51.setText("|");
+        jPanel3.add(jLabel51, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 170, 20, 40));
+
+        jLabel52.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel52.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel52.setText("|");
+        jPanel3.add(jLabel52, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 200, 20, 40));
+
+        jLabel53.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel53.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel53.setText("|");
+        jPanel3.add(jLabel53, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 230, 20, 40));
+
+        jLabel54.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel54.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel54.setText("|");
+        jPanel3.add(jLabel54, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 260, 20, 40));
+
+        jLabel55.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel55.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel55.setText("NAME:");
+        jPanel3.add(jLabel55, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 120, 90, 20));
+
+        searchByCnicName.setFont(new java.awt.Font("SimSun", 0, 18)); // NOI18N
+        searchByCnicName.setForeground(new java.awt.Color(170, 171, 171));
+        jPanel3.add(searchByCnicName, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 120, 320, 20));
+
+        searchByCnicCnic.setFont(new java.awt.Font("SimSun", 0, 18)); // NOI18N
+        searchByCnicCnic.setForeground(new java.awt.Color(170, 171, 171));
+        jPanel3.add(searchByCnicCnic, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 150, 320, 20));
+
+        searchByCnicAddress.setFont(new java.awt.Font("SimSun", 0, 18)); // NOI18N
+        searchByCnicAddress.setForeground(new java.awt.Color(170, 171, 171));
+        jPanel3.add(searchByCnicAddress, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 180, 320, 20));
+
+        searchByCnicDob.setFont(new java.awt.Font("SimSun", 0, 18)); // NOI18N
+        searchByCnicDob.setForeground(new java.awt.Color(170, 171, 171));
+        jPanel3.add(searchByCnicDob, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 210, 320, 20));
+
+        searchByCnicCharges.setFont(new java.awt.Font("SimSun", 0, 18)); // NOI18N
+        searchByCnicCharges.setForeground(new java.awt.Color(170, 171, 171));
+        jPanel3.add(searchByCnicCharges, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 240, 320, 20));
+
+        searchByCnicGender.setFont(new java.awt.Font("SimSun", 0, 18)); // NOI18N
+        searchByCnicGender.setForeground(new java.awt.Color(170, 171, 171));
+        jPanel3.add(searchByCnicGender, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 270, 320, 20));
+
+        searchByCnicScrollPanel.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
+
+        searchByCnicPanel.setBackground(new java.awt.Color(22, 41, 42));
+        searchByCnicScrollPanel.setViewportView(searchByCnicPanel);
+
+        jPanel3.add(searchByCnicScrollPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 110, 230, 220));
 
         SearchTab.addTab("BY CNIC", jPanel3);
 
@@ -470,6 +659,16 @@ public class HomePanel extends javax.swing.JFrame {
         jLabel23.setForeground(new java.awt.Color(170, 171, 171));
         jLabel23.setText("Search Record");
         jPanel2.add(jLabel23, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 10, -1, -1));
+
+        NameSearchScrollPanel.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_ALWAYS);
+        NameSearchScrollPanel.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
+
+        NameSearchPanel.setBackground(new java.awt.Color(22, 41, 42));
+        NameSearchPanel.setForeground(new java.awt.Color(170, 171, 171));
+        NameSearchPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        NameSearchScrollPanel.setViewportView(NameSearchPanel);
+
+        jPanel2.add(NameSearchScrollPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 100, 690, 260));
 
         SearchTab.addTab("BY NAME", jPanel2);
 
@@ -504,6 +703,7 @@ public class HomePanel extends javax.swing.JFrame {
         });
         jPanel4.add(searchJailField, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 60, 180, 20));
 
+        JailSearchScrollPanel.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_ALWAYS);
         JailSearchScrollPanel.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
 
         JailSearchPanel.setBackground(new java.awt.Color(22, 41, 42));
@@ -678,33 +878,46 @@ public class HomePanel extends javax.swing.JFrame {
     private void deleteRecordFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteRecordFieldActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_deleteRecordFieldActionPerformed
-      public void deleteRecordByCNIC(Connection connection, String cnic) throws SQLException {
-        // SQL DELETE statement with a parameter placeholder
-        String sql = "DELETE FROM criminal WHERE cnic = ?";
+     public void deleteRecordByCNIC(Connection connection, String cnic) throws SQLException {
+    // SQL DELETE statements with parameter placeholders
+    String deleteChargesSql = "DELETE FROM charges WHERE Ccnic = ?";
+    String deleteCriminalSql = "DELETE FROM criminal WHERE cnic = ?";
 
-        try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
-            // Set the CNIC parameter for the PreparedStatement
-            pstmt.setString(1, cnic);
+    // Use try-with-resources to ensure the PreparedStatements are closed properly
+    try (PreparedStatement deleteChargesStmt = connection.prepareStatement(deleteChargesSql);
+         PreparedStatement deleteCriminalStmt = connection.prepareStatement(deleteCriminalSql)) {
 
-            // Execute the delete operation
-            int rowsAffected = pstmt.executeUpdate();
+        // Set the CNIC parameter for both PreparedStatements
+        deleteChargesStmt.setString(1, cnic);
+        deleteCriminalStmt.setString(1, cnic);
 
-            // Check if any rows were deleted
-            if (rowsAffected > 0) {
-                System.out.println("Record with CNIC " + cnic + " deleted successfully.");
-            } else {
-                System.out.println("No record found with CNIC " + cnic + ". No deletion performed.");
-            }
-        } catch (SQLException e) {
-            // Handle any SQL exceptions
-            System.err.println("Error deleting record with CNIC " + cnic + ": " + e.getMessage());
-            throw e; // Rethrow the exception or handle it based on your application's needs
+        // Execute the delete operation for charges first
+        int chargesRowsAffected = deleteChargesStmt.executeUpdate();
+        
+        // Execute the delete operation for criminal record
+        int criminalRowsAffected = deleteCriminalStmt.executeUpdate();
+
+        // Check if any rows were deleted in the criminal table
+        if (criminalRowsAffected > 0) {
+            System.out.println("Record with CNIC " + cnic + " and related charges deleted successfully.");
+        } else {
+            System.out.println("No record found with CNIC " + cnic + ". No deletion performed.");
         }
+    } catch (SQLException e) {
+        // Handle any SQL exceptions
+        System.err.println("Error deleting record with CNIC " + cnic + ": " + e.getMessage());
+        throw e; // Rethrow the exception or handle it based on your application's needs
     }
+}
     private void deleteRecordButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteRecordButtonActionPerformed
         String cnic = deleteRecordField.getText();
         try {
-            deleteRecordByCNIC(null , cnic);
+            Connection conn = null;
+            String url = "jdbc:mysql://localhost:3306/mysql";
+        String user = "root";
+        String password = "1234";
+        conn = DriverManager.getConnection(url, user, password);
+            deleteRecordByCNIC(conn , cnic);
         } catch (SQLException ex) {
             Logger.getLogger(HomePanel.class.getName()).log(Level.SEVERE, null, ex);
         }
@@ -842,7 +1055,8 @@ private void displaySavedData(Connection conn, String cnic) {
 
         // Print column headers
         System.out.println("Name\tDOB\tAddress\tCNIC\tGender\tOffense\tOffense Date\tOffense Location\tPenalty");
-
+        searchByCnicPanel.removeAll();
+        searchByCnicPanel.setLayout(new BoxLayout(searchByCnicPanel, BoxLayout.Y_AXIS));
         // Iterate through the result set and print each row
         while (rs.next()) {
             String name = rs.getString("name");
@@ -853,83 +1067,45 @@ private void displaySavedData(Connection conn, String cnic) {
             String offenseDate = rs.getString("offenseDate");
             String offenseLocation = rs.getString("offenseLocation");
             String penalty = rs.getString("penalty");
-
-            // Print the data for each row
-            System.out.println(name + "\t" + dob + "\t" + address + "\t" + cnic + "\t" +
-                               gender + "\t" + offense + "\t" + offenseDate + "\t" +
-                               offenseLocation + "\t" + penalty);
-        }
-
-        // Close ResultSet and PreparedStatement
-        rs.close();
-        pstmt.close();
-
-    } catch (SQLException e) {
-        System.err.println("Error fetching data: " + e.getMessage());
-    }
-}
-private void displaySavedDataName(Connection conn, String n) {
-    try {
-        // SQL query to fetch criminal and charges data based on CNIC
-        String sql = "SELECT * FROM criminal c INNER JOIN charges ch ON c.cnic = ch.Ccnic WHERE c.name LIKE ?";
-
-        String namePattern = "%" + n + "%";
-        PreparedStatement pstmt = conn.prepareStatement(sql);
-        pstmt.setString(1, namePattern); // Set the CNIC parameter
-
-        ResultSet rs = pstmt.executeQuery();
-
-        // Print column headers
-        System.out.println("Name\t\tDOB\t\tAddress\t\tCNIC\t\tGender\t\tOffense\t\tOffense Date\t\tOffense Location\t\tPenalty\t\tJail");
-
-        // Iterate through the result set and print each row
-        while (rs.next()) {
-            String name = rs.getString("Name");
-            String cnic = rs.getString("Cnic");
-            String dob = rs.getString("dob");
-            String address = rs.getString("address");
-            String gender = rs.getString("gender");
-            String offense = rs.getString("offense");
-            String offenseDate = rs.getString("offenseDate");
-            String offenseLocation = rs.getString("offenseLocation");
-            String penalty = rs.getString("penalty");
+            int charges = rs.getInt("noOfCharges");
             String jail = rs.getString("Jail");
-            if (name == null) {
-                name = "N/A"; // Replace null name with "N/A"
-            }
-            if (cnic == null) {
-                cnic = "N/A"; // Replace null CNIC with "N/A"
-            }
-            if (dob == null) {
-                dob = "N/A"; // Replace null date of birth with "N/A"
-            }
-            if (address == null) {
-                address = "N/A"; // Replace null address with "N/A"
-            }
-            if (gender == null) {
-                gender = "N/A"; // Replace null gender with "N/A"
-            }
-            if (offense == null) {
-                offense = "N/A"; // Replace null offense with "N/A"
-            }
-            if (offenseDate == null) {
-                offenseDate = "N/A"; // Replace null offense date with "N/A"
-            }
-            if (offenseLocation == null) {
-                offenseLocation = "N/A"; // Replace null offense location with "N/A"
-            }
-            if (penalty == null) {
-                penalty = "N/A"; // Replace null penalty with "N/A"
-            }
-            if (jail == null){
-                jail = "N/A";
-            }
-            // Print the data for each row
-            System.out.println(name + "\t" + dob + "\t" + address + "\t" + cnic + "\t" +
-                               gender + "\t" + offense + "\t" + offenseDate + "\t" +
-                               offenseLocation + "\t" + penalty + "\t" + jail);
+            searchByCnicName.setText(name);
+            searchByCnicDob.setText(dob);
+            searchByCnicAddress.setText(address);
+            searchByCnicGender.setText(gender);
+            searchByCnicCnic.setText(cnic);
+            searchByCnicCharges.setText(""+charges);
+            searchByCnicJail.setText(jail);
+            Color color = new Color(171,170,170);
+            Font simsun = new Font("simsun",0,16);
+            
+            JLabel offenseLabel = new JLabel("Offense: " + offense);
+            JLabel offenseDateLabel = new JLabel("Offense Date: " + offenseDate);
+            JLabel offenseLocationLabel = new JLabel("Offense Location: " + offenseLocation);
+            JLabel penaltyLabel = new JLabel("Penalty: " + penalty);
+            JLabel line = new JLabel("----------------");
+            
+            offenseLabel.setForeground(color);
+            offenseLabel.setFont(simsun);
+            offenseDateLabel.setForeground(color);
+            offenseDateLabel.setFont(simsun);
+            offenseLocationLabel.setForeground(color);
+            offenseLocationLabel.setFont(simsun);
+            penaltyLabel.setForeground(color);
+            penaltyLabel.setFont(simsun);
+            line.setForeground(color);
+            line.setFont(simsun);
+            // Add the labels to the searchByCnicPanel
+            searchByCnicPanel.add(offenseLabel);
+            searchByCnicPanel.add(offenseDateLabel);
+            searchByCnicPanel.add(offenseLocationLabel);
+            searchByCnicPanel.add(penaltyLabel);
+            searchByCnicPanel.add(line);
+            searchByCnicPanel.add(Box.createRigidArea(new Dimension(0, 10))); // Add space between e
+            
         }
-
+        searchByCnicPanel.revalidate();
+        searchByCnicPanel.repaint();
         // Close ResultSet and PreparedStatement
         rs.close();
         pstmt.close();
@@ -1012,10 +1188,10 @@ private void displaySavedDataName(Connection conn, String n) {
     }//GEN-LAST:event_jButton5ActionPerformed
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
-        String name = searchNameField.getText().trim(); // Assuming cnicField is a JTextField for CNIC input
+    String name = searchNameField.getText(); // Assuming cnicField is a JTextField for CNIC input
 
-        if (name.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Please enter a CNIC to search.", "Error", JOptionPane.ERROR_MESSAGE);
+        if (name.equals("")) {
+            JOptionPane.showMessageDialog(this, "Please select Jail to search.", "Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
 
@@ -1028,7 +1204,8 @@ private void displaySavedDataName(Connection conn, String n) {
             conn = DriverManager.getConnection(url, user, password);
 
             // Call displaySavedData method with the provided CNIC
-            displaySavedDataName(conn, name);
+            String query = "SELECT * FROM criminal c INNER JOIN charges ch ON c.cnic = ch.Ccnic WHERE c.name LIKE ?";
+            displaySavedDataJail(conn, name, query, NameSearchPanel);
 
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(this, "Error connecting to database: " + e.getMessage(), "Database Error", JOptionPane.ERROR_MESSAGE);
@@ -1042,7 +1219,6 @@ private void displaySavedDataName(Connection conn, String n) {
                 }
             }
         }
-
     }//GEN-LAST:event_jButton4ActionPerformed
 
     private void searchNameFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchNameFieldActionPerformed
@@ -1052,7 +1228,7 @@ private void displaySavedDataName(Connection conn, String n) {
     private void JailActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_JailActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_JailActionPerformed
-public void displaySavedDataJail(Connection conn, String j, String query) {
+public void displaySavedDataJail(Connection conn, String j, String query, JPanel panel) {
     try {
         // SQL query to fetch criminal and charges data based on CNIC
         String sql = query;
@@ -1064,22 +1240,22 @@ public void displaySavedDataJail(Connection conn, String j, String query) {
         ResultSet rs = pstmt.executeQuery();
 
         // Clear the JailSearchPanel before adding new data
-        JailSearchPanel.removeAll();
-        JailSearchPanel.setLayout(null); // Use absolute positioning
+        panel.removeAll();
+        panel.setLayout(null); // Use absolute positioning
         int yPosition = 20; // Initial y position for the first row of data
         int lineHeight = 25; // Height of each row
 
         // Add column headers
-        addLabelToPanel(JailSearchPanel, "Name", 10, yPosition, 100, 25);
-        addLabelToPanel(JailSearchPanel, "DOB", 120, yPosition, 100, 25);
-        addLabelToPanel(JailSearchPanel, "Address", 230, yPosition, 200, 25);
-        addLabelToPanel(JailSearchPanel, "CNIC", 440, yPosition, 150, 25);
-        addLabelToPanel(JailSearchPanel, "Gender", 600, yPosition, 100, 25);
-        addLabelToPanel(JailSearchPanel, "Offense", 710, yPosition, 100, 25);
-        addLabelToPanel(JailSearchPanel, "Offense Date", 820, yPosition, 100, 25);
-        addLabelToPanel(JailSearchPanel, "Offense Location", 930, yPosition, 150, 25);
-        addLabelToPanel(JailSearchPanel, "Penalty", 1090, yPosition, 100, 25);
-//        addLabelToPanel(JailSearchPanel, "Jail", 1200, yPosition, 100, 25);
+        addLabelToPanel(panel, "CNIC", 45, yPosition, 100, 25);
+        addLabelToPanel(panel, "NAME", 220, yPosition, 100, 25);
+        addLabelToPanel(panel, "GENDER", 350, yPosition, 200, 25);
+        addLabelToPanel(panel, "OFFENSE", 440, yPosition, 150, 25);
+//        addLabelToPanel(JailSearchPanel, "Gender", 600, yPosition, 100, 25);
+//        addLabelToPanel(JailSearchPanel, "Offense", 710, yPosition, 100, 25);
+//        addLabelToPanel(JailSearchPanel, "Offense Date", 820, yPosition, 100, 25);
+//        addLabelToPanel(JailSearchPanel, "Offense Location", 930, yPosition, 150, 25);
+//        addLabelToPanel(JailSearchPanel, "Penalty", 1090, yPosition, 100, 25);
+        addLabelToPanel(panel, "JAIL", 560, yPosition, 100, 25);
 
         yPosition += lineHeight; // Move to the next row
 
@@ -1087,44 +1263,44 @@ public void displaySavedDataJail(Connection conn, String j, String query) {
         while (rs.next()) {
             String name = rs.getString("Name");
             String cnic = rs.getString("Cnic");
-            String dob = rs.getString("dob");
-            String address = rs.getString("address");
+//            String dob = rs.getString("dob");
+//            String address = rs.getString("address");
             String gender = rs.getString("gender");
-            String offense = rs.getString("offense");
-            String offenseDate = rs.getString("offenseDate");
-            String offenseLocation = rs.getString("offenseLocation");
-            String penalty = rs.getString("penalty");
-//            String jail = rs.getString("Jail");
+            String offense = rs.getString("noOfCharges");
+//            String offenseDate = rs.getString("offenseDate");
+//            String offenseLocation = rs.getString("offenseLocation");
+//            String penalty = rs.getString("penalty");
+            String jail = rs.getString("Jail");
 
             if (name == null) name = "N/A";
             if (cnic == null) cnic = "N/A";
-            if (dob == null) dob = "N/A";
-            if (address == null) address = "N/A";
+//            if (dob == null) dob = "N/A";
+//            if (address == null) address = "N/A";
             if (gender == null) gender = "N/A";
             if (offense == null) offense = "N/A";
-            if (offenseDate == null) offenseDate = "N/A";
-            if (offenseLocation == null) offenseLocation = "N/A";
-            if (penalty == null) penalty = "N/A";
-//            if (jail == null) jail = "N/A";
+//            if (offenseDate == null) offenseDate = "N/A";
+//            if (offenseLocation == null) offenseLocation = "N/A";
+//            if (penalty == null) penalty = "N/A";
+            if (jail == null) jail = "N/A";
 
             // Create labels for each piece of data and add them to the panel
-            addLabelToPanel(JailSearchPanel, name, 10, yPosition, 100, 25);
-            addLabelToPanel(JailSearchPanel, dob, 120, yPosition, 100, 25);
-            addLabelToPanel(JailSearchPanel, address, 230, yPosition, 200, 25);
-            addLabelToPanel(JailSearchPanel, cnic, 440, yPosition, 150, 25);
-            addLabelToPanel(JailSearchPanel, gender, 600, yPosition, 100, 25);
-            addLabelToPanel(JailSearchPanel, offense, 710, yPosition, 100, 25);
-            addLabelToPanel(JailSearchPanel, offenseDate, 820, yPosition, 100, 25);
-            addLabelToPanel(JailSearchPanel, offenseLocation, 930, yPosition, 150, 25);
-            addLabelToPanel(JailSearchPanel, penalty, 1090, yPosition, 100, 25);
-//            addLabelToPanel(JailSearchPanel, jail, 1200, yPosition, 100, 25);
+            addLabelToPanel(panel, cnic, 10, yPosition, 170, 25);
+            addLabelToPanel(panel, name, 140, yPosition, 220, 25);
+            addLabelToPanel(panel, gender, 350, yPosition, 200, 25);
+            addLabelToPanel(panel, offense, 460, yPosition, 150, 25);
+//            addLabelToPanel(JailSearchPanel, gender, 600, yPosition, 100, 25);
+//            addLabelToPanel(JailSearchPanel, offense, 710, yPosition, 100, 25);
+//            addLabelToPanel(JailSearchPanel, offenseDate, 820, yPosition, 100, 25);
+//            addLabelToPanel(JailSearchPanel, offenseLocation, 930, yPosition, 150, 25);
+//            addLabelToPanel(JailSearchPanel, penalty, 1090, yPosition, 100, 25);
+            addLabelToPanel(panel, jail, 520, yPosition, 150, 25);
 
             yPosition += lineHeight; // Move to the next row
         }
 
         // Revalidate and repaint the panel to reflect changes
-        JailSearchPanel.revalidate();
-        JailSearchPanel.repaint();
+        panel.revalidate();
+        panel.repaint();
 
         // Close ResultSet and PreparedStatement
         rs.close();
@@ -1143,6 +1319,10 @@ private void addLabelToPanel(JPanel panel, String text, int x, int y, int width,
     Font simsun = new Font("simsun",0,16);
     label.setFont(simsun);
     panel.add(label);
+    JLabel line = new JLabel("---------------------------------------------------------------------------------------------------------------------------------------------------------------");
+    line.setBounds(10,y+17,width+500,10);
+    line.setForeground(color);
+    panel.add(line);
 }
     private void jButton7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton7ActionPerformed
             String jail = (String) searchJailField.getSelectedItem(); // Assuming cnicField is a JTextField for CNIC input
@@ -1161,8 +1341,8 @@ private void addLabelToPanel(JPanel panel, String text, int x, int y, int width,
             conn = DriverManager.getConnection(url, user, password);
 
             // Call displaySavedData method with the provided CNIC
-            String query = "SELECT * FROM criminal c INNER JOIN charges ch ON c.cnic = ch.Ccnic WHERE c.name LIKE ?";
-            displaySavedDataJail(conn, jail, query);
+            String query = "SELECT * FROM criminal c INNER JOIN charges ch ON c.cnic = ch.Ccnic WHERE c.Jail LIKE ?";
+            displaySavedDataJail(conn, jail, query, JailSearchPanel);
 
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(this, "Error connecting to database: " + e.getMessage(), "Database Error", JOptionPane.ERROR_MESSAGE);
@@ -1225,6 +1405,8 @@ private void addLabelToPanel(JPanel panel, String text, int x, int y, int width,
     private javax.swing.JPanel JailSearchPanel;
     private javax.swing.JScrollPane JailSearchScrollPanel;
     private javax.swing.JPanel Menu;
+    private javax.swing.JPanel NameSearchPanel;
+    private javax.swing.JScrollPane NameSearchScrollPanel;
     private javax.swing.JTextField OffenseDateField;
     private javax.swing.JComboBox<String> OffenseField;
     private javax.swing.JTextField OffenseLocationField;
@@ -1267,7 +1449,6 @@ private void addLabelToPanel(JPanel panel, String text, int x, int y, int width,
     private javax.swing.JLabel jLabel19;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel21;
-    private javax.swing.JLabel jLabel22;
     private javax.swing.JLabel jLabel23;
     private javax.swing.JLabel jLabel24;
     private javax.swing.JLabel jLabel25;
@@ -1277,8 +1458,32 @@ private void addLabelToPanel(JPanel panel, String text, int x, int y, int width,
     private javax.swing.JLabel jLabel29;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel30;
+    private javax.swing.JLabel jLabel31;
+    private javax.swing.JLabel jLabel32;
+    private javax.swing.JLabel jLabel33;
+    private javax.swing.JLabel jLabel34;
+    private javax.swing.JLabel jLabel35;
+    private javax.swing.JLabel jLabel36;
+    private javax.swing.JLabel jLabel37;
+    private javax.swing.JLabel jLabel38;
     private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel40;
+    private javax.swing.JLabel jLabel41;
+    private javax.swing.JLabel jLabel42;
+    private javax.swing.JLabel jLabel43;
+    private javax.swing.JLabel jLabel44;
+    private javax.swing.JLabel jLabel45;
+    private javax.swing.JLabel jLabel46;
+    private javax.swing.JLabel jLabel47;
+    private javax.swing.JLabel jLabel48;
+    private javax.swing.JLabel jLabel49;
     private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel50;
+    private javax.swing.JLabel jLabel51;
+    private javax.swing.JLabel jLabel52;
+    private javax.swing.JLabel jLabel53;
+    private javax.swing.JLabel jLabel54;
+    private javax.swing.JLabel jLabel55;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
@@ -1290,6 +1495,15 @@ private void addLabelToPanel(JPanel panel, String text, int x, int y, int width,
     private javax.swing.JToggleButton jToggleButton1;
     private javax.swing.JRadioButton maleRadioButton;
     private javax.swing.JButton search;
+    private javax.swing.JLabel searchByCnicAddress;
+    private javax.swing.JLabel searchByCnicCharges;
+    private javax.swing.JLabel searchByCnicCnic;
+    private javax.swing.JLabel searchByCnicDob;
+    private javax.swing.JLabel searchByCnicGender;
+    private javax.swing.JLabel searchByCnicJail;
+    private javax.swing.JLabel searchByCnicName;
+    private javax.swing.JPanel searchByCnicPanel;
+    private javax.swing.JScrollPane searchByCnicScrollPanel;
     private javax.swing.JTextField searchCnicField;
     private javax.swing.JComboBox<String> searchJailField;
     private javax.swing.JTextField searchNameField;
