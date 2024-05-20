@@ -24,8 +24,8 @@ public class HomePanel extends javax.swing.JFrame {
     public HomePanel() {
         initComponents();
         Crimirecord.setVisible(false);
-       
-        
+       CriminalData.setVisible(false);
+   
         Menu.setVisible(true);
         chargesFrame.setVisible(false);
     }
@@ -140,6 +140,9 @@ public class HomePanel extends javax.swing.JFrame {
         JailSearchScrollPanel = new javax.swing.JScrollPane();
         JailSearchPanel = new javax.swing.JPanel();
         Bg = new javax.swing.JLabel();
+        CriminalData = new javax.swing.JPanel();
+        jToggleButton2 = new javax.swing.JToggleButton();
+        Bg1 = new javax.swing.JLabel();
         Menu = new javax.swing.JPanel();
         criminalrec = new javax.swing.JButton();
         hearing = new javax.swing.JButton();
@@ -725,6 +728,25 @@ public class HomePanel extends javax.swing.JFrame {
 
         getContentPane().add(Crimirecord, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 960, 540));
 
+        CriminalData.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jToggleButton2.setBackground(new java.awt.Color(22, 41, 42));
+        jToggleButton2.setForeground(new java.awt.Color(170, 171, 171));
+        jToggleButton2.setText("Back");
+        jToggleButton2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jToggleButton2ActionPerformed(evt);
+            }
+        });
+        CriminalData.add(jToggleButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 70, 20));
+
+        Bg1.setBackground(new java.awt.Color(22, 41, 42));
+        Bg1.setForeground(new java.awt.Color(153, 153, 153));
+        Bg1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/IMAGES/Login-Screen-Criminal-management-System.png"))); // NOI18N
+        CriminalData.add(Bg1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 960, 540));
+
+        getContentPane().add(CriminalData, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 960, 540));
+
         Menu.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         criminalrec.setBackground(new java.awt.Color(22, 41, 42));
@@ -811,7 +833,10 @@ public class HomePanel extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void criminaldataActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_criminaldataActionPerformed
-    
+         Crimirecord.setVisible(false);
+        CriminalData.setVisible(true);
+         Menu.setVisible(false);
+        chargesFrame.setVisible(false);
     }//GEN-LAST:event_criminaldataActionPerformed
 
     private void settingActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_settingActionPerformed
@@ -1362,6 +1387,12 @@ private void addLabelToPanel(JPanel panel, String text, int x, int y, int width,
         // TODO add your handling code here:
     }//GEN-LAST:event_searchJailFieldActionPerformed
 
+    private void jToggleButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton2ActionPerformed
+      Menu.setVisible(true);
+      CriminalData.setVisible(false);
+      
+    }//GEN-LAST:event_jToggleButton2ActionPerformed
+
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
@@ -1397,6 +1428,8 @@ private void addLabelToPanel(JPanel panel, String text, int x, int y, int width,
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel BGimage;
     private javax.swing.JLabel Bg;
+    private javax.swing.JLabel Bg1;
+    private javax.swing.JPanel CriminalData;
     private javax.swing.JPanel Crimirecord;
     private javax.swing.JTextField DOBField;
     private javax.swing.JPanel DeletePanel;
@@ -1493,6 +1526,7 @@ private void addLabelToPanel(JPanel panel, String text, int x, int y, int width,
     private javax.swing.JPanel jPanel4;
     private javax.swing.JTextField jTextField9;
     private javax.swing.JToggleButton jToggleButton1;
+    private javax.swing.JToggleButton jToggleButton2;
     private javax.swing.JRadioButton maleRadioButton;
     private javax.swing.JButton search;
     private javax.swing.JLabel searchByCnicAddress;
