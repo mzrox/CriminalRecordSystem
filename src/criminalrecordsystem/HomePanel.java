@@ -747,6 +747,15 @@ public class HomePanel extends javax.swing.JFrame {
 
         getContentPane().add(CriminalData, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 960, 540));
 
+        Menu.addAncestorListener(new javax.swing.event.AncestorListener() {
+            public void ancestorAdded(javax.swing.event.AncestorEvent evt) {
+                MenuAncestorAdded(evt);
+            }
+            public void ancestorMoved(javax.swing.event.AncestorEvent evt) {
+            }
+            public void ancestorRemoved(javax.swing.event.AncestorEvent evt) {
+            }
+        });
         Menu.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         criminalrec.setBackground(new java.awt.Color(22, 41, 42));
@@ -831,13 +840,118 @@ public class HomePanel extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+public void displaySavedData(Connection conn, String query, JPanel panel) {
+    try {
+        // SQL query to fetch criminal and charges data based on CNIC
+        String sql = query;
 
+        PreparedStatement pstmt = conn.prepareStatement(sql);
+//        pstmt.setString(1, jailPattern); // Set the CNIC parameter
+
+        ResultSet rs = pstmt.executeQuery();
+
+        // Clear the JailSearchPanel before adding new data
+        panel.removeAll();
+        panel.setLayout(null); // Use absolute positioning
+        int yPosition = 20; // Initial y position for the first row of data
+        int lineHeight = 25; // Height of each row
+
+        // Add column headers
+        addLabelToPanel(panel, "CNIC", 45, yPosition, 100, 25);
+        addLabelToPanel(panel, "NAME", 220, yPosition, 100, 25);
+        addLabelToPanel(panel, "GENDER", 350, yPosition, 200, 25);
+        addLabelToPanel(panel, "OFFENSE", 440, yPosition, 150, 25);
+      addLabelToPanel(JailSearchPanel, "Gender", 600, yPosition, 100, 25);
+        addLabelToPanel(JailSearchPanel, "Offense", 710, yPosition, 100, 25);
+        addLabelToPanel(JailSearchPanel, "Offense Date", 820, yPosition, 100, 25);
+        addLabelToPanel(JailSearchPanel, "Offense Location", 930, yPosition, 150, 25);
+        addLabelToPanel(JailSearchPanel, "Penalty", 1090, yPosition, 100, 25);
+        addLabelToPanel(panel, "JAIL", 560, yPosition, 100, 25);
+
+        yPosition += lineHeight; // Move to the next row
+
+        // Iterate through the result set and add each row's data to the JailSearchPanel
+        while (rs.next()) {
+            String name = rs.getString("Name");
+            String cnic = rs.getString("Cnic");
+            String dob = rs.getString("dob");
+            String address = rs.getString("address");
+            String gender = rs.getString("gender");
+            String offense = rs.getString("noOfCharges");
+            String offenseDate = rs.getString("offenseDate");
+            String offenseLocation = rs.getString("offenseLocation");
+            String penalty = rs.getString("penalty");
+            String jail = rs.getString("Jail");
+
+            if (name == null) name = "N/A";
+            if (cnic == null) cnic = "N/A";
+            if (dob == null) dob = "N/A";
+            if (address == null) address = "N/A";
+            if (gender == null) gender = "N/A";
+            if (offense == null) offense = "N/A";
+            if (offenseDate == null) offenseDate = "N/A";
+            if (offenseLocation == null) offenseLocation = "N/A";
+            if (penalty == null) penalty = "N/A";
+            if (jail == null) jail = "N/A";
+
+            // Create labels for each piece of data and add them to the panel
+            addLabelToPanel(panel, cnic, 10, yPosition, 170, 25);
+            addLabelToPanel(panel, name, 140, yPosition, 220, 25);
+            addLabelToPanel(panel, gender, 350, yPosition, 200, 25);
+            addLabelToPanel(panel, offense, 460, yPosition, 150, 25);
+            addLabelToPanel(JailSearchPanel, gender, 600, yPosition, 100, 25);
+            addLabelToPanel(JailSearchPanel, offense, 710, yPosition, 100, 25);
+            addLabelToPanel(JailSearchPanel, offenseDate, 820, yPosition, 100, 25);
+            addLabelToPanel(JailSearchPanel, offenseLocation, 930, yPosition, 150, 25);
+            addLabelToPanel(JailSearchPanel, penalty, 1090, yPosition, 100, 25);
+            addLabelToPanel(panel, jail, 520, yPosition, 150, 25);
+
+            yPosition += lineHeight; // Move to the next row
+        }
+
+        // Revalidate and repaint the panel to reflect changes
+        panel.revalidate();
+        panel.repaint();
+
+        // Close ResultSet and PreparedStatement
+        rs.close();
+        pstmt.close();
+
+    } catch (SQLException e) {
+        System.err.println("Error fetching data: " + e.getMessage());
+    }
+}
     private void criminaldataActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_criminaldataActionPerformed
          Crimirecord.setVisible(false);
         CriminalData.setVisible(true);
-        
          Menu.setVisible(false);
         chargesFrame.setVisible(false);
+            String name = searchNameField.getText(); // Assuming cnicField is a JTextField for CNIC input
+
+        Connection conn = null;
+        try {
+            // Establish database connection
+            String url = "jdbc:mysql://localhost:3306/mysql";
+            String user = "root";
+            String password = "1234";
+            conn = DriverManager.getConnection(url, user, password);
+            // Call displaySavedData method with the provided CNIC
+            String query = "SELECT * FROM criminal c INNER JOIN charges ch ON c.cnic = ch.Ccnic";
+            displaySavedData(conn, query, NameSearchPanel);
+
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(this, "Error connecting to database: " + e.getMessage(), "Database Error", JOptionPane.ERROR_MESSAGE);
+        } finally {
+            // Close the database connection
+            if (conn != null) {
+                try {
+                    conn.close();
+                } catch (SQLException e) {
+                    System.err.println("Error closing connection: " + e.getMessage());
+                }
+            }
+        }
+
     }//GEN-LAST:event_criminaldataActionPerformed
 
     private void settingActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_settingActionPerformed
@@ -1350,88 +1464,7 @@ private void addLabelToPanel(JPanel panel, String text, int x, int y, int width,
     line.setForeground(color);
     panel.add(line);
 }
-public void displaySavedData(Connection conn, String j, String query, JPanel panel) {
-    try {
-        // SQL query to fetch criminal and charges data based on CNIC
-        String sql = query;
 
-        String jailPattern = "%" + j + "%";
-        PreparedStatement pstmt = conn.prepareStatement(sql);
-        pstmt.setString(1, jailPattern); // Set the CNIC parameter
-
-        ResultSet rs = pstmt.executeQuery();
-
-        // Clear the JailSearchPanel before adding new data
-        panel.removeAll();
-        panel.setLayout(null); // Use absolute positioning
-        int yPosition = 20; // Initial y position for the first row of data
-        int lineHeight = 25; // Height of each row
-
-        // Add column headers
-        addLabelToPanel(panel, "CNIC", 45, yPosition, 100, 25);
-        addLabelToPanel(panel, "NAME", 220, yPosition, 100, 25);
-        addLabelToPanel(panel, "GENDER", 350, yPosition, 200, 25);
-        addLabelToPanel(panel, "OFFENSE", 440, yPosition, 150, 25);
-      addLabelToPanel(JailSearchPanel, "Gender", 600, yPosition, 100, 25);
-        addLabelToPanel(JailSearchPanel, "Offense", 710, yPosition, 100, 25);
-        addLabelToPanel(JailSearchPanel, "Offense Date", 820, yPosition, 100, 25);
-        addLabelToPanel(JailSearchPanel, "Offense Location", 930, yPosition, 150, 25);
-        addLabelToPanel(JailSearchPanel, "Penalty", 1090, yPosition, 100, 25);
-        addLabelToPanel(panel, "JAIL", 560, yPosition, 100, 25);
-
-        yPosition += lineHeight; // Move to the next row
-
-        // Iterate through the result set and add each row's data to the JailSearchPanel
-        while (rs.next()) {
-            String name = rs.getString("Name");
-            String cnic = rs.getString("Cnic");
-            String dob = rs.getString("dob");
-            String address = rs.getString("address");
-            String gender = rs.getString("gender");
-            String offense = rs.getString("noOfCharges");
-            String offenseDate = rs.getString("offenseDate");
-            String offenseLocation = rs.getString("offenseLocation");
-            String penalty = rs.getString("penalty");
-            String jail = rs.getString("Jail");
-
-            if (name == null) name = "N/A";
-            if (cnic == null) cnic = "N/A";
-            if (dob == null) dob = "N/A";
-            if (address == null) address = "N/A";
-            if (gender == null) gender = "N/A";
-            if (offense == null) offense = "N/A";
-            if (offenseDate == null) offenseDate = "N/A";
-            if (offenseLocation == null) offenseLocation = "N/A";
-            if (penalty == null) penalty = "N/A";
-            if (jail == null) jail = "N/A";
-
-            // Create labels for each piece of data and add them to the panel
-            addLabelToPanel(panel, cnic, 10, yPosition, 170, 25);
-            addLabelToPanel(panel, name, 140, yPosition, 220, 25);
-            addLabelToPanel(panel, gender, 350, yPosition, 200, 25);
-            addLabelToPanel(panel, offense, 460, yPosition, 150, 25);
-            addLabelToPanel(JailSearchPanel, gender, 600, yPosition, 100, 25);
-            addLabelToPanel(JailSearchPanel, offense, 710, yPosition, 100, 25);
-            addLabelToPanel(JailSearchPanel, offenseDate, 820, yPosition, 100, 25);
-            addLabelToPanel(JailSearchPanel, offenseLocation, 930, yPosition, 150, 25);
-            addLabelToPanel(JailSearchPanel, penalty, 1090, yPosition, 100, 25);
-            addLabelToPanel(panel, jail, 520, yPosition, 150, 25);
-
-            yPosition += lineHeight; // Move to the next row
-        }
-
-        // Revalidate and repaint the panel to reflect changes
-        panel.revalidate();
-        panel.repaint();
-
-        // Close ResultSet and PreparedStatement
-        rs.close();
-        pstmt.close();
-
-    } catch (SQLException e) {
-        System.err.println("Error fetching data: " + e.getMessage());
-    }
-}
 
     private void jButton7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton7ActionPerformed
             String jail = (String) searchJailField.getSelectedItem(); // Assuming cnicField is a JTextField for CNIC input
@@ -1476,6 +1509,10 @@ public void displaySavedData(Connection conn, String j, String query, JPanel pan
       CriminalData.setVisible(false);
       
     }//GEN-LAST:event_jToggleButton2ActionPerformed
+
+    private void MenuAncestorAdded(javax.swing.event.AncestorEvent evt) {//GEN-FIRST:event_MenuAncestorAdded
+        // TODO add your handling code here:
+    }//GEN-LAST:event_MenuAncestorAdded
 
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
