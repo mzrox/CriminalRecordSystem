@@ -1,16 +1,22 @@
 
 package criminalrecordsystem;
+import java.io.DataInputStream;
+import java.io.IOException;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.net.SocketTimeoutException;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.Stack;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JOptionPane;
 
 public class Criminalrecord extends javax.swing.JFrame {
-
+public static Criminalrecord cr = new Criminalrecord();
     public Criminalrecord() {
         initComponents();
         Main.setVisible(true);
@@ -145,7 +151,9 @@ public class Criminalrecord extends javax.swing.JFrame {
                 // User authenticated successfully
                 JOptionPane.showMessageDialog(this, "Login Successful!");
                 Login.setVisible(false);
+                cr.setVisible(false);
                 new HomePanel().setVisible(true);
+                
                 // Proceed to the next page or perform any other action
             } else {
                 // Invalid username or password
@@ -242,13 +250,11 @@ private void registerNewUser(String username, String password) {
             java.util.logging.Logger.getLogger(Criminalrecord.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
         //</editor-fold>
-
+        
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
-               
-                    
-                new Criminalrecord().setVisible(true);
+                cr.setVisible(true);
             }
         });
     }
