@@ -37,6 +37,9 @@ public class HomePanel extends javax.swing.JFrame {
         CriminalDataPanel.setVisible(false);
         Menu.setVisible(true);
         chargesFrame.setVisible(false);
+        crimestats.setVisible(false);
+        VisitorRecord.setVisible(false);
+       
         serverNotificationScroll.setVisible(false);
     }
 
@@ -159,6 +162,48 @@ public class HomePanel extends javax.swing.JFrame {
         CriminalDataPanel = new javax.swing.JPanel();
         jToggleButton2 = new javax.swing.JToggleButton();
         Bg1 = new javax.swing.JLabel();
+        VisitorRecord = new javax.swing.JPanel();
+        jLabel57 = new javax.swing.JLabel();
+        jLabel58 = new javax.swing.JLabel();
+        jLabel59 = new javax.swing.JLabel();
+        jLabel61 = new javax.swing.JLabel();
+        jLabel15 = new javax.swing.JLabel();
+        jLabel39 = new javax.swing.JLabel();
+        jLabel20 = new javax.swing.JLabel();
+        Vnum = new javax.swing.JTextField();
+        time = new javax.swing.JTextField();
+        Vcnic = new javax.swing.JTextField();
+        ccnic = new javax.swing.JTextField();
+        Vname = new javax.swing.JTextField();
+        cname = new javax.swing.JTextField();
+        place = new javax.swing.JComboBox<>();
+        jLabel60 = new javax.swing.JLabel();
+        jButton1 = new javax.swing.JButton();
+        jToggleButton4 = new javax.swing.JToggleButton();
+        jLabel56 = new javax.swing.JLabel();
+        crimestats = new javax.swing.JPanel();
+        crime1 = new javax.swing.JButton();
+        crime2 = new javax.swing.JButton();
+        crime3 = new javax.swing.JButton();
+        crime4 = new javax.swing.JButton();
+        crime5 = new javax.swing.JButton();
+        crime6 = new javax.swing.JButton();
+        crime7 = new javax.swing.JButton();
+        crime8 = new javax.swing.JButton();
+        crime9 = new javax.swing.JButton();
+        crime10 = new javax.swing.JButton();
+        robbery = new javax.swing.JLabel();
+        rape = new javax.swing.JLabel();
+        murder = new javax.swing.JLabel();
+        motortheft = new javax.swing.JLabel();
+        miscel = new javax.swing.JLabel();
+        locallaws = new javax.swing.JLabel();
+        kidnapping = new javax.swing.JLabel();
+        PunjabCP = new javax.swing.JLabel();
+        hurt = new javax.swing.JLabel();
+        burglary = new javax.swing.JLabel();
+        jToggleButton3 = new javax.swing.JToggleButton();
+        jLabel11 = new javax.swing.JLabel();
         Menu = new javax.swing.JPanel();
         criminalrec = new javax.swing.JButton();
         visitor = new javax.swing.JButton();
@@ -169,6 +214,8 @@ public class HomePanel extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        setMaximumSize(new java.awt.Dimension(960, 540));
+        setMinimumSize(new java.awt.Dimension(960, 540));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         serverNotificationScroll.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
@@ -798,6 +845,263 @@ public class HomePanel extends javax.swing.JFrame {
 
         getContentPane().add(CriminalData, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 960, 540));
 
+        VisitorRecord.setBackground(new java.awt.Color(24, 41, 42));
+        VisitorRecord.setMaximumSize(new java.awt.Dimension(960, 540));
+        VisitorRecord.setMinimumSize(new java.awt.Dimension(960, 540));
+        VisitorRecord.setPreferredSize(new java.awt.Dimension(960, 540));
+        VisitorRecord.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel57.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel57.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel57.setText("Criminal CNIC");
+        VisitorRecord.add(jLabel57, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 440, 190, 20));
+
+        jLabel58.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel58.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel58.setText("Visiting Place");
+        VisitorRecord.add(jLabel58, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 290, 150, 40));
+
+        jLabel59.setFont(new java.awt.Font("SimSun", 1, 24)); // NOI18N
+        jLabel59.setForeground(new java.awt.Color(204, 204, 255));
+        jLabel59.setText("Criminal details");
+        VisitorRecord.add(jLabel59, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 370, 220, 30));
+
+        jLabel61.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel61.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel61.setText("Visitor's cnic");
+        VisitorRecord.add(jLabel61, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 230, 180, 20));
+
+        jLabel15.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel15.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel15.setText("Visitor's number");
+        VisitorRecord.add(jLabel15, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 160, 190, 20));
+
+        jLabel39.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel39.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel39.setText("Visitor's name");
+        VisitorRecord.add(jLabel39, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 150, 180, 30));
+
+        jLabel20.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel20.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel20.setText("Criminal name");
+        VisitorRecord.add(jLabel20, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 440, 150, -1));
+        VisitorRecord.add(Vnum, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 160, 170, 20));
+        VisitorRecord.add(time, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 230, 170, 20));
+        VisitorRecord.add(Vcnic, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 230, 170, 20));
+        VisitorRecord.add(ccnic, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 440, 170, 20));
+        VisitorRecord.add(Vname, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 160, 170, 20));
+        VisitorRecord.add(cname, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 440, 170, 20));
+
+        place.setBackground(new java.awt.Color(170, 171, 171));
+        place.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "             -- Select Jail -- ", "Kot Lakhpat Jail (Lahore)", "District Jail ", "Lahore Camp Jail", "Lahore Adiala Jail", "(Central Jail Rawalpindi)", "Central Jail Gujranwala", "Central Jail Faisalabad", "District Jail Sheikhupura", "District Jail Sialkot", "District Jail Multan", "District Jail Bahawalpur", "Central Prison Karachi", "Malir Jail Women Jail", "Karachi Central Jail", "Hyderabad District Jail", "Sukkur District Jail Larkana", "Central Prison Peshawar", "Haripur Central Jail", "District Jail Dera Ismail Khan", "District Jail Mardan", "Central Jail Quetta", "District Jail Gwadar", "District Jail Khuzdar", "Central Jail Gilgit", "Central Jail Mirpur", "District Jail Muzaffarabad" }));
+        place.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                placeActionPerformed(evt);
+            }
+        });
+        VisitorRecord.add(place, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 300, 180, 20));
+
+        jLabel60.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel60.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel60.setText("Time allowed");
+        VisitorRecord.add(jLabel60, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 220, 130, 40));
+
+        jButton1.setBackground(new java.awt.Color(24, 41, 42));
+        jButton1.setForeground(new java.awt.Color(170, 171, 171));
+        jButton1.setText("Save");
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
+        VisitorRecord.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 500, 110, -1));
+
+        jToggleButton4.setBackground(new java.awt.Color(22, 41, 42));
+        jToggleButton4.setForeground(new java.awt.Color(170, 171, 171));
+        jToggleButton4.setText("Back");
+        jToggleButton4.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jToggleButton4ActionPerformed(evt);
+            }
+        });
+        VisitorRecord.add(jToggleButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 70, 20));
+
+        jLabel56.setIcon(new javax.swing.ImageIcon(getClass().getResource("/IMAGES/VISITOR-DETAIL.png"))); // NOI18N
+        VisitorRecord.add(jLabel56, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 960, 540));
+
+        getContentPane().add(VisitorRecord, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 960, 540));
+
+        crimestats.setFocusTraversalPolicyProvider(true);
+        crimestats.setMaximumSize(new java.awt.Dimension(960, 540));
+        crimestats.setMinimumSize(new java.awt.Dimension(960, 540));
+        crimestats.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        crime1.setBackground(new java.awt.Color(22, 41, 42));
+        crime1.setFont(new java.awt.Font("SimSun", 1, 14)); // NOI18N
+        crime1.setForeground(new java.awt.Color(170, 171, 171));
+        crime1.setText("Burglary");
+        crime1.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        crime1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                crime1ActionPerformed(evt);
+            }
+        });
+        crimestats.add(crime1, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 120, 190, 30));
+
+        crime2.setBackground(new java.awt.Color(22, 41, 42));
+        crime2.setFont(new java.awt.Font("SimSun", 1, 14)); // NOI18N
+        crime2.setForeground(new java.awt.Color(170, 171, 171));
+        crime2.setText("Hurt");
+        crime2.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        crime2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                crime2ActionPerformed(evt);
+            }
+        });
+        crimestats.add(crime2, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 160, 190, 30));
+
+        crime3.setBackground(new java.awt.Color(22, 41, 42));
+        crime3.setFont(new java.awt.Font("SimSun", 1, 14)); // NOI18N
+        crime3.setForeground(new java.awt.Color(170, 171, 171));
+        crime3.setText("Punjab Crime Profile");
+        crime3.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        crime3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                crime3ActionPerformed(evt);
+            }
+        });
+        crimestats.add(crime3, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 200, 190, 30));
+
+        crime4.setBackground(new java.awt.Color(22, 41, 42));
+        crime4.setFont(new java.awt.Font("SimSun", 1, 14)); // NOI18N
+        crime4.setForeground(new java.awt.Color(170, 171, 171));
+        crime4.setText("Kidnapping/Abduction");
+        crime4.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        crime4.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                crime4ActionPerformed(evt);
+            }
+        });
+        crimestats.add(crime4, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 240, 190, 30));
+
+        crime5.setBackground(new java.awt.Color(22, 41, 42));
+        crime5.setFont(new java.awt.Font("SimSun", 1, 14)); // NOI18N
+        crime5.setForeground(new java.awt.Color(170, 171, 171));
+        crime5.setText("Local and special laws");
+        crime5.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        crime5.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                crime5ActionPerformed(evt);
+            }
+        });
+        crimestats.add(crime5, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 280, 190, 30));
+
+        crime6.setBackground(new java.awt.Color(22, 41, 42));
+        crime6.setFont(new java.awt.Font("SimSun", 1, 14)); // NOI18N
+        crime6.setForeground(new java.awt.Color(170, 171, 171));
+        crime6.setText("Miscellaneous");
+        crime6.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        crime6.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                crime6ActionPerformed(evt);
+            }
+        });
+        crimestats.add(crime6, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 320, 190, 30));
+
+        crime7.setBackground(new java.awt.Color(22, 41, 42));
+        crime7.setFont(new java.awt.Font("SimSun", 1, 14)); // NOI18N
+        crime7.setForeground(new java.awt.Color(170, 171, 171));
+        crime7.setText("Motor Vehicle Theft");
+        crime7.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        crime7.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                crime7ActionPerformed(evt);
+            }
+        });
+        crimestats.add(crime7, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 360, 190, 30));
+
+        crime8.setBackground(new java.awt.Color(22, 41, 42));
+        crime8.setFont(new java.awt.Font("SimSun", 1, 14)); // NOI18N
+        crime8.setForeground(new java.awt.Color(170, 171, 171));
+        crime8.setText("Murder");
+        crime8.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        crime8.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                crime8ActionPerformed(evt);
+            }
+        });
+        crimestats.add(crime8, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 400, 190, 30));
+
+        crime9.setBackground(new java.awt.Color(22, 41, 42));
+        crime9.setFont(new java.awt.Font("SimSun", 1, 14)); // NOI18N
+        crime9.setForeground(new java.awt.Color(170, 171, 171));
+        crime9.setText("Robbery");
+        crime9.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        crime9.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                crime9ActionPerformed(evt);
+            }
+        });
+        crimestats.add(crime9, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 480, 190, 30));
+
+        crime10.setBackground(new java.awt.Color(22, 41, 42));
+        crime10.setFont(new java.awt.Font("SimSun", 1, 14)); // NOI18N
+        crime10.setForeground(new java.awt.Color(170, 171, 171));
+        crime10.setText("Rape");
+        crime10.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        crime10.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                crime10ActionPerformed(evt);
+            }
+        });
+        crimestats.add(crime10, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 440, 190, 30));
+
+        robbery.setIcon(new javax.swing.ImageIcon(getClass().getResource("/IMAGES/10.png"))); // NOI18N
+        crimestats.add(robbery, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 120, 570, 400));
+
+        rape.setIcon(new javax.swing.ImageIcon(getClass().getResource("/IMAGES/9.png"))); // NOI18N
+        crimestats.add(rape, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 120, 570, 400));
+
+        murder.setIcon(new javax.swing.ImageIcon(getClass().getResource("/IMAGES/8.png"))); // NOI18N
+        crimestats.add(murder, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 120, 570, 400));
+
+        motortheft.setIcon(new javax.swing.ImageIcon(getClass().getResource("/IMAGES/7.png"))); // NOI18N
+        crimestats.add(motortheft, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 120, 570, 400));
+
+        miscel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/IMAGES/6.png"))); // NOI18N
+        crimestats.add(miscel, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 120, 570, 400));
+
+        locallaws.setIcon(new javax.swing.ImageIcon(getClass().getResource("/IMAGES/5.png"))); // NOI18N
+        crimestats.add(locallaws, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 120, 570, 400));
+
+        kidnapping.setIcon(new javax.swing.ImageIcon(getClass().getResource("/IMAGES/4.png"))); // NOI18N
+        crimestats.add(kidnapping, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 120, 570, 400));
+
+        PunjabCP.setIcon(new javax.swing.ImageIcon(getClass().getResource("/IMAGES/3.png"))); // NOI18N
+        crimestats.add(PunjabCP, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 120, 570, 400));
+
+        hurt.setIcon(new javax.swing.ImageIcon(getClass().getResource("/IMAGES/2.png"))); // NOI18N
+        crimestats.add(hurt, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 120, 570, 400));
+
+        burglary.setIcon(new javax.swing.ImageIcon(getClass().getResource("/IMAGES/1.png"))); // NOI18N
+        crimestats.add(burglary, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 120, 570, 400));
+
+        jToggleButton3.setBackground(new java.awt.Color(22, 41, 42));
+        jToggleButton3.setForeground(new java.awt.Color(170, 171, 171));
+        jToggleButton3.setText("Back");
+        jToggleButton3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jToggleButton3ActionPerformed(evt);
+            }
+        });
+        crimestats.add(jToggleButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 70, 20));
+
+        jLabel11.setIcon(new javax.swing.ImageIcon(getClass().getResource("/IMAGES/crime-Stat.png"))); // NOI18N
+        crimestats.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 960, -1));
+
+        getContentPane().add(crimestats, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 960, 540));
+
+        Menu.setMaximumSize(new java.awt.Dimension(960, 540));
         Menu.addAncestorListener(new javax.swing.event.AncestorListener() {
             public void ancestorAdded(javax.swing.event.AncestorEvent evt) {
                 MenuAncestorAdded(evt);
@@ -873,9 +1177,9 @@ public class HomePanel extends javax.swing.JFrame {
         BGimage.setBackground(new java.awt.Color(22, 41, 42));
         BGimage.setForeground(new java.awt.Color(170, 171, 171));
         BGimage.setIcon(new javax.swing.ImageIcon(getClass().getResource("/IMAGES/Login-Screen-Criminal-management-System.png"))); // NOI18N
-        Menu.add(BGimage, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 950, 540));
+        Menu.add(BGimage, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 960, 540));
 
-        getContentPane().add(Menu, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 960, 530));
+        getContentPane().add(Menu, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 960, 540));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -1034,6 +1338,7 @@ private void Server() {
     private void criminaldataActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_criminaldataActionPerformed
          Crimirecord.setVisible(false);
         CriminalData.setVisible(true);
+        crimestats.setVisible(false);
         CriminalDataPanel.setVisible(true);
         CriminalDataScrollPanel.setVisible(true);
          Menu.setVisible(false);
@@ -1067,11 +1372,12 @@ private void Server() {
     }//GEN-LAST:event_criminaldataActionPerformed
 
     private void settingActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_settingActionPerformed
-     
+crimestats.setVisible(false);     
     }//GEN-LAST:event_settingActionPerformed
 
     private void visitorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_visitorActionPerformed
-     
+      Menu.setVisible(false);
+        VisitorRecord.setVisible(true);
     }//GEN-LAST:event_visitorActionPerformed
 
     private void criminalrecActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_criminalrecActionPerformed
@@ -1081,6 +1387,7 @@ private void Server() {
       SearchTab.setVisible(false);
       DeletePanel.setVisible(false);
         Crimirecord.setVisible(true);
+        crimestats.setVisible(false);
     }//GEN-LAST:event_criminalrecActionPerformed
 
     private void searchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchActionPerformed
@@ -1092,7 +1399,19 @@ private void Server() {
     }//GEN-LAST:event_searchActionPerformed
 
     private void crimestatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_crimestatActionPerformed
-       
+        Menu.setVisible(false);
+        crimestats.setVisible(true);
+         burglary.setVisible(false);
+       hurt.setVisible(false);
+       PunjabCP.setVisible(false);
+       kidnapping.setVisible(false);
+       locallaws.setVisible(false);
+       miscel.setVisible(false);
+       motortheft.setVisible(false);
+       murder.setVisible(false);
+       rape.setVisible(false);
+       robbery.setVisible(false); 
+
     }//GEN-LAST:event_crimestatActionPerformed
 
     private void addActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addActionPerformed
@@ -1648,6 +1967,198 @@ boolean b = false;
         // TODO add your handling code here:
     }//GEN-LAST:event_notificationCounterMouseClicked
 
+    private void crime7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_crime7ActionPerformed
+  burglary.setVisible(false);
+       hurt.setVisible(false);
+       PunjabCP.setVisible(false);
+       kidnapping.setVisible(false);
+       locallaws.setVisible(false);
+       miscel.setVisible(false);
+       motortheft.setVisible(true);
+       murder.setVisible(false);
+       rape.setVisible(false);
+       robbery.setVisible(false);        // TODO add your handling code here:
+    }//GEN-LAST:event_crime7ActionPerformed
+
+    private void crime3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_crime3ActionPerformed
+        burglary.setVisible(false);
+       hurt.setVisible(false);
+       PunjabCP.setVisible(true);
+       kidnapping.setVisible(false);
+       locallaws.setVisible(false);
+       miscel.setVisible(false);
+       motortheft.setVisible(false);
+       murder.setVisible(false);
+       rape.setVisible(false);
+       robbery.setVisible(false);
+    }//GEN-LAST:event_crime3ActionPerformed
+
+    private void crime5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_crime5ActionPerformed
+  burglary.setVisible(false);
+       hurt.setVisible(false);
+       PunjabCP.setVisible(false);
+       kidnapping.setVisible(false);
+       locallaws.setVisible(true);
+       miscel.setVisible(false);
+       motortheft.setVisible(false);
+       murder.setVisible(false);
+       rape.setVisible(false);
+       robbery.setVisible(false);        // TODO add your handling code here:
+    }//GEN-LAST:event_crime5ActionPerformed
+
+    private void crime6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_crime6ActionPerformed
+  burglary.setVisible(true);
+       hurt.setVisible(false);
+       PunjabCP.setVisible(false);
+       kidnapping.setVisible(false);
+       locallaws.setVisible(false);
+       miscel.setVisible(false);
+       motortheft.setVisible(false);
+       murder.setVisible(false);
+       rape.setVisible(false);
+       robbery.setVisible(false);        // TODO add your handling code here:
+    }//GEN-LAST:event_crime6ActionPerformed
+
+    private void crime2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_crime2ActionPerformed
+        burglary.setVisible(false);
+       hurt.setVisible(false);
+       PunjabCP.setVisible(false);
+       kidnapping.setVisible(false);
+       locallaws.setVisible(false);
+       miscel.setVisible(true);
+       motortheft.setVisible(false);
+       murder.setVisible(false);
+       rape.setVisible(false);
+       robbery.setVisible(false);
+    }//GEN-LAST:event_crime2ActionPerformed
+
+    private void crime1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_crime1ActionPerformed
+       burglary.setVisible(false);
+       hurt.setVisible(false);
+       PunjabCP.setVisible(false);
+       kidnapping.setVisible(false);
+       locallaws.setVisible(false);
+       miscel.setVisible(false);
+       motortheft.setVisible(false);
+       murder.setVisible(true);
+       rape.setVisible(false);
+       robbery.setVisible(false);
+    }//GEN-LAST:event_crime1ActionPerformed
+
+    private void crime8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_crime8ActionPerformed
+          burglary.setVisible(true);
+       hurt.setVisible(false);
+       PunjabCP.setVisible(false);
+       kidnapping.setVisible(false);
+       locallaws.setVisible(false);
+       miscel.setVisible(false);
+       motortheft.setVisible(false);
+       murder.setVisible(false);
+       rape.setVisible(false);
+       robbery.setVisible(false);
+    }//GEN-LAST:event_crime8ActionPerformed
+
+    private void crime9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_crime9ActionPerformed
+  burglary.setVisible(false);
+       hurt.setVisible(false);
+       PunjabCP.setVisible(false);
+       kidnapping.setVisible(false);
+       locallaws.setVisible(false);
+       miscel.setVisible(false);
+       motortheft.setVisible(false);
+       murder.setVisible(false);
+       rape.setVisible(false);
+       robbery.setVisible(true);        // TODO add your handling code here:
+    }//GEN-LAST:event_crime9ActionPerformed
+
+    private void crime4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_crime4ActionPerformed
+  burglary.setVisible(false);
+       hurt.setVisible(false);
+       PunjabCP.setVisible(false);
+       kidnapping.setVisible(true);
+       locallaws.setVisible(false);
+       miscel.setVisible(false);
+       motortheft.setVisible(false);
+       murder.setVisible(false);
+       rape.setVisible(false);
+       robbery.setVisible(false);        // TODO add your handling code here:
+    }//GEN-LAST:event_crime4ActionPerformed
+
+    private void jToggleButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton3ActionPerformed
+           Menu.setVisible(true);
+      crimestats.setVisible(false);
+    }//GEN-LAST:event_jToggleButton3ActionPerformed
+
+    private void crime10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_crime10ActionPerformed
+  burglary.setVisible(false);
+       hurt.setVisible(false);
+       PunjabCP.setVisible(false);
+       kidnapping.setVisible(false);
+       locallaws.setVisible(false);
+       miscel.setVisible(false);
+       motortheft.setVisible(false);
+       murder.setVisible(false);
+       rape.setVisible(true);
+       robbery.setVisible(false);        // TODO add your handling code here:
+    }//GEN-LAST:event_crime10ActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        String visitorName = Vname.getText();
+        String visitorCnic = Vcnic.getText();
+        String visitTime = time.getText();
+        String visitorNum = Vnum.getText();
+        String Place = (String) place.getSelectedItem();
+        String criminalName = cname.getText();
+        String criminalCnic = ccnic.getText();
+
+        // Database connection details
+        String url = "jdbc:mysql://localhost:3306/mysql"; // Adjust URL as needed
+        String username = "root"; // Replace with your MySQL username
+        String password = "1234"; // Replace with your MySQL password
+
+        String checkCnicSql = "SELECT COUNT(*) FROM criminalrecord WHERE cnic = ?";
+        String insertSql = "INSERT INTO visitors (visitorname, visitorcnic, timeallowed, visitorno, visitingplace, criminalname, criminalCnic) VALUES (?, ?, ?, ?, ?, ?, ?)";
+
+        try (Connection conn = DriverManager.getConnection(url, username, password);
+            PreparedStatement checkCnicStmt = conn.prepareStatement(checkCnicSql);
+            PreparedStatement insertStmt = conn.prepareStatement(insertSql)) {
+
+            // Check if the CNIC exists in the criminalrecord table
+            checkCnicStmt.setString(1, criminalCnic);
+            ResultSet rs = checkCnicStmt.executeQuery();
+            if (rs.next() && rs.getInt(1) > 0) {
+                // CNIC exists, proceed with insertion
+                insertStmt.setString(1, visitorName);
+                insertStmt.setString(2, visitorCnic);
+                insertStmt.setString(3, visitTime);
+                insertStmt.setString(4, visitorNum);
+                insertStmt.setString(5, Place);
+                insertStmt.setString(6, criminalName);
+                insertStmt.setString(7, criminalCnic);
+
+                insertStmt.executeUpdate();
+
+                JOptionPane.showMessageDialog(null, "Data saved successfully");
+            } else {
+                // CNIC does not exist, show an error message
+                JOptionPane.showMessageDialog(null, "Criminal CNIC does not exist in the criminal record");
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(null, "Error saving data: " + e.getMessage());
+        }      // TODO add your handling code here:
+    }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void placeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_placeActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_placeActionPerformed
+
+    private void jToggleButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton4ActionPerformed
+       VisitorRecord.setVisible(false);
+       Menu.setVisible(true);
+    }//GEN-LAST:event_jToggleButton4ActionPerformed
+
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
@@ -1702,19 +2213,38 @@ boolean b = false;
     private javax.swing.JComboBox<String> OffenseField;
     private javax.swing.JTextField OffenseLocationField;
     private javax.swing.JTextField PenaltyField;
+    private javax.swing.JLabel PunjabCP;
     private javax.swing.JButton Save;
     private javax.swing.JTabbedPane SearchTab;
+    private javax.swing.JTextField Vcnic;
+    private javax.swing.JPanel VisitorRecord;
+    private javax.swing.JTextField Vname;
+    private javax.swing.JTextField Vnum;
     private javax.swing.JButton add;
     private javax.swing.JPanel addRecord;
     private javax.swing.JTextField addressField;
+    private javax.swing.JLabel burglary;
     private javax.swing.ButtonGroup buttonGroup1;
+    private javax.swing.JTextField ccnic;
     private javax.swing.JButton chargesAddButton;
     private javax.swing.JButton chargesAddNewButton;
     private javax.swing.JInternalFrame chargesFrame;
+    private javax.swing.JTextField cname;
     private javax.swing.JTextField cnicField;
     private javax.swing.JTextField cnicField1;
     private javax.swing.JTextField cnicField2;
+    private javax.swing.JButton crime1;
+    private javax.swing.JButton crime10;
+    private javax.swing.JButton crime2;
+    private javax.swing.JButton crime3;
+    private javax.swing.JButton crime4;
+    private javax.swing.JButton crime5;
+    private javax.swing.JButton crime6;
+    private javax.swing.JButton crime7;
+    private javax.swing.JButton crime8;
+    private javax.swing.JButton crime9;
     private javax.swing.JButton crimestat;
+    private javax.swing.JPanel crimestats;
     private javax.swing.JButton criminaldata;
     private javax.swing.JButton criminalrec;
     private javax.swing.JButton delete;
@@ -1723,6 +2253,8 @@ boolean b = false;
     private javax.swing.JButton edit;
     private javax.swing.JRadioButton femaleRadioButton;
     private javax.swing.JTextField fullNameField;
+    private javax.swing.JLabel hurt;
+    private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton4;
     private javax.swing.JButton jButton5;
@@ -1731,14 +2263,17 @@ boolean b = false;
     private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel14;
+    private javax.swing.JLabel jLabel15;
     private javax.swing.JLabel jLabel16;
     private javax.swing.JLabel jLabel17;
     private javax.swing.JLabel jLabel18;
     private javax.swing.JLabel jLabel19;
     private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel20;
     private javax.swing.JLabel jLabel21;
     private javax.swing.JLabel jLabel23;
     private javax.swing.JLabel jLabel24;
@@ -1757,6 +2292,7 @@ boolean b = false;
     private javax.swing.JLabel jLabel36;
     private javax.swing.JLabel jLabel37;
     private javax.swing.JLabel jLabel38;
+    private javax.swing.JLabel jLabel39;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel40;
     private javax.swing.JLabel jLabel41;
@@ -1775,7 +2311,13 @@ boolean b = false;
     private javax.swing.JLabel jLabel53;
     private javax.swing.JLabel jLabel54;
     private javax.swing.JLabel jLabel55;
+    private javax.swing.JLabel jLabel56;
+    private javax.swing.JLabel jLabel57;
+    private javax.swing.JLabel jLabel58;
+    private javax.swing.JLabel jLabel59;
     private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel60;
+    private javax.swing.JLabel jLabel61;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
@@ -1785,8 +2327,18 @@ boolean b = false;
     private javax.swing.JTextField jTextField9;
     private javax.swing.JToggleButton jToggleButton1;
     private javax.swing.JToggleButton jToggleButton2;
+    private javax.swing.JToggleButton jToggleButton3;
+    private javax.swing.JToggleButton jToggleButton4;
+    private javax.swing.JLabel kidnapping;
+    private javax.swing.JLabel locallaws;
     private javax.swing.JRadioButton maleRadioButton;
+    private javax.swing.JLabel miscel;
+    private javax.swing.JLabel motortheft;
+    private javax.swing.JLabel murder;
     private javax.swing.JLabel notificationCounter;
+    private javax.swing.JComboBox<String> place;
+    private javax.swing.JLabel rape;
+    private javax.swing.JLabel robbery;
     private javax.swing.JButton search;
     private javax.swing.JLabel searchByCnicAddress;
     private javax.swing.JLabel searchByCnicCharges;
@@ -1803,6 +2355,7 @@ boolean b = false;
     private javax.swing.JPanel serverNotification;
     private javax.swing.JScrollPane serverNotificationScroll;
     private javax.swing.JButton setting;
+    private javax.swing.JTextField time;
     private javax.swing.JButton visitor;
     // End of variables declaration//GEN-END:variables
 }
