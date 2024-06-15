@@ -3,18 +3,26 @@ package criminalrecordsystem;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.io.DataInputStream;
+import java.io.IOException;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.net.SocketTimeoutException;
 import javax.swing.JOptionPane;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.sql.ResultSet;
+import java.util.Stack;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
 public class HomePanel extends javax.swing.JFrame {
     private int n = 0;
     private Criminal addCriminal = new Criminal();
@@ -22,12 +30,14 @@ public class HomePanel extends javax.swing.JFrame {
     private int addI = 0;
     public HomePanel() {
         initComponents();
+        startServer(true);
         CriminalDataScrollPanel.setVisible(false);
         Crimirecord.setVisible(false);
        CriminalData.setVisible(false);
         CriminalDataPanel.setVisible(false);
         Menu.setVisible(true);
         chargesFrame.setVisible(false);
+        serverNotificationScroll.setVisible(false);
     }
 
     @SuppressWarnings("unchecked")
@@ -35,6 +45,10 @@ public class HomePanel extends javax.swing.JFrame {
     private void initComponents() {
 
         buttonGroup1 = new javax.swing.ButtonGroup();
+        serverNotificationScroll = new javax.swing.JScrollPane();
+        serverNotification = new javax.swing.JPanel();
+        notificationCounter = new javax.swing.JLabel();
+        jLabel1 = new javax.swing.JLabel();
         Crimirecord = new javax.swing.JPanel();
         add = new javax.swing.JButton();
         edit = new javax.swing.JButton();
@@ -156,6 +170,32 @@ public class HomePanel extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        serverNotificationScroll.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
+
+        serverNotification.setBackground(new java.awt.Color(24, 41, 42));
+        serverNotificationScroll.setViewportView(serverNotification);
+
+        getContentPane().add(serverNotificationScroll, new org.netbeans.lib.awtextra.AbsoluteConstraints(620, 60, 320, 460));
+
+        notificationCounter.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
+        notificationCounter.setForeground(new java.awt.Color(255, 255, 255));
+        notificationCounter.setText("0");
+        notificationCounter.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                notificationCounterMouseClicked(evt);
+            }
+        });
+        getContentPane().add(notificationCounter, new org.netbeans.lib.awtextra.AbsoluteConstraints(911, 18, 20, 20));
+
+        jLabel1.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/IMAGES/noti_2.png"))); // NOI18N
+        jLabel1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jLabel1MouseClicked(evt);
+            }
+        });
+        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(890, 20, 34, 37));
 
         Crimirecord.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
@@ -839,7 +879,94 @@ public class HomePanel extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-public void displaySavedData(Connection conn, String query, JPanel panel) {
+private Stack<String> messageStack = new Stack<>();
+private Thread serverThread;
+private volatile boolean running;
+
+private void startServer(Boolean var) {
+    if (var) {
+        running = true;
+        serverThread = new Thread(this::Server);
+        serverThread.start();
+    } else {
+        running = false;
+        if (serverThread != null) {
+            try {
+                serverThread.join();
+            } catch (InterruptedException e) {
+                JOptionPane.showMessageDialog(null, "Error stopping server thread. " + e);
+            }
+        }
+    }
+}
+private JTextArea textArea; 
+private void Server() {
+        ServerSocket serverSocket = null;
+        try {
+            serverSocket = new ServerSocket(1234);
+            JOptionPane.showMessageDialog(null, "Server started on port 1234.");
+
+            // Initialize the JTextArea and add it to the serverNotification panel
+            textArea = new JTextArea();
+            textArea.setEditable(false);
+            textArea.setFont(new Font("simsun", Font.PLAIN, 16));
+            textArea.setForeground(new Color(171, 170, 170));
+            textArea.setBackground(new Color(24,41,42));
+            textArea.setLineWrap(true);
+            textArea.setWrapStyleWord(true);
+
+            JScrollPane scrollPane = new JScrollPane(textArea);
+            scrollPane.setBounds(0, 0, 310, 460);
+            serverNotification.setLayout(null);
+            serverNotification.setBackground(new Color(24,41,42));
+            serverNotification.add(scrollPane);
+
+            while (running) {
+                try {
+                    serverSocket.setSoTimeout(1000);  // Set timeout for accept() method to check running flag periodically
+                    Socket s = serverSocket.accept();
+                    DataInputStream dt = new DataInputStream(s.getInputStream());
+                    String message = dt.readUTF();
+                    messageStack.push(message);  // Push the message onto the stack
+                    updateServerNotification();  // Update the server notification panel
+                    notificationCounter.setText(""+messageStack.size());
+                    s.close();  // Close the client socket after handling the message
+                } catch (SocketTimeoutException e) {
+                    // Timeout to check the running condition
+                } catch (IOException e) {
+                    if (!running) {
+                        JOptionPane.showMessageDialog(null, "Server stopped.");
+                        break;
+                    }
+                    JOptionPane.showMessageDialog(null, "ERROR CONNECTING. " + e);
+                }
+            }
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(null, "Could not start server. " + e);
+        } finally {
+            try {
+                if (serverSocket != null && !serverSocket.isClosed()) {
+                    serverSocket.close();
+                }
+            } catch (IOException e) {
+                JOptionPane.showMessageDialog(null, "Error closing server socket. " + e);
+            }
+        }
+    }
+
+    private void updateServerNotification() {
+        // Clear the text area
+        textArea.setText("");
+
+        // Append each message in the stack to the text area
+        for (String message : messageStack) {
+            textArea.append(message + "\n\n");
+        }
+
+        // Scroll to the bottom of the text area
+        textArea.setCaretPosition(textArea.getDocument().getLength());
+    }
+    public void displaySavedData(Connection conn, String query, JPanel panel) {
     try {
         
         String sql = query;
@@ -1505,6 +1632,21 @@ private void addLabelToPanel(JPanel panel, String text, int x, int y, int width,
     private void MenuAncestorAdded(javax.swing.event.AncestorEvent evt) {//GEN-FIRST:event_MenuAncestorAdded
         // TODO add your handling code here:
     }//GEN-LAST:event_MenuAncestorAdded
+boolean b = false;
+    private void jLabel1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel1MouseClicked
+        if(b == true){
+            b = false;
+            serverNotificationScroll.setVisible(b);
+        }else{
+            b = true;
+            serverNotificationScroll.setVisible(b);
+        }
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jLabel1MouseClicked
+
+    private void notificationCounterMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_notificationCounterMouseClicked
+        // TODO add your handling code here:
+    }//GEN-LAST:event_notificationCounterMouseClicked
 
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
@@ -1587,6 +1729,7 @@ private void addLabelToPanel(JPanel panel, String text, int x, int y, int width,
     private javax.swing.JButton jButton6;
     private javax.swing.JButton jButton7;
     private javax.swing.JComboBox<String> jComboBox1;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel13;
@@ -1643,6 +1786,7 @@ private void addLabelToPanel(JPanel panel, String text, int x, int y, int width,
     private javax.swing.JToggleButton jToggleButton1;
     private javax.swing.JToggleButton jToggleButton2;
     private javax.swing.JRadioButton maleRadioButton;
+    private javax.swing.JLabel notificationCounter;
     private javax.swing.JButton search;
     private javax.swing.JLabel searchByCnicAddress;
     private javax.swing.JLabel searchByCnicCharges;
@@ -1656,6 +1800,8 @@ private void addLabelToPanel(JPanel panel, String text, int x, int y, int width,
     private javax.swing.JTextField searchCnicField;
     private javax.swing.JComboBox<String> searchJailField;
     private javax.swing.JTextField searchNameField;
+    private javax.swing.JPanel serverNotification;
+    private javax.swing.JScrollPane serverNotificationScroll;
     private javax.swing.JButton setting;
     private javax.swing.JButton visitor;
     // End of variables declaration//GEN-END:variables
