@@ -3,6 +3,8 @@ package criminalrecordsystem;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.io.DataInputStream;
 import java.io.IOException;
 import java.net.ServerSocket;
@@ -23,24 +25,62 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
+import javax.swing.Timer;
 public class HomePanel extends javax.swing.JFrame {
     private int n = 0;
     private Criminal addCriminal = new Criminal();
     private Criminal criminal = new Criminal();
     private int addI = 0;
-    public HomePanel() {
+    public HomePanel(){
         initComponents();
-        startServer(true);
-        CriminalDataScrollPanel.setVisible(false);
-        Crimirecord.setVisible(false);
-       CriminalData.setVisible(false);
-        CriminalDataPanel.setVisible(false);
-        Menu.setVisible(true);
-        chargesFrame.setVisible(false);
-        crimestats.setVisible(false);
-        VisitorRecord.setVisible(false);
-       
-        serverNotificationScroll.setVisible(false);
+    
+    // Initial visibility settings
+    Menu.setVisible(false);
+    l1.setVisible(false);
+    l2.setVisible(false);
+    l3.setVisible(false);
+    l4.setVisible(false);
+    l5.setVisible(false);
+    l6.setVisible(false);
+    l7.setVisible(false);
+    l8.setVisible(false);
+    l9.setVisible(false);
+    loadingScreen.setVisible(true);
+
+    JPanel[] panels = {l1, l2, l3, l4, l5, l6, l7, l8, l9};
+    Timer timer = new Timer(600, new ActionListener() {
+        private int index = 0;
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            if (index < panels.length) {
+                panels[index].setVisible(true);
+                index++;
+            } else {
+                loadingScreen.setVisible(false);
+                Menu.setVisible(true); // Make Menu visible after all panels have been shown
+                ((Timer) e.getSource()).stop();
+            }
+        }
+    });
+    timer.setInitialDelay(0); // Start immediately
+    timer.start();
+
+    // Hide other components
+    CriminalDataScrollPanel.setVisible(false);
+    Crimirecord.setVisible(false);
+    CriminalData.setVisible(false);
+    CriminalDataPanel.setVisible(false);
+    chargesFrame.setVisible(false);
+    crimestats.setVisible(false);
+    VisitorRecord.setVisible(false);
+    serverNotificationScroll.setVisible(false);
+
+    // Start the server
+    startServer(true);
+        
+        
+        
     }
 
     @SuppressWarnings("unchecked")
@@ -48,6 +88,17 @@ public class HomePanel extends javax.swing.JFrame {
     private void initComponents() {
 
         buttonGroup1 = new javax.swing.ButtonGroup();
+        loadingScreen = new javax.swing.JPanel();
+        l9 = new javax.swing.JPanel();
+        l8 = new javax.swing.JPanel();
+        l7 = new javax.swing.JPanel();
+        l6 = new javax.swing.JPanel();
+        l5 = new javax.swing.JPanel();
+        l4 = new javax.swing.JPanel();
+        l3 = new javax.swing.JPanel();
+        l2 = new javax.swing.JPanel();
+        l1 = new javax.swing.JPanel();
+        jLabel22 = new javax.swing.JLabel();
         serverNotificationScroll = new javax.swing.JScrollPane();
         serverNotification = new javax.swing.JPanel();
         notificationCounter = new javax.swing.JLabel();
@@ -217,6 +268,41 @@ public class HomePanel extends javax.swing.JFrame {
         setMaximumSize(new java.awt.Dimension(960, 540));
         setMinimumSize(new java.awt.Dimension(960, 540));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        loadingScreen.setBackground(new java.awt.Color(24, 41, 42));
+        loadingScreen.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        l9.setBackground(new java.awt.Color(160, 0, 0));
+        loadingScreen.add(l9, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 279, 40, 17));
+
+        l8.setBackground(new java.awt.Color(160, 0, 0));
+        loadingScreen.add(l8, new org.netbeans.lib.awtextra.AbsoluteConstraints(565, 279, 30, 17));
+
+        l7.setBackground(new java.awt.Color(160, 0, 0));
+        loadingScreen.add(l7, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 279, 30, 17));
+
+        l6.setBackground(new java.awt.Color(160, 0, 0));
+        loadingScreen.add(l6, new org.netbeans.lib.awtextra.AbsoluteConstraints(495, 279, 30, 17));
+
+        l5.setBackground(new java.awt.Color(160, 0, 0));
+        loadingScreen.add(l5, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 279, 30, 17));
+
+        l4.setBackground(new java.awt.Color(160, 0, 0));
+        loadingScreen.add(l4, new org.netbeans.lib.awtextra.AbsoluteConstraints(425, 279, 30, 17));
+
+        l3.setBackground(new java.awt.Color(160, 0, 0));
+        loadingScreen.add(l3, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 279, 30, 17));
+
+        l2.setBackground(new java.awt.Color(160, 0, 0));
+        loadingScreen.add(l2, new org.netbeans.lib.awtextra.AbsoluteConstraints(355, 279, 30, 17));
+
+        l1.setBackground(new java.awt.Color(160, 0, 0));
+        loadingScreen.add(l1, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 279, 30, 17));
+
+        jLabel22.setIcon(new javax.swing.ImageIcon(getClass().getResource("/IMAGES/loading-screen.png"))); // NOI18N
+        loadingScreen.add(jLabel22, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 950, 540));
+
+        getContentPane().add(loadingScreen, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 950, 540));
 
         serverNotificationScroll.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
 
@@ -1208,7 +1294,7 @@ private void Server() {
         ServerSocket serverSocket = null;
         try {
             serverSocket = new ServerSocket(1234);
-            JOptionPane.showMessageDialog(null, "Server started on port 1234.");
+//            JOptionPane.showMessageDialog(null, "Server started on port 1234.");
 
             // Initialize the JTextArea and add it to the serverNotification panel
             textArea = new JTextArea();
@@ -2275,6 +2361,7 @@ boolean b = false;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel20;
     private javax.swing.JLabel jLabel21;
+    private javax.swing.JLabel jLabel22;
     private javax.swing.JLabel jLabel23;
     private javax.swing.JLabel jLabel24;
     private javax.swing.JLabel jLabel25;
@@ -2330,6 +2417,16 @@ boolean b = false;
     private javax.swing.JToggleButton jToggleButton3;
     private javax.swing.JToggleButton jToggleButton4;
     private javax.swing.JLabel kidnapping;
+    private javax.swing.JPanel l1;
+    private javax.swing.JPanel l2;
+    private javax.swing.JPanel l3;
+    private javax.swing.JPanel l4;
+    private javax.swing.JPanel l5;
+    private javax.swing.JPanel l6;
+    private javax.swing.JPanel l7;
+    private javax.swing.JPanel l8;
+    private javax.swing.JPanel l9;
+    private javax.swing.JPanel loadingScreen;
     private javax.swing.JLabel locallaws;
     private javax.swing.JRadioButton maleRadioButton;
     private javax.swing.JLabel miscel;
