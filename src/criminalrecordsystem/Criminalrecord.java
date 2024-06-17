@@ -159,8 +159,7 @@ public static Criminalrecord cr = new Criminalrecord();
                 // Invalid username or password
                 JOptionPane.showMessageDialog(this, "Invalid Username or Password", "Error", JOptionPane.ERROR_MESSAGE);
             }
-        }
-    } catch (SQLException ex) {
+        }    } catch (SQLException ex) {
         // Handle any SQL exceptions
         Logger.getLogger(Criminalrecord.class.getName()).log(Level.SEVERE, null, ex);
         JOptionPane.showMessageDialog(this, "Database Error", "Error", JOptionPane.ERROR_MESSAGE);
