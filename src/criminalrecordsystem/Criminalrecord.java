@@ -29,7 +29,6 @@ public static Criminalrecord cr = new Criminalrecord();
         ID = new javax.swing.JTextField();
         password = new javax.swing.JPasswordField();
         LoginButton = new javax.swing.JButton();
-        New = new javax.swing.JButton();
         bg = new javax.swing.JLabel();
         Main = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
@@ -78,18 +77,7 @@ public static Criminalrecord cr = new Criminalrecord();
                 LoginButtonActionPerformed(evt);
             }
         });
-        Login.add(LoginButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 380, 80, 30));
-
-        New.setBackground(new java.awt.Color(22, 41, 42));
-        New.setForeground(new java.awt.Color(170, 171, 171));
-        New.setText("Change");
-        New.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        New.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                NewActionPerformed(evt);
-            }
-        });
-        Login.add(New, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 380, 80, 30));
+        Login.add(LoginButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 380, 80, 30));
 
         bg.setFont(new java.awt.Font("Segoe UI", 3, 10)); // NOI18N
         bg.setForeground(new java.awt.Color(255, 255, 255));
@@ -178,14 +166,6 @@ public static Criminalrecord cr = new Criminalrecord();
     private void IDActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_IDActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_IDActionPerformed
-
-    private void NewActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NewActionPerformed
-              String username = ID.getText().trim();
-              String pass = new String(password.getPassword());
-    
-    // Call method to register new user
-    registerNewUser(username, pass);
-    }//GEN-LAST:event_NewActionPerformed
 private void registerNewUser(String username, String password) {
     // Database connection parameters
     String url = "jdbc:mysql://localhost:3306/mysql";
@@ -260,7 +240,6 @@ private void registerNewUser(String username, String password) {
     private javax.swing.JPanel Login;
     private javax.swing.JButton LoginButton;
     private javax.swing.JPanel Main;
-    private javax.swing.JButton New;
     private javax.swing.JLabel bg;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
