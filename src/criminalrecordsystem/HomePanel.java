@@ -244,6 +244,7 @@ public class HomePanel extends javax.swing.JFrame {
         JailSearchPanel = new javax.swing.JPanel();
         Bg = new javax.swing.JLabel();
         settingPanel = new javax.swing.JPanel();
+        changePassword2 = new javax.swing.JToggleButton();
         changePassword1 = new javax.swing.JToggleButton();
         changePassword = new javax.swing.JToggleButton();
         jToggleButton6 = new javax.swing.JToggleButton();
@@ -1135,10 +1136,21 @@ public class HomePanel extends javax.swing.JFrame {
 
         settingPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
+        changePassword2.setBackground(new java.awt.Color(22, 41, 42));
+        changePassword2.setFont(new java.awt.Font("SimSun", 0, 18)); // NOI18N
+        changePassword2.setForeground(new java.awt.Color(170, 171, 171));
+        changePassword2.setText("Stop Server");
+        changePassword2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                changePassword2ActionPerformed(evt);
+            }
+        });
+        settingPanel.add(changePassword2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 300, 240, 40));
+
         changePassword1.setBackground(new java.awt.Color(22, 41, 42));
         changePassword1.setFont(new java.awt.Font("SimSun", 0, 18)); // NOI18N
         changePassword1.setForeground(new java.awt.Color(170, 171, 171));
-        changePassword1.setText("Change Password");
+        changePassword1.setText("Start Server");
         changePassword1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 changePassword1ActionPerformed(evt);
@@ -1169,6 +1181,7 @@ public class HomePanel extends javax.swing.JFrame {
 
         changePasswordPanel.setBackground(new java.awt.Color(22, 41, 42));
         changePasswordPanel.setForeground(new java.awt.Color(170, 171, 171));
+        changePasswordPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
         settingPanel.add(changePasswordPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 150, 670, 370));
 
         Bg2.setBackground(new java.awt.Color(22, 41, 42));
@@ -2647,11 +2660,24 @@ String editCnic;
 
     private void changePasswordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_changePasswordActionPerformed
         changePasswordPanel.setVisible(true);
+        changePasswordPanel1.setVisible(false);
     }//GEN-LAST:event_changePasswordActionPerformed
 
     private void changePassword1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_changePassword1ActionPerformed
-        // TODO add your handling code here:
+        if(running == true){
+            JOptionPane.showMessageDialog(null, "Server Already Running");
+            return;
+        }
+        startServer(true);
     }//GEN-LAST:event_changePassword1ActionPerformed
+
+    private void changePassword2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_changePassword2ActionPerformed
+        if(running == false){
+            JOptionPane.showMessageDialog(null, "Server Already Stopped");
+            return;
+        }
+        startServer(false);
+    }//GEN-LAST:event_changePassword2ActionPerformed
 private boolean checkCNICExists(Connection conn, String cnic) throws SQLException {
     String query = "SELECT COUNT(*) FROM criminal WHERE cnic = ?";
     try (PreparedStatement pstmt = conn.prepareStatement(query)) {
@@ -2743,6 +2769,7 @@ private boolean checkCNICExists(Connection conn, String cnic) throws SQLExceptio
     private javax.swing.JPanel changeJail;
     private javax.swing.JToggleButton changePassword;
     private javax.swing.JToggleButton changePassword1;
+    private javax.swing.JToggleButton changePassword2;
     private javax.swing.JPanel changePasswordPanel;
     private javax.swing.JButton chargesAddButton;
     private javax.swing.JButton chargesAddNewButton;
