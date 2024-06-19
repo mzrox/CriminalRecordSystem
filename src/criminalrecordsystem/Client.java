@@ -34,6 +34,7 @@ public class Client extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         clientField = new javax.swing.JTextField();
         submit = new javax.swing.JToggleButton();
+        jLabel2 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -47,18 +48,27 @@ public class Client extends javax.swing.JFrame {
                 clientFieldActionPerformed(evt);
             }
         });
-        jPanel1.add(clientField, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 190, 300, 90));
+        jPanel1.add(clientField, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 150, 300, 90));
 
+        submit.setBackground(new java.awt.Color(22, 41, 42));
+        submit.setFont(new java.awt.Font("SimSun", 1, 14)); // NOI18N
+        submit.setForeground(new java.awt.Color(170, 171, 171));
         submit.setText("Send");
         submit.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 submitActionPerformed(evt);
             }
         });
-        jPanel1.add(submit, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 310, 130, -1));
-        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 364, 580));
+        jPanel1.add(submit, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 270, 130, -1));
 
-        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 370, 580));
+        jLabel2.setBackground(new java.awt.Color(22, 41, 42));
+        jLabel2.setFont(new java.awt.Font("SimSun", 1, 24)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel2.setText("Request");
+        jPanel1.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 100, 120, 30));
+
+        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 370, 420));
+        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 380, 310, 230));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -118,6 +128,7 @@ private void Client(String message) {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTextField clientField;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JToggleButton submit;
     // End of variables declaration//GEN-END:variables
