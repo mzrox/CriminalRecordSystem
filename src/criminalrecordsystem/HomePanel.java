@@ -6,6 +6,7 @@ import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.DataInputStream;
+import java.io.File;
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
@@ -19,6 +20,9 @@ import java.sql.ResultSet;
 import java.util.Stack;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import javax.sound.sampled.AudioInputStream;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JLabel;
@@ -142,13 +146,35 @@ public class HomePanel extends javax.swing.JFrame {
         jLabel14 = new javax.swing.JLabel();
         Jail = new javax.swing.JComboBox<>();
         EditPanel = new javax.swing.JPanel();
-        jTextField9 = new javax.swing.JTextField();
-        jButton2 = new javax.swing.JButton();
-        jLabel2 = new javax.swing.JLabel();
-        jComboBox1 = new javax.swing.JComboBox<>();
-        jLabel18 = new javax.swing.JLabel();
-        jLabel17 = new javax.swing.JLabel();
+        editEnterCnic = new javax.swing.JPanel();
+        jLabel63 = new javax.swing.JLabel();
+        editCnicField = new javax.swing.JTextField();
+        jToggleButton5 = new javax.swing.JToggleButton();
+        editMainPanel = new javax.swing.JPanel();
+        jButton3 = new javax.swing.JButton();
         jButton6 = new javax.swing.JButton();
+        jButton8 = new javax.swing.JButton();
+        jButton9 = new javax.swing.JButton();
+        jButton10 = new javax.swing.JButton();
+        changeCharge = new javax.swing.JPanel();
+        changeJail = new javax.swing.JPanel();
+        jLabel70 = new javax.swing.JLabel();
+        Jail1 = new javax.swing.JComboBox<>();
+        jButton12 = new javax.swing.JButton();
+        changeAddress = new javax.swing.JPanel();
+        addressField1 = new javax.swing.JTextField();
+        jLabel65 = new javax.swing.JLabel();
+        jButton11 = new javax.swing.JButton();
+        editJailDate = new javax.swing.JPanel();
+        editName = new javax.swing.JPanel();
+        jButton2 = new javax.swing.JButton();
+        jLabel62 = new javax.swing.JLabel();
+        fullNameField1 = new javax.swing.JTextField();
+        jLabel69 = new javax.swing.JLabel();
+        cnicField5 = new javax.swing.JTextField();
+        jLabel67 = new javax.swing.JLabel();
+        chargesAddButton1 = new javax.swing.JButton();
+        jLabel18 = new javax.swing.JLabel();
         DeletePanel = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
         deleteRecordField = new javax.swing.JTextField();
@@ -548,46 +574,179 @@ public class HomePanel extends javax.swing.JFrame {
         EditPanel.setBackground(new java.awt.Color(22, 41, 42));
         EditPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jTextField9.setBackground(new java.awt.Color(204, 204, 204));
-        jTextField9.addActionListener(new java.awt.event.ActionListener() {
+        editEnterCnic.setBackground(new java.awt.Color(22, 41, 42));
+        editEnterCnic.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel63.setFont(new java.awt.Font("SimSun", 1, 24)); // NOI18N
+        jLabel63.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel63.setText("Enter CNIC:");
+        editEnterCnic.add(jLabel63, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 130, 150, -1));
+        editEnterCnic.add(editCnicField, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 120, 340, 40));
+
+        jToggleButton5.setBackground(new java.awt.Color(22, 41, 42));
+        jToggleButton5.setFont(new java.awt.Font("SimSun", 1, 12)); // NOI18N
+        jToggleButton5.setForeground(new java.awt.Color(170, 171, 171));
+        jToggleButton5.setText("Submit");
+        jToggleButton5.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jTextField9ActionPerformed(evt);
+                jToggleButton5ActionPerformed(evt);
             }
         });
-        EditPanel.add(jTextField9, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 120, 160, -1));
+        editEnterCnic.add(jToggleButton5, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 210, 110, 30));
+
+        EditPanel.add(editEnterCnic, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 70, 770, 360));
+
+        editMainPanel.setBackground(new java.awt.Color(22, 41, 42));
+        editMainPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jButton3.setBackground(new java.awt.Color(24, 41, 42));
+        jButton3.setFont(new java.awt.Font("SimSun", 1, 14)); // NOI18N
+        jButton3.setForeground(new java.awt.Color(170, 171, 171));
+        jButton3.setText("Add Charges");
+        editMainPanel.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 270, 180, 45));
+
+        jButton6.setBackground(new java.awt.Color(24, 41, 42));
+        jButton6.setFont(new java.awt.Font("SimSun", 1, 14)); // NOI18N
+        jButton6.setForeground(new java.awt.Color(170, 171, 171));
+        jButton6.setText("Edit Name");
+        editMainPanel.add(jButton6, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 30, 180, 45));
+
+        jButton8.setBackground(new java.awt.Color(24, 41, 42));
+        jButton8.setFont(new java.awt.Font("SimSun", 1, 14)); // NOI18N
+        jButton8.setForeground(new java.awt.Color(170, 171, 171));
+        jButton8.setText("Jail End Date");
+        editMainPanel.add(jButton8, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 90, 180, 45));
+
+        jButton9.setBackground(new java.awt.Color(24, 41, 42));
+        jButton9.setFont(new java.awt.Font("SimSun", 1, 14)); // NOI18N
+        jButton9.setForeground(new java.awt.Color(170, 171, 171));
+        jButton9.setText("Address");
+        editMainPanel.add(jButton9, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 150, 180, 45));
+
+        jButton10.setBackground(new java.awt.Color(24, 41, 42));
+        jButton10.setFont(new java.awt.Font("SimSun", 1, 14)); // NOI18N
+        jButton10.setForeground(new java.awt.Color(170, 171, 171));
+        jButton10.setText("Shift Jail");
+        editMainPanel.add(jButton10, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 210, 180, 45));
+
+        changeCharge.setBackground(new java.awt.Color(45, 89, 91));
+        changeCharge.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        editMainPanel.add(changeCharge, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 20, 470, 300));
+
+        changeJail.setBackground(new java.awt.Color(45, 89, 91));
+        changeJail.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel70.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel70.setForeground(new java.awt.Color(153, 153, 153));
+        jLabel70.setText("JAIL");
+        changeJail.add(jLabel70, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 114, -1, -1));
+
+        Jail1.setBackground(new java.awt.Color(170, 171, 171));
+        Jail1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "             -- Select Jail -- ", "Kot Lakhpat Jail (Lahore)", "District Jail ", "Lahore Camp Jail", "Lahore Adiala Jail", "(Central Jail Rawalpindi)", "Central Jail Gujranwala", "Central Jail Faisalabad", "District Jail Sheikhupura", "District Jail Sialkot", "District Jail Multan", "District Jail Bahawalpur", "Central Prison Karachi", "Malir Jail Women Jail", "Karachi Central Jail", "Hyderabad District Jail", "Sukkur District Jail Larkana", "Central Prison Peshawar", "Haripur Central Jail", "District Jail Dera Ismail Khan", "District Jail Mardan", "Central Jail Quetta", "District Jail Gwadar", "District Jail Khuzdar", "Central Jail Gilgit", "Central Jail Mirpur", "District Jail Muzaffarabad" }));
+        Jail1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                Jail1ActionPerformed(evt);
+            }
+        });
+        changeJail.add(Jail1, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 110, 180, 30));
+
+        jButton12.setBackground(new java.awt.Color(22, 41, 42));
+        jButton12.setForeground(new java.awt.Color(170, 171, 171));
+        jButton12.setText("Save");
+        jButton12.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton12ActionPerformed(evt);
+            }
+        });
+        changeJail.add(jButton12, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 170, 110, 30));
+
+        editMainPanel.add(changeJail, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 20, 470, 300));
+
+        changeAddress.setBackground(new java.awt.Color(45, 89, 91));
+        changeAddress.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        addressField1.setBackground(new java.awt.Color(204, 204, 204));
+        changeAddress.add(addressField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 110, 230, 30));
+
+        jLabel65.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel65.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel65.setText("Address");
+        changeAddress.add(jLabel65, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 110, -1, -1));
+
+        jButton11.setBackground(new java.awt.Color(22, 41, 42));
+        jButton11.setForeground(new java.awt.Color(170, 171, 171));
+        jButton11.setText("Save");
+        jButton11.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton11ActionPerformed(evt);
+            }
+        });
+        changeAddress.add(jButton11, new org.netbeans.lib.awtextra.AbsoluteConstraints(213, 170, 130, 30));
+
+        editMainPanel.add(changeAddress, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 20, 470, 300));
+
+        editJailDate.setBackground(new java.awt.Color(45, 89, 91));
+        editJailDate.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        editMainPanel.add(editJailDate, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 20, 470, 300));
+
+        editName.setBackground(new java.awt.Color(45, 89, 91));
+        editName.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jButton2.setBackground(new java.awt.Color(22, 41, 42));
         jButton2.setForeground(new java.awt.Color(170, 171, 171));
         jButton2.setText("Save");
-        EditPanel.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 410, -1, -1));
-
-        jLabel2.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(170, 171, 171));
-        jLabel2.setText("Behaviour");
-        EditPanel.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 120, -1, -1));
-
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Best", "Good", "Moderate", "Bad" }));
-        jComboBox1.addActionListener(new java.awt.event.ActionListener() {
+        jButton2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jComboBox1ActionPerformed(evt);
+                jButton2ActionPerformed(evt);
             }
         });
-        EditPanel.add(jComboBox1, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 120, 160, -1));
+        editName.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 170, 160, 30));
+
+        jLabel62.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel62.setForeground(new java.awt.Color(153, 153, 153));
+        jLabel62.setText("Full name");
+        editName.add(jLabel62, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 125, -1, -1));
+
+        fullNameField1.setBackground(new java.awt.Color(204, 204, 204));
+        fullNameField1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                fullNameField1ActionPerformed(evt);
+            }
+        });
+        editName.add(fullNameField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 120, 290, 30));
+
+        editMainPanel.add(editName, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 20, 470, 300));
+
+        EditPanel.add(editMainPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 70, 770, 360));
+
+        jLabel69.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel69.setForeground(new java.awt.Color(153, 153, 153));
+        jLabel69.setText("Date(End)");
+        EditPanel.add(jLabel69, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 90, -1, -1));
+
+        cnicField5.setBackground(new java.awt.Color(204, 204, 204));
+        EditPanel.add(cnicField5, new org.netbeans.lib.awtextra.AbsoluteConstraints(580, 80, 150, 30));
+
+        jLabel67.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel67.setForeground(new java.awt.Color(153, 153, 153));
+        jLabel67.setText("Charges");
+        EditPanel.add(jLabel67, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 260, -1, -1));
+
+        chargesAddButton1.setBackground(new java.awt.Color(22, 41, 42));
+        chargesAddButton1.setFont(new java.awt.Font("SimSun", 0, 14)); // NOI18N
+        chargesAddButton1.setForeground(new java.awt.Color(153, 153, 153));
+        chargesAddButton1.setText("Add");
+        chargesAddButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                chargesAddButton1ActionPerformed(evt);
+            }
+        });
+        EditPanel.add(chargesAddButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(580, 250, 150, 30));
 
         jLabel18.setFont(new java.awt.Font("SimSun", 1, 24)); // NOI18N
         jLabel18.setForeground(new java.awt.Color(170, 171, 171));
         jLabel18.setText("Edit Record");
-        EditPanel.add(jLabel18, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 40, 200, -1));
-
-        jLabel17.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
-        jLabel17.setForeground(new java.awt.Color(170, 171, 171));
-        jLabel17.setText("Relief");
-        EditPanel.add(jLabel17, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 120, 90, -1));
-
-        jButton6.setBackground(new java.awt.Color(22, 41, 42));
-        jButton6.setForeground(new java.awt.Color(170, 171, 171));
-        jButton6.setText("Save");
-        EditPanel.add(jButton6, new org.netbeans.lib.awtextra.AbsoluteConstraints(560, 340, -1, -1));
+        EditPanel.add(jLabel18, new org.netbeans.lib.awtextra.AbsoluteConstraints(310, 40, 150, -1));
 
         Crimirecord.add(EditPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 130, 710, 400));
 
@@ -606,7 +765,7 @@ public class HomePanel extends javax.swing.JFrame {
                 deleteRecordFieldActionPerformed(evt);
             }
         });
-        DeletePanel.add(deleteRecordField, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 160, 120, 30));
+        DeletePanel.add(deleteRecordField, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 160, 230, 30));
 
         deleteRecordButton.setBackground(new java.awt.Color(24, 41, 42));
         deleteRecordButton.setFont(new java.awt.Font("SimSun", 0, 12)); // NOI18N
@@ -617,13 +776,13 @@ public class HomePanel extends javax.swing.JFrame {
                 deleteRecordButtonActionPerformed(evt);
             }
         });
-        DeletePanel.add(deleteRecordButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 160, -1, -1));
+        DeletePanel.add(deleteRecordButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(570, 160, 90, 30));
 
         jLabel28.setFont(new java.awt.Font("SimSun", 1, 24)); // NOI18N
         jLabel28.setForeground(new java.awt.Color(170, 171, 171));
         jLabel28.setText("Delete Record");
-        DeletePanel.add(jLabel28, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 100, 180, 20));
-        DeletePanel.add(jLabel26, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 710, 410));
+        DeletePanel.add(jLabel28, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 70, 180, 20));
+        DeletePanel.add(jLabel26, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 880, 520));
 
         Crimirecord.add(DeletePanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 130, 710, 400));
 
@@ -1272,7 +1431,17 @@ public class HomePanel extends javax.swing.JFrame {
 private Stack<String> messageStack = new Stack<>();
 private Thread serverThread;
 private volatile boolean running;
-
+private void playSound(String soundFilePath) {
+    try {
+        AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(new File(soundFilePath));
+        Clip clip = AudioSystem.getClip();
+        clip.open(audioInputStream);
+        clip.start();
+    } catch (Exception e) {
+        e.printStackTrace();
+        JOptionPane.showMessageDialog(null, "Error playing sound: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+    }
+}
 private void startServer(Boolean var) {
     if (var) {
         running = true;
@@ -1310,7 +1479,7 @@ private void Server() {
             serverNotification.setLayout(null);
             serverNotification.setBackground(new Color(24,41,42));
             serverNotification.add(scrollPane);
-
+            int a = 0;
             while (running) {
                 try {
                     serverSocket.setSoTimeout(1000);  // Set timeout for accept() method to check running flag periodically
@@ -1320,6 +1489,10 @@ private void Server() {
                     messageStack.push(message);  // Push the message onto the stack
                     updateServerNotification();  // Update the server notification panel
                     notificationCounter.setText(""+messageStack.size());
+                    if(a < messageStack.size()){
+                        playSound("C:\\Users\\mztah\\Desktop\\sound.wav");
+                        a++;
+                    }
                     s.close();  // Close the client socket after handling the message
                 } catch (SocketTimeoutException e) {
                     // Timeout to check the running condition
@@ -1526,6 +1699,8 @@ crimestats.setVisible(false);
     private void editActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_editActionPerformed
         addRecord.setVisible(false);
         EditPanel.setVisible(true);
+        editMainPanel.setVisible(false);
+        editEnterCnic.setVisible(true);
     }//GEN-LAST:event_editActionPerformed
 
     private void deleteRecordFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteRecordFieldActionPerformed
@@ -1804,14 +1979,6 @@ private void displaySavedData(Connection conn, String cnic) {
         PenaltyField.setText("");
         
     }//GEN-LAST:event_chargesAddNewButtonActionPerformed
-
-    private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jComboBox1ActionPerformed
-
-    private void jTextField9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField9ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField9ActionPerformed
 
     private void femaleRadioButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_femaleRadioButtonActionPerformed
         // TODO add your handling code here:
@@ -2245,6 +2412,73 @@ boolean b = false;
        Menu.setVisible(true);
     }//GEN-LAST:event_jToggleButton4ActionPerformed
 
+    private void chargesAddButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chargesAddButton1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_chargesAddButton1ActionPerformed
+
+    private void Jail1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Jail1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_Jail1ActionPerformed
+String editCnic;
+    private void jToggleButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton5ActionPerformed
+    editCnic = editCnicField.getText();
+    Connection conn = null;
+    try {
+        String url = "jdbc:mysql://localhost:3306/mysql";
+        String user = "root";
+        String password = "1234";
+        conn = DriverManager.getConnection(url, user, password);
+        
+        if (checkCNICExists(conn, editCnic)) {
+            editMainPanel.setVisible(true);
+            editEnterCnic.setVisible(false);
+        } else {
+            JOptionPane.showMessageDialog(null, "No such CNIC found", "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    } catch (SQLException ex) {
+        Logger.getLogger(HomePanel.class.getName()).log(Level.SEVERE, null, ex);
+        JOptionPane.showMessageDialog(null, "Error checking CNIC: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+    } finally {
+        // Ensure the connection is closed after the operation
+        if (conn != null) {
+            try {
+                conn.close();
+            } catch (SQLException ex) {
+                Logger.getLogger(HomePanel.class.getName()).log(Level.SEVERE, null, ex);
+                JOptionPane.showMessageDialog(null, "Error closing connection: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        }
+    }
+        
+    }//GEN-LAST:event_jToggleButton5ActionPerformed
+
+    private void fullNameField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fullNameField1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_fullNameField1ActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+
+    }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void jButton11ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton11ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton11ActionPerformed
+
+    private void jButton12ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton12ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton12ActionPerformed
+private boolean checkCNICExists(Connection conn, String cnic) throws SQLException {
+    String query = "SELECT COUNT(*) FROM criminal WHERE cnic = ?";
+    try (PreparedStatement pstmt = conn.prepareStatement(query)) {
+        pstmt.setString(1, cnic);
+        try (ResultSet rs = pstmt.executeQuery()) {
+            if (rs.next()) {
+                return rs.getInt(1) > 0;
+            }
+        }
+    }
+    return false;
+}
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
@@ -2290,6 +2524,7 @@ boolean b = false;
     private javax.swing.JPanel DeletePanel;
     private javax.swing.JPanel EditPanel;
     private javax.swing.JComboBox<String> Jail;
+    private javax.swing.JComboBox<String> Jail1;
     private javax.swing.JPanel JailSearchPanel;
     private javax.swing.JScrollPane JailSearchScrollPanel;
     private javax.swing.JPanel Menu;
@@ -2309,16 +2544,22 @@ boolean b = false;
     private javax.swing.JButton add;
     private javax.swing.JPanel addRecord;
     private javax.swing.JTextField addressField;
+    private javax.swing.JTextField addressField1;
     private javax.swing.JLabel burglary;
     private javax.swing.ButtonGroup buttonGroup1;
     private javax.swing.JTextField ccnic;
+    private javax.swing.JPanel changeAddress;
+    private javax.swing.JPanel changeCharge;
+    private javax.swing.JPanel changeJail;
     private javax.swing.JButton chargesAddButton;
+    private javax.swing.JButton chargesAddButton1;
     private javax.swing.JButton chargesAddNewButton;
     private javax.swing.JInternalFrame chargesFrame;
     private javax.swing.JTextField cname;
     private javax.swing.JTextField cnicField;
     private javax.swing.JTextField cnicField1;
     private javax.swing.JTextField cnicField2;
+    private javax.swing.JTextField cnicField5;
     private javax.swing.JButton crime1;
     private javax.swing.JButton crime10;
     private javax.swing.JButton crime2;
@@ -2337,16 +2578,27 @@ boolean b = false;
     private javax.swing.JButton deleteRecordButton;
     private javax.swing.JTextField deleteRecordField;
     private javax.swing.JButton edit;
+    private javax.swing.JTextField editCnicField;
+    private javax.swing.JPanel editEnterCnic;
+    private javax.swing.JPanel editJailDate;
+    private javax.swing.JPanel editMainPanel;
+    private javax.swing.JPanel editName;
     private javax.swing.JRadioButton femaleRadioButton;
     private javax.swing.JTextField fullNameField;
+    private javax.swing.JTextField fullNameField1;
     private javax.swing.JLabel hurt;
     private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton10;
+    private javax.swing.JButton jButton11;
+    private javax.swing.JButton jButton12;
     private javax.swing.JButton jButton2;
+    private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
     private javax.swing.JButton jButton5;
     private javax.swing.JButton jButton6;
     private javax.swing.JButton jButton7;
-    private javax.swing.JComboBox<String> jComboBox1;
+    private javax.swing.JButton jButton8;
+    private javax.swing.JButton jButton9;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
@@ -2355,10 +2607,8 @@ boolean b = false;
     private javax.swing.JLabel jLabel14;
     private javax.swing.JLabel jLabel15;
     private javax.swing.JLabel jLabel16;
-    private javax.swing.JLabel jLabel17;
     private javax.swing.JLabel jLabel18;
     private javax.swing.JLabel jLabel19;
-    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel20;
     private javax.swing.JLabel jLabel21;
     private javax.swing.JLabel jLabel22;
@@ -2405,17 +2655,23 @@ boolean b = false;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel60;
     private javax.swing.JLabel jLabel61;
+    private javax.swing.JLabel jLabel62;
+    private javax.swing.JLabel jLabel63;
+    private javax.swing.JLabel jLabel65;
+    private javax.swing.JLabel jLabel67;
+    private javax.swing.JLabel jLabel69;
     private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel70;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
-    private javax.swing.JTextField jTextField9;
     private javax.swing.JToggleButton jToggleButton1;
     private javax.swing.JToggleButton jToggleButton2;
     private javax.swing.JToggleButton jToggleButton3;
     private javax.swing.JToggleButton jToggleButton4;
+    private javax.swing.JToggleButton jToggleButton5;
     private javax.swing.JLabel kidnapping;
     private javax.swing.JPanel l1;
     private javax.swing.JPanel l2;
