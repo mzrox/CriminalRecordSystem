@@ -1,16 +1,12 @@
 
 package criminalrecordsystem;
-import java.io.DataInputStream;
-import java.io.IOException;
-import java.net.ServerSocket;
-import java.net.Socket;
-import java.net.SocketTimeoutException;
+
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.Stack;
+
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JOptionPane;
@@ -150,6 +146,7 @@ public static Criminalrecord cr = new Criminalrecord();
             if (rs.next()) {
                 // User authenticated successfully
                 JOptionPane.showMessageDialog(this, "Login Successful!");
+                this.setVisible(false);
                 Login.setVisible(false);
                 cr.setVisible(false);
                 new HomePanel().setVisible(true);
