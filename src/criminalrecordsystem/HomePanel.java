@@ -247,8 +247,16 @@ public class HomePanel extends javax.swing.JFrame {
         changePassword2 = new javax.swing.JToggleButton();
         changePassword1 = new javax.swing.JToggleButton();
         changePassword = new javax.swing.JToggleButton();
+        changePassword3 = new javax.swing.JToggleButton();
         jToggleButton6 = new javax.swing.JToggleButton();
         changePasswordPanel = new javax.swing.JPanel();
+        jLabel71 = new javax.swing.JLabel();
+        jLabel72 = new javax.swing.JLabel();
+        jLabel73 = new javax.swing.JLabel();
+        jButton14 = new javax.swing.JButton();
+        jPasswordField1 = new javax.swing.JPasswordField();
+        jPasswordField2 = new javax.swing.JPasswordField();
+        jPasswordField3 = new javax.swing.JPasswordField();
         Bg2 = new javax.swing.JLabel();
         CriminalData = new javax.swing.JPanel();
         CriminalDataScrollPanel = new javax.swing.JScrollPane();
@@ -1134,6 +1142,9 @@ public class HomePanel extends javax.swing.JFrame {
 
         getContentPane().add(Crimirecord, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 960, 540));
 
+        settingPanel.setMaximumSize(new java.awt.Dimension(960, 540));
+        settingPanel.setMinimumSize(new java.awt.Dimension(960, 540));
+        settingPanel.setPreferredSize(new java.awt.Dimension(960, 540));
         settingPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         changePassword2.setBackground(new java.awt.Color(22, 41, 42));
@@ -1145,7 +1156,7 @@ public class HomePanel extends javax.swing.JFrame {
                 changePassword2ActionPerformed(evt);
             }
         });
-        settingPanel.add(changePassword2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 300, 240, 40));
+        settingPanel.add(changePassword2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 360, 240, 40));
 
         changePassword1.setBackground(new java.awt.Color(22, 41, 42));
         changePassword1.setFont(new java.awt.Font("SimSun", 0, 18)); // NOI18N
@@ -1156,7 +1167,7 @@ public class HomePanel extends javax.swing.JFrame {
                 changePassword1ActionPerformed(evt);
             }
         });
-        settingPanel.add(changePassword1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 230, 240, 40));
+        settingPanel.add(changePassword1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 290, 240, 40));
 
         changePassword.setBackground(new java.awt.Color(22, 41, 42));
         changePassword.setFont(new java.awt.Font("SimSun", 0, 18)); // NOI18N
@@ -1167,7 +1178,18 @@ public class HomePanel extends javax.swing.JFrame {
                 changePasswordActionPerformed(evt);
             }
         });
-        settingPanel.add(changePassword, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 160, 240, 40));
+        settingPanel.add(changePassword, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 220, 240, 40));
+
+        changePassword3.setBackground(new java.awt.Color(22, 41, 42));
+        changePassword3.setFont(new java.awt.Font("SimSun", 0, 18)); // NOI18N
+        changePassword3.setForeground(new java.awt.Color(170, 171, 171));
+        changePassword3.setText("Sign Out");
+        changePassword3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                changePassword3ActionPerformed(evt);
+            }
+        });
+        settingPanel.add(changePassword3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 430, 240, 40));
 
         jToggleButton6.setBackground(new java.awt.Color(22, 41, 42));
         jToggleButton6.setForeground(new java.awt.Color(170, 171, 171));
@@ -1182,6 +1204,36 @@ public class HomePanel extends javax.swing.JFrame {
         changePasswordPanel.setBackground(new java.awt.Color(22, 41, 42));
         changePasswordPanel.setForeground(new java.awt.Color(170, 171, 171));
         changePasswordPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel71.setFont(new java.awt.Font("SimSun", 1, 14)); // NOI18N
+        jLabel71.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel71.setText("New password");
+        changePasswordPanel.add(jLabel71, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 140, 90, -1));
+
+        jLabel72.setFont(new java.awt.Font("SimSun", 1, 14)); // NOI18N
+        jLabel72.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel72.setText("Confirm password");
+        changePasswordPanel.add(jLabel72, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 200, 130, -1));
+
+        jLabel73.setFont(new java.awt.Font("SimSun", 1, 14)); // NOI18N
+        jLabel73.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel73.setText("Old password");
+        changePasswordPanel.add(jLabel73, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 80, 90, -1));
+
+        jButton14.setBackground(new java.awt.Color(22, 41, 42));
+        jButton14.setFont(new java.awt.Font("SimSun", 1, 14)); // NOI18N
+        jButton14.setForeground(new java.awt.Color(170, 171, 171));
+        jButton14.setText("Change password");
+        jButton14.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton14ActionPerformed(evt);
+            }
+        });
+        changePasswordPanel.add(jButton14, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 300, -1, -1));
+        changePasswordPanel.add(jPasswordField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 80, 150, -1));
+        changePasswordPanel.add(jPasswordField2, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 150, 150, -1));
+        changePasswordPanel.add(jPasswordField3, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 210, 150, -1));
+
         settingPanel.add(changePasswordPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 150, 670, 370));
 
         Bg2.setBackground(new java.awt.Color(22, 41, 42));
@@ -1301,6 +1353,8 @@ public class HomePanel extends javax.swing.JFrame {
         });
         VisitorRecord.add(jToggleButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 70, 20));
 
+        jLabel56.setBackground(new java.awt.Color(22, 41, 42));
+        jLabel56.setForeground(new java.awt.Color(22, 41, 42));
         jLabel56.setIcon(new javax.swing.ImageIcon(getClass().getResource("/IMAGES/VISITOR-DETAIL.png"))); // NOI18N
         VisitorRecord.add(jLabel56, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 960, 540));
 
@@ -1623,7 +1677,7 @@ private void Server() {
                     updateServerNotification();  // Update the server notification panel
                     notificationCounter.setText(""+messageStack.size());
                     if(a < messageStack.size()){
-                        playSound("C:\\Users\\mztah\\Desktop\\sound.wav");
+                        playSound("D:\\5th semester\\Advance computer programming\\Criminal Management System\\CriminalRecordSystem\\src\\IMAGES\\sound.wav");
                         a++;
                     }
                     s.close();  // Close the client socket after handling the message
@@ -2678,6 +2732,83 @@ String editCnic;
         }
         startServer(false);
     }//GEN-LAST:event_changePassword2ActionPerformed
+
+    private void jButton14ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton14ActionPerformed
+  String oldPasswordInput = new String(jPasswordField1.getPassword());
+    String newPasswordInput = new String(jPasswordField2.getPassword());
+    String confirmPasswordInput = new String(jPasswordField3.getPassword());
+    String userId = "admin"; // ID for the user to update, in this case "admin"
+
+    if (!newPasswordInput.equals(confirmPasswordInput)) {
+        JOptionPane.showMessageDialog(null, "New password and confirm password do not match.");
+        return;
+    }
+
+    if (newPasswordInput.length() != 4) {
+        JOptionPane.showMessageDialog(null, "Password length should be exactly 4 characters.");
+        return;
+    }
+
+    Connection conn = null;
+    PreparedStatement pstmt = null;
+    ResultSet rs = null; 
+
+    try {
+        // Establish connection to the database
+        conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/mysql", "root", "1234");
+
+        // Step 1: Verify the old password
+        String selectSql = "SELECT password FROM login WHERE username = ?";
+        pstmt = conn.prepareStatement(selectSql);
+        pstmt.setString(1, userId);
+        rs = pstmt.executeQuery();
+
+        if (rs.next()) {
+            String oldPasswordFromDB = rs.getString("password");
+
+            if (!oldPasswordFromDB.equals(oldPasswordInput)) {
+                JOptionPane.showMessageDialog(null, "Old password is incorrect.");
+                return;
+            }
+
+            if (oldPasswordFromDB.equals(newPasswordInput)) {
+                JOptionPane.showMessageDialog(null, "New password should not be the same as the old password.");
+                return;
+            }
+
+            // Step 2: Update the password
+            String updateSql = "UPDATE login SET password = ? WHERE username = ?";
+            pstmt = conn.prepareStatement(updateSql);
+            pstmt.setString(1, newPasswordInput);
+            pstmt.setString(2, userId);
+            int rowsUpdated = pstmt.executeUpdate();
+
+            if (rowsUpdated > 0) {
+                JOptionPane.showMessageDialog(null, "Password updated successfully.");
+            } else {
+                JOptionPane.showMessageDialog(null, "Password update failed.");
+            }
+        } else {
+            JOptionPane.showMessageDialog(null, "User not found.");
+        }
+    } catch (SQLException e) {
+        e.printStackTrace();
+        JOptionPane.showMessageDialog(null, "Database error: " + e.getMessage());
+    } finally {
+        // Close resources in reverse order of their opening
+        try { if (rs != null) rs.close(); } catch (SQLException e) { e.printStackTrace(); }
+        try { if (pstmt != null) pstmt.close(); } catch (SQLException e) { e.printStackTrace(); }
+        try { if (conn != null) conn.close(); } catch (SQLException e) { e.printStackTrace(); }
+    }
+
+    }//GEN-LAST:event_jButton14ActionPerformed
+
+    private void changePassword3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_changePassword3ActionPerformed
+        startServer(false);
+        new Criminalrecord().setVisible(true);
+        this.setVisible(false); 
+       
+    }//GEN-LAST:event_changePassword3ActionPerformed
 private boolean checkCNICExists(Connection conn, String cnic) throws SQLException {
     String query = "SELECT COUNT(*) FROM criminal WHERE cnic = ?";
     try (PreparedStatement pstmt = conn.prepareStatement(query)) {
@@ -2770,6 +2901,7 @@ private boolean checkCNICExists(Connection conn, String cnic) throws SQLExceptio
     private javax.swing.JToggleButton changePassword;
     private javax.swing.JToggleButton changePassword1;
     private javax.swing.JToggleButton changePassword2;
+    private javax.swing.JToggleButton changePassword3;
     private javax.swing.JPanel changePasswordPanel;
     private javax.swing.JButton chargesAddButton;
     private javax.swing.JButton chargesAddNewButton;
@@ -2812,6 +2944,7 @@ private boolean checkCNICExists(Connection conn, String cnic) throws SQLExceptio
     private javax.swing.JButton jButton11;
     private javax.swing.JButton jButton12;
     private javax.swing.JButton jButton13;
+    private javax.swing.JButton jButton14;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
@@ -2888,11 +3021,17 @@ private boolean checkCNICExists(Connection conn, String cnic) throws SQLExceptio
     private javax.swing.JLabel jLabel69;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel70;
+    private javax.swing.JLabel jLabel71;
+    private javax.swing.JLabel jLabel72;
+    private javax.swing.JLabel jLabel73;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
+    private javax.swing.JPasswordField jPasswordField1;
+    private javax.swing.JPasswordField jPasswordField2;
+    private javax.swing.JPasswordField jPasswordField3;
     private javax.swing.JToggleButton jToggleButton1;
     private javax.swing.JToggleButton jToggleButton2;
     private javax.swing.JToggleButton jToggleButton3;
