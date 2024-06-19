@@ -79,7 +79,7 @@ public class HomePanel extends javax.swing.JFrame {
     crimestats.setVisible(false);
     VisitorRecord.setVisible(false);
     serverNotificationScroll.setVisible(false);
-
+    settingPanel.setVisible(false);
     // Start the server
     startServer(true);
         
@@ -157,6 +157,16 @@ public class HomePanel extends javax.swing.JFrame {
         jButton9 = new javax.swing.JButton();
         jButton10 = new javax.swing.JButton();
         changeCharge = new javax.swing.JPanel();
+        jLabel67 = new javax.swing.JLabel();
+        jLabel17 = new javax.swing.JLabel();
+        jLabel64 = new javax.swing.JLabel();
+        jLabel66 = new javax.swing.JLabel();
+        jLabel68 = new javax.swing.JLabel();
+        PenaltyField1 = new javax.swing.JTextField();
+        OffenseDateField1 = new javax.swing.JTextField();
+        OffenseLocationField1 = new javax.swing.JTextField();
+        chargesAddNewButton1 = new javax.swing.JButton();
+        OffenseField1 = new javax.swing.JComboBox<>();
         changeJail = new javax.swing.JPanel();
         jLabel70 = new javax.swing.JLabel();
         Jail1 = new javax.swing.JComboBox<>();
@@ -166,14 +176,13 @@ public class HomePanel extends javax.swing.JFrame {
         jLabel65 = new javax.swing.JLabel();
         jButton11 = new javax.swing.JButton();
         editJailDate = new javax.swing.JPanel();
+        jLabel69 = new javax.swing.JLabel();
+        cnicField5 = new javax.swing.JTextField();
+        jButton13 = new javax.swing.JButton();
         editName = new javax.swing.JPanel();
         jButton2 = new javax.swing.JButton();
         jLabel62 = new javax.swing.JLabel();
         fullNameField1 = new javax.swing.JTextField();
-        jLabel69 = new javax.swing.JLabel();
-        cnicField5 = new javax.swing.JTextField();
-        jLabel67 = new javax.swing.JLabel();
-        chargesAddButton1 = new javax.swing.JButton();
         jLabel18 = new javax.swing.JLabel();
         DeletePanel = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
@@ -234,6 +243,12 @@ public class HomePanel extends javax.swing.JFrame {
         JailSearchScrollPanel = new javax.swing.JScrollPane();
         JailSearchPanel = new javax.swing.JPanel();
         Bg = new javax.swing.JLabel();
+        settingPanel = new javax.swing.JPanel();
+        changePassword1 = new javax.swing.JToggleButton();
+        changePassword = new javax.swing.JToggleButton();
+        jToggleButton6 = new javax.swing.JToggleButton();
+        changePasswordPanel = new javax.swing.JPanel();
+        Bg2 = new javax.swing.JLabel();
         CriminalData = new javax.swing.JPanel();
         CriminalDataScrollPanel = new javax.swing.JScrollPane();
         CriminalDataPanel = new javax.swing.JPanel();
@@ -287,6 +302,7 @@ public class HomePanel extends javax.swing.JFrame {
         crimestat = new javax.swing.JButton();
         criminaldata = new javax.swing.JButton();
         setting = new javax.swing.JButton();
+        jLabel2 = new javax.swing.JLabel();
         BGimage = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -603,34 +619,95 @@ public class HomePanel extends javax.swing.JFrame {
         jButton3.setFont(new java.awt.Font("SimSun", 1, 14)); // NOI18N
         jButton3.setForeground(new java.awt.Color(170, 171, 171));
         jButton3.setText("Add Charges");
+        jButton3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton3ActionPerformed(evt);
+            }
+        });
         editMainPanel.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 270, 180, 45));
 
         jButton6.setBackground(new java.awt.Color(24, 41, 42));
         jButton6.setFont(new java.awt.Font("SimSun", 1, 14)); // NOI18N
         jButton6.setForeground(new java.awt.Color(170, 171, 171));
         jButton6.setText("Edit Name");
+        jButton6.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton6ActionPerformed(evt);
+            }
+        });
         editMainPanel.add(jButton6, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 30, 180, 45));
 
         jButton8.setBackground(new java.awt.Color(24, 41, 42));
         jButton8.setFont(new java.awt.Font("SimSun", 1, 14)); // NOI18N
         jButton8.setForeground(new java.awt.Color(170, 171, 171));
         jButton8.setText("Jail End Date");
+        jButton8.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton8ActionPerformed(evt);
+            }
+        });
         editMainPanel.add(jButton8, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 90, 180, 45));
 
         jButton9.setBackground(new java.awt.Color(24, 41, 42));
         jButton9.setFont(new java.awt.Font("SimSun", 1, 14)); // NOI18N
         jButton9.setForeground(new java.awt.Color(170, 171, 171));
         jButton9.setText("Address");
+        jButton9.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton9ActionPerformed(evt);
+            }
+        });
         editMainPanel.add(jButton9, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 150, 180, 45));
 
         jButton10.setBackground(new java.awt.Color(24, 41, 42));
         jButton10.setFont(new java.awt.Font("SimSun", 1, 14)); // NOI18N
         jButton10.setForeground(new java.awt.Color(170, 171, 171));
         jButton10.setText("Shift Jail");
+        jButton10.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton10ActionPerformed(evt);
+            }
+        });
         editMainPanel.add(jButton10, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 210, 180, 45));
 
         changeCharge.setBackground(new java.awt.Color(45, 89, 91));
         changeCharge.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel67.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel67.setForeground(new java.awt.Color(153, 153, 153));
+        jLabel67.setText("Charges");
+        changeCharge.add(jLabel67, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 20, -1, -1));
+
+        jLabel17.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel17.setText("Penalty / Sentence");
+        changeCharge.add(jLabel17, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 160, 110, -1));
+
+        jLabel64.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel64.setText("Offense");
+        changeCharge.add(jLabel64, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 70, 50, -1));
+
+        jLabel66.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel66.setText("Offense Date");
+        changeCharge.add(jLabel66, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 100, 90, -1));
+
+        jLabel68.setForeground(new java.awt.Color(170, 171, 171));
+        jLabel68.setText("Offense Location");
+        changeCharge.add(jLabel68, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 130, 90, -1));
+        changeCharge.add(PenaltyField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 160, 160, -1));
+        changeCharge.add(OffenseDateField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 100, 160, -1));
+        changeCharge.add(OffenseLocationField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 130, 160, -1));
+
+        chargesAddNewButton1.setText("Submit");
+        chargesAddNewButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                chargesAddNewButton1ActionPerformed(evt);
+            }
+        });
+        changeCharge.add(chargesAddNewButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 210, -1, -1));
+
+        OffenseField1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "     -- Select Offense -- ", "Homicide", "Assault", "Robbery", "Sexual Assault", "Kidnapping", "Burglary Theft", "Motor Vehicle Theft", "Arson", "Vandalism", "Fraud", "Embezzlement", "Identity Theft", "Money Laundering", "Counterfeiting", "Drug Possession", "Drug Trafficking", "Drug Manufacturing", "Possession of Drug Paraphernalia", "Weapons Offenses", "Illegal Possession of Firearms", "Possession of Weapons", "Unlawful Discharge of a Firearm", "Sex Offenses", "Rape", "Sexual Assault", "Sexual Abuse", "Indecent Exposure", "Traffic Violations", "Reckless Driving", "Driving Under the Influence (DUI)", "Hit and Run", "Insider Trading", "Tax Evasion", "Ponzi Schemes", "Corporate Fraud", "Hacking", "Phishing", "Cyberstalking", "Identity Theft (Online)", "Domestic Violence", "Spousal Abuse", "Child Abuse", "Elder Abuse", "Public Order Offenses", "Disorderly Conduct", "Public Intoxication", "Trespassing", "Illegal Dumping", "Pollution Violations", "Wildlife Trafficking" }));
+        changeCharge.add(OffenseField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 70, 160, -1));
+
         editMainPanel.add(changeCharge, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 20, 470, 300));
 
         changeJail.setBackground(new java.awt.Color(45, 89, 91));
@@ -687,6 +764,25 @@ public class HomePanel extends javax.swing.JFrame {
 
         editJailDate.setBackground(new java.awt.Color(45, 89, 91));
         editJailDate.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel69.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
+        jLabel69.setForeground(new java.awt.Color(153, 153, 153));
+        jLabel69.setText("Date(End)");
+        editJailDate.add(jLabel69, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 115, -1, -1));
+
+        cnicField5.setBackground(new java.awt.Color(204, 204, 204));
+        editJailDate.add(cnicField5, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 110, 210, 30));
+
+        jButton13.setBackground(new java.awt.Color(22, 41, 42));
+        jButton13.setForeground(new java.awt.Color(170, 171, 171));
+        jButton13.setText("Save");
+        jButton13.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton13ActionPerformed(evt);
+            }
+        });
+        editJailDate.add(jButton13, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 170, 100, 30));
+
         editMainPanel.add(editJailDate, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 20, 470, 300));
 
         editName.setBackground(new java.awt.Color(45, 89, 91));
@@ -718,30 +814,6 @@ public class HomePanel extends javax.swing.JFrame {
         editMainPanel.add(editName, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 20, 470, 300));
 
         EditPanel.add(editMainPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 70, 770, 360));
-
-        jLabel69.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
-        jLabel69.setForeground(new java.awt.Color(153, 153, 153));
-        jLabel69.setText("Date(End)");
-        EditPanel.add(jLabel69, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 90, -1, -1));
-
-        cnicField5.setBackground(new java.awt.Color(204, 204, 204));
-        EditPanel.add(cnicField5, new org.netbeans.lib.awtextra.AbsoluteConstraints(580, 80, 150, 30));
-
-        jLabel67.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
-        jLabel67.setForeground(new java.awt.Color(153, 153, 153));
-        jLabel67.setText("Charges");
-        EditPanel.add(jLabel67, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 260, -1, -1));
-
-        chargesAddButton1.setBackground(new java.awt.Color(22, 41, 42));
-        chargesAddButton1.setFont(new java.awt.Font("SimSun", 0, 14)); // NOI18N
-        chargesAddButton1.setForeground(new java.awt.Color(153, 153, 153));
-        chargesAddButton1.setText("Add");
-        chargesAddButton1.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                chargesAddButton1ActionPerformed(evt);
-            }
-        });
-        EditPanel.add(chargesAddButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(580, 250, 150, 30));
 
         jLabel18.setFont(new java.awt.Font("SimSun", 1, 24)); // NOI18N
         jLabel18.setForeground(new java.awt.Color(170, 171, 171));
@@ -1060,6 +1132,51 @@ public class HomePanel extends javax.swing.JFrame {
         Crimirecord.add(Bg, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 960, 540));
 
         getContentPane().add(Crimirecord, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 960, 540));
+
+        settingPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        changePassword1.setBackground(new java.awt.Color(22, 41, 42));
+        changePassword1.setFont(new java.awt.Font("SimSun", 0, 18)); // NOI18N
+        changePassword1.setForeground(new java.awt.Color(170, 171, 171));
+        changePassword1.setText("Change Password");
+        changePassword1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                changePassword1ActionPerformed(evt);
+            }
+        });
+        settingPanel.add(changePassword1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 230, 240, 40));
+
+        changePassword.setBackground(new java.awt.Color(22, 41, 42));
+        changePassword.setFont(new java.awt.Font("SimSun", 0, 18)); // NOI18N
+        changePassword.setForeground(new java.awt.Color(170, 171, 171));
+        changePassword.setText("Change Password");
+        changePassword.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                changePasswordActionPerformed(evt);
+            }
+        });
+        settingPanel.add(changePassword, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 160, 240, 40));
+
+        jToggleButton6.setBackground(new java.awt.Color(22, 41, 42));
+        jToggleButton6.setForeground(new java.awt.Color(170, 171, 171));
+        jToggleButton6.setText("Back");
+        jToggleButton6.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jToggleButton6ActionPerformed(evt);
+            }
+        });
+        settingPanel.add(jToggleButton6, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 70, 20));
+
+        changePasswordPanel.setBackground(new java.awt.Color(22, 41, 42));
+        changePasswordPanel.setForeground(new java.awt.Color(170, 171, 171));
+        settingPanel.add(changePasswordPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 150, 670, 370));
+
+        Bg2.setBackground(new java.awt.Color(22, 41, 42));
+        Bg2.setForeground(new java.awt.Color(153, 153, 153));
+        Bg2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/IMAGES/Login-Screen-Criminal-management-System.png"))); // NOI18N
+        settingPanel.add(Bg2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 960, 540));
+
+        getContentPane().add(settingPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 960, 540));
 
         CriminalData.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
@@ -1419,6 +1536,9 @@ public class HomePanel extends javax.swing.JFrame {
         });
         Menu.add(setting, new org.netbeans.lib.awtextra.AbsoluteConstraints(770, 440, 160, 30));
 
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/IMAGES/modern-desktop-background-geometric-blue-design-vector/handcuffs-png-40823.png"))); // NOI18N
+        Menu.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 110, 470, 290));
+
         BGimage.setBackground(new java.awt.Color(22, 41, 42));
         BGimage.setForeground(new java.awt.Color(170, 171, 171));
         BGimage.setIcon(new javax.swing.ImageIcon(getClass().getResource("/IMAGES/Login-Screen-Criminal-management-System.png"))); // NOI18N
@@ -1631,7 +1751,10 @@ private void Server() {
     }//GEN-LAST:event_criminaldataActionPerformed
 
     private void settingActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_settingActionPerformed
-crimestats.setVisible(false);     
+        crimestats.setVisible(false);
+        settingPanel.setVisible(true);
+        Menu.setVisible(false);
+        changePasswordPanel.setVisible(false);
     }//GEN-LAST:event_settingActionPerformed
 
     private void visitorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_visitorActionPerformed
@@ -1701,6 +1824,11 @@ crimestats.setVisible(false);
         EditPanel.setVisible(true);
         editMainPanel.setVisible(false);
         editEnterCnic.setVisible(true);
+        changeCharge.setVisible(false);
+        changeJail.setVisible(false);
+        changeAddress.setVisible(false);
+        editJailDate.setVisible(false);
+        editName.setVisible(false);
     }//GEN-LAST:event_editActionPerformed
 
     private void deleteRecordFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteRecordFieldActionPerformed
@@ -2412,10 +2540,6 @@ boolean b = false;
        Menu.setVisible(true);
     }//GEN-LAST:event_jToggleButton4ActionPerformed
 
-    private void chargesAddButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chargesAddButton1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_chargesAddButton1ActionPerformed
-
     private void Jail1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Jail1ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_Jail1ActionPerformed
@@ -2467,6 +2591,67 @@ String editCnic;
     private void jButton12ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton12ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton12ActionPerformed
+
+    private void jButton13ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton13ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton13ActionPerformed
+
+    private void chargesAddNewButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chargesAddNewButton1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_chargesAddNewButton1ActionPerformed
+
+    private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
+        changeCharge.setVisible(false);
+        changeJail.setVisible(false);
+        changeAddress.setVisible(false);
+        editJailDate.setVisible(false);
+        editName.setVisible(true);
+    }//GEN-LAST:event_jButton6ActionPerformed
+
+    private void jButton8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton8ActionPerformed
+        changeCharge.setVisible(false);
+        changeJail.setVisible(false);
+        changeAddress.setVisible(false);
+        editJailDate.setVisible(true);
+        editName.setVisible(false);
+    }//GEN-LAST:event_jButton8ActionPerformed
+
+    private void jButton9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton9ActionPerformed
+        changeCharge.setVisible(false);
+        changeJail.setVisible(false);
+        changeAddress.setVisible(true);
+        editJailDate.setVisible(false);
+        editName.setVisible(false);
+    }//GEN-LAST:event_jButton9ActionPerformed
+
+    private void jButton10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton10ActionPerformed
+        changeCharge.setVisible(false);
+        changeJail.setVisible(true);
+        changeAddress.setVisible(false);
+        editJailDate.setVisible(false);
+        editName.setVisible(false);
+    }//GEN-LAST:event_jButton10ActionPerformed
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        changeCharge.setVisible(true);
+        changeJail.setVisible(false);
+        changeAddress.setVisible(false);
+        editJailDate.setVisible(false);
+        editName.setVisible(false);
+    }//GEN-LAST:event_jButton3ActionPerformed
+
+    private void jToggleButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton6ActionPerformed
+        settingPanel.setVisible(false);
+        Menu.setVisible(true);
+    }//GEN-LAST:event_jToggleButton6ActionPerformed
+
+    private void changePasswordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_changePasswordActionPerformed
+        changePasswordPanel.setVisible(true);
+    }//GEN-LAST:event_changePasswordActionPerformed
+
+    private void changePassword1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_changePassword1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_changePassword1ActionPerformed
 private boolean checkCNICExists(Connection conn, String cnic) throws SQLException {
     String query = "SELECT COUNT(*) FROM criminal WHERE cnic = ?";
     try (PreparedStatement pstmt = conn.prepareStatement(query)) {
@@ -2516,6 +2701,7 @@ private boolean checkCNICExists(Connection conn, String cnic) throws SQLExceptio
     private javax.swing.JLabel BGimage;
     private javax.swing.JLabel Bg;
     private javax.swing.JLabel Bg1;
+    private javax.swing.JLabel Bg2;
     private javax.swing.JPanel CriminalData;
     private javax.swing.JPanel CriminalDataPanel;
     private javax.swing.JScrollPane CriminalDataScrollPanel;
@@ -2531,9 +2717,13 @@ private boolean checkCNICExists(Connection conn, String cnic) throws SQLExceptio
     private javax.swing.JPanel NameSearchPanel;
     private javax.swing.JScrollPane NameSearchScrollPanel;
     private javax.swing.JTextField OffenseDateField;
+    private javax.swing.JTextField OffenseDateField1;
     private javax.swing.JComboBox<String> OffenseField;
+    private javax.swing.JComboBox<String> OffenseField1;
     private javax.swing.JTextField OffenseLocationField;
+    private javax.swing.JTextField OffenseLocationField1;
     private javax.swing.JTextField PenaltyField;
+    private javax.swing.JTextField PenaltyField1;
     private javax.swing.JLabel PunjabCP;
     private javax.swing.JButton Save;
     private javax.swing.JTabbedPane SearchTab;
@@ -2551,9 +2741,12 @@ private boolean checkCNICExists(Connection conn, String cnic) throws SQLExceptio
     private javax.swing.JPanel changeAddress;
     private javax.swing.JPanel changeCharge;
     private javax.swing.JPanel changeJail;
+    private javax.swing.JToggleButton changePassword;
+    private javax.swing.JToggleButton changePassword1;
+    private javax.swing.JPanel changePasswordPanel;
     private javax.swing.JButton chargesAddButton;
-    private javax.swing.JButton chargesAddButton1;
     private javax.swing.JButton chargesAddNewButton;
+    private javax.swing.JButton chargesAddNewButton1;
     private javax.swing.JInternalFrame chargesFrame;
     private javax.swing.JTextField cname;
     private javax.swing.JTextField cnicField;
@@ -2591,6 +2784,7 @@ private boolean checkCNICExists(Connection conn, String cnic) throws SQLExceptio
     private javax.swing.JButton jButton10;
     private javax.swing.JButton jButton11;
     private javax.swing.JButton jButton12;
+    private javax.swing.JButton jButton13;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
@@ -2607,8 +2801,10 @@ private boolean checkCNICExists(Connection conn, String cnic) throws SQLExceptio
     private javax.swing.JLabel jLabel14;
     private javax.swing.JLabel jLabel15;
     private javax.swing.JLabel jLabel16;
+    private javax.swing.JLabel jLabel17;
     private javax.swing.JLabel jLabel18;
     private javax.swing.JLabel jLabel19;
+    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel20;
     private javax.swing.JLabel jLabel21;
     private javax.swing.JLabel jLabel22;
@@ -2657,8 +2853,11 @@ private boolean checkCNICExists(Connection conn, String cnic) throws SQLExceptio
     private javax.swing.JLabel jLabel61;
     private javax.swing.JLabel jLabel62;
     private javax.swing.JLabel jLabel63;
+    private javax.swing.JLabel jLabel64;
     private javax.swing.JLabel jLabel65;
+    private javax.swing.JLabel jLabel66;
     private javax.swing.JLabel jLabel67;
+    private javax.swing.JLabel jLabel68;
     private javax.swing.JLabel jLabel69;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel70;
@@ -2672,6 +2871,7 @@ private boolean checkCNICExists(Connection conn, String cnic) throws SQLExceptio
     private javax.swing.JToggleButton jToggleButton3;
     private javax.swing.JToggleButton jToggleButton4;
     private javax.swing.JToggleButton jToggleButton5;
+    private javax.swing.JToggleButton jToggleButton6;
     private javax.swing.JLabel kidnapping;
     private javax.swing.JPanel l1;
     private javax.swing.JPanel l2;
@@ -2708,6 +2908,7 @@ private boolean checkCNICExists(Connection conn, String cnic) throws SQLExceptio
     private javax.swing.JPanel serverNotification;
     private javax.swing.JScrollPane serverNotificationScroll;
     private javax.swing.JButton setting;
+    private javax.swing.JPanel settingPanel;
     private javax.swing.JTextField time;
     private javax.swing.JButton visitor;
     // End of variables declaration//GEN-END:variables
