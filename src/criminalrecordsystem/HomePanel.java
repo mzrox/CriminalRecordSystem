@@ -2660,7 +2660,7 @@ String editCnic;
 
     private void changePasswordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_changePasswordActionPerformed
         changePasswordPanel.setVisible(true);
-        changePasswordPanel1.setVisible(false);
+        
     }//GEN-LAST:event_changePasswordActionPerformed
 
     private void changePassword1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_changePassword1ActionPerformed
