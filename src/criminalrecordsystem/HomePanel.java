@@ -1364,18 +1364,18 @@ public class HomePanel extends javax.swing.JFrame {
         jLabel39.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
         jLabel39.setForeground(new java.awt.Color(170, 171, 171));
         jLabel39.setText("Visitor's name");
-        VisitorRecord.add(jLabel39, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 150, 180, 30));
+        VisitorRecord.add(jLabel39, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 160, 160, 30));
 
         jLabel20.setFont(new java.awt.Font("SimSun", 1, 18)); // NOI18N
         jLabel20.setForeground(new java.awt.Color(170, 171, 171));
         jLabel20.setText("Criminal name");
         VisitorRecord.add(jLabel20, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 440, 150, -1));
-        VisitorRecord.add(Vnum, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 160, 170, 20));
-        VisitorRecord.add(time, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 230, 170, 20));
-        VisitorRecord.add(Vcnic, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 230, 170, 20));
-        VisitorRecord.add(ccnic, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 440, 170, 20));
-        VisitorRecord.add(Vname, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 160, 170, 20));
-        VisitorRecord.add(cname, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 440, 170, 20));
+        VisitorRecord.add(Vnum, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 160, 170, 27));
+        VisitorRecord.add(time, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 230, 170, 27));
+        VisitorRecord.add(Vcnic, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 230, 170, 27));
+        VisitorRecord.add(ccnic, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 440, 170, 27));
+        VisitorRecord.add(Vname, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 160, 170, 27));
+        VisitorRecord.add(cname, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 440, 170, 27));
 
         place.setBackground(new java.awt.Color(170, 171, 171));
         place.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "             -- Select Jail -- ", "Kot Lakhpat Jail (Lahore)", "District Jail ", "Lahore Camp Jail", "Lahore Adiala Jail", "(Central Jail Rawalpindi)", "Central Jail Gujranwala", "Central Jail Faisalabad", "District Jail Sheikhupura", "District Jail Sialkot", "District Jail Multan", "District Jail Bahawalpur", "Central Prison Karachi", "Malir Jail Women Jail", "Karachi Central Jail", "Hyderabad District Jail", "Sukkur District Jail Larkana", "Central Prison Peshawar", "Haripur Central Jail", "District Jail Dera Ismail Khan", "District Jail Mardan", "Central Jail Quetta", "District Jail Gwadar", "District Jail Khuzdar", "Central Jail Gilgit", "Central Jail Mirpur", "District Jail Muzaffarabad" }));
@@ -1974,7 +1974,7 @@ public static boolean isAlphabetic(String input) {
     private void visitorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_visitorActionPerformed
       Menu.setVisible(false);
         VisitorRecord.setVisible(true);
-         displayvisitor.setVisible(false);
+    
     }//GEN-LAST:event_visitorActionPerformed
 
     private void criminalrecActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_criminalrecActionPerformed
@@ -1985,7 +1985,7 @@ public static boolean isAlphabetic(String input) {
       DeletePanel.setVisible(false);
         Crimirecord.setVisible(true);
         crimestats.setVisible(false);
-         displayvisitor.setVisible(false);
+       
     }//GEN-LAST:event_criminalrecActionPerformed
 
     private void searchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchActionPerformed
@@ -1998,7 +1998,6 @@ public static boolean isAlphabetic(String input) {
 // Please Push
     private void crimestatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_crimestatActionPerformed
 
- displayvisitor.setVisible(false);
  Menu.setVisible(false);
         crimestats.setVisible(true);
          burglary.setVisible(false);
@@ -2106,6 +2105,7 @@ public void deleteRecordByCNIC(Connection connection, String cnic) throws SQLExc
             }
         }
     }
+    deleteRecordField.setText("");
     }//GEN-LAST:event_deleteRecordButtonActionPerformed
 
     private void SaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SaveActionPerformed
@@ -2132,32 +2132,39 @@ public void deleteRecordByCNIC(Connection connection, String cnic) throws SQLExc
 
         if (isValidDateFormat(dob)) {
             if (isValidDate(dob)) {
-                JOptionPane.showMessageDialog(null, "Valid date: " + dob, "Information", JOptionPane.INFORMATION_MESSAGE);
+               // JOptionPane.showMessageDialog(null, "Valid date: " + dob, "Information", JOptionPane.INFORMATION_MESSAGE);
             } else {
                 JOptionPane.showMessageDialog(null, "Invalid date: " + dob, "Error", JOptionPane.ERROR_MESSAGE);
+                return;
             }
         } else {
             JOptionPane.showMessageDialog(null, "Invalid date format. Please use dd/mm/yyyy.", "Error", JOptionPane.ERROR_MESSAGE);
+            return;
         }
         
         if (isValidDateFormat(EndingDate)) {
             if (isValidDate(EndingDate)) {
-                JOptionPane.showMessageDialog(null, "Valid date: " + EndingDate, "Information", JOptionPane.INFORMATION_MESSAGE);
+                //JOptionPane.showMessageDialog(null, "Valid date: " + EndingDate, "Information", JOptionPane.INFORMATION_MESSAGE);
+           
             } else {
                 JOptionPane.showMessageDialog(null, "Invalid date: " + EndingDate, "Error", JOptionPane.ERROR_MESSAGE);
+            return;
             }
         } else {
             JOptionPane.showMessageDialog(null, "Invalid date format. Please use dd/mm/yyyy.", "Error", JOptionPane.ERROR_MESSAGE);
+        return;
         }
         
         if (isValidDateFormat(StartDate)) {
             if (isValidDate(StartDate)) {
-                JOptionPane.showMessageDialog(null, "Valid date: " + StartDate, "Information", JOptionPane.INFORMATION_MESSAGE);
+               // JOptionPane.showMessageDialog(null, "Valid date: " + StartDate, "Information", JOptionPane.INFORMATION_MESSAGE);
             } else {
                 JOptionPane.showMessageDialog(null, "Invalid date: " + StartDate, "Error", JOptionPane.ERROR_MESSAGE);
+             return;
             }
         } else {
             JOptionPane.showMessageDialog(null, "Invalid date format. Please use dd/mm/yyyy.", "Error", JOptionPane.ERROR_MESSAGE);
+        return;
         }
         
         if(name.equals("") || dob.equals("") || address.equals("") || cnic.equals("")){
@@ -2209,6 +2216,10 @@ public void deleteRecordByCNIC(Connection connection, String cnic) throws SQLExc
             cnicField.setText("");
             maleRadioButton.setSelected(false);
             femaleRadioButton.setSelected(false);
+            endingdate.setText("");
+            startingdate.setText("");
+            Jail.setSelectedItem(null);
+            
            // displaySavedData(conn);
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(this, "Error saving data: " + e.getMessage(), "Database Error", JOptionPane.ERROR_MESSAGE);
@@ -2375,12 +2386,14 @@ private void displaySavedData(Connection conn, String cnic) {
         } 
         if (isValidDateFormat(addCriminal.charge[addI].OffenseDate)) {
             if (isValidDate(addCriminal.charge[addI].OffenseDate)) {
-                JOptionPane.showMessageDialog(null, "Valid date: " + addCriminal.charge[addI].OffenseDate, "Information", JOptionPane.INFORMATION_MESSAGE);
+              //  JOptionPane.showMessageDialog(null, "Valid date: " + addCriminal.charge[addI].OffenseDate, "Information", JOptionPane.INFORMATION_MESSAGE);
             } else {
                 JOptionPane.showMessageDialog(null, "Invalid date: " + addCriminal.charge[addI].OffenseDate, "Error", JOptionPane.ERROR_MESSAGE);
+             return;
             }
         } else {
             JOptionPane.showMessageDialog(null, "Invalid date format. Please use dd/mm/yyyy.", "Error", JOptionPane.ERROR_MESSAGE);
+         return;
         }
         addCriminal.setNoc(addI + 1);
         addI++;
@@ -2389,6 +2402,8 @@ private void displaySavedData(Connection conn, String cnic) {
         OffenseDateField.setText("");
         OffenseLocationField.setText("");
         PenaltyField.setText("");
+        
+        
         
     }//GEN-LAST:event_chargesAddNewButtonActionPerformed
 
@@ -2447,7 +2462,7 @@ private void displaySavedData(Connection conn, String cnic) {
             conn = DriverManager.getConnection(url, user, password);
 
             // Call displaySavedData method with the provided CNIC
-            String query = "SELECT * FROM criminal c INNER JOIN charges ch ON c.cnic = ch.Ccnic WHERE c.name LIKE ?";
+            String query = "SELECT * FROM criminal c  WHERE c.name LIKE ?";
             displaySavedDataJail(conn, name, query, NameSearchPanel);
 
         } catch (SQLException e) {
@@ -2462,6 +2477,7 @@ private void displaySavedData(Connection conn, String cnic) {
                 }
             }
         }
+        
     }//GEN-LAST:event_jButton4ActionPerformed
 
     private void searchNameFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchNameFieldActionPerformed
@@ -2781,7 +2797,7 @@ boolean b = false;
         String username = "root"; // Replace with your MySQL username
         String password = "1234"; // Replace with your MySQL password
 
-        String checkCnicSql = "SELECT COUNT(*) FROM criminalrecord WHERE cnic = ?";
+        String checkCnicSql = "SELECT COUNT(*) FROM criminal WHERE cnic = ?";
         String insertSql = "INSERT INTO visitors (visitorname, visitorcnic, timeallowed, visitorno, visitingplace, criminalname, criminalCnic) VALUES (?, ?, ?, ?, ?, ?, ?)";
 
         try (Connection conn = DriverManager.getConnection(url, username, password);
@@ -2812,7 +2828,14 @@ boolean b = false;
         } catch (SQLException e) {
             e.printStackTrace();
             JOptionPane.showMessageDialog(null, "Error saving data: " + e.getMessage());
-        }      // TODO add your handling code here:
+        }     
+        Vname.setText("");
+        Vcnic.setText("");
+       time.setText("");
+        Vnum.setText("");
+        place.setSelectedItem(null);
+        cname.setText("");
+        ccnic.setText("");
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void placeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_placeActionPerformed
@@ -2858,7 +2881,7 @@ String editCnic;
             }
         }
     }
-        
+        editCnicField.setText("");
     }//GEN-LAST:event_jToggleButton5ActionPerformed
 
     private void fullNameField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fullNameField1ActionPerformed
@@ -2904,7 +2927,7 @@ String editCnic;
         try { if (pstmt != null) pstmt.close(); } catch (SQLException e) { e.printStackTrace(); }
         try { if (conn != null) conn.close(); } catch (SQLException e) { e.printStackTrace(); }
     }
-
+fullNameField1.setText("");
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton11ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton11ActionPerformed
@@ -2946,6 +2969,7 @@ String editCnic;
         try { if (pstmt != null) pstmt.close(); } catch (SQLException e) { e.printStackTrace(); }
         try { if (conn != null) conn.close(); } catch (SQLException e) { e.printStackTrace(); }
     }
+    addressField1.setText("");
     }//GEN-LAST:event_jButton11ActionPerformed
 
     private void editjailActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_editjailActionPerformed
@@ -2987,7 +3011,7 @@ String editCnic;
         try { if (pstmt != null) pstmt.close(); } catch (SQLException e) { e.printStackTrace(); }
         try { if (conn != null) conn.close(); } catch (SQLException e) { e.printStackTrace(); }
     }
-
+Jail1.setSelectedItem(null);
     }//GEN-LAST:event_editjailActionPerformed
 
     private void jButton13ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton13ActionPerformed
@@ -3029,6 +3053,7 @@ String editCnic;
         try { if (pstmt != null) pstmt.close(); } catch (SQLException e) { e.printStackTrace(); }
         try { if (conn != null) conn.close(); } catch (SQLException e) { e.printStackTrace(); }
     }
+    datefield.setText("");
     }//GEN-LAST:event_jButton13ActionPerformed
 
     private void chargesAddNewButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chargesAddNewButton1ActionPerformed
@@ -3099,7 +3124,10 @@ String editCnic;
         try { if (conn != null) { conn.setAutoCommit(true); conn.close(); } } catch (SQLException e) { e.printStackTrace(); }
     }
 
-
+   OffenseField1.setSelectedItem(null);
+        OffenseDate.setText("");
+        OffenseLocation.setText("");
+        Penalty.setText("");
     }//GEN-LAST:event_chargesAddNewButton1ActionPerformed
 
     private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
@@ -3235,7 +3263,9 @@ String editCnic;
         try { if (pstmt != null) pstmt.close(); } catch (SQLException e) { e.printStackTrace(); }
         try { if (conn != null) conn.close(); } catch (SQLException e) { e.printStackTrace(); }
     }
-
+jPasswordField1.setText("");
+jPasswordField2.setText("");
+jPasswordField3.setText("");
     }//GEN-LAST:event_jButton14ActionPerformed
 
     private void changePassword3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_changePassword3ActionPerformed
@@ -3250,10 +3280,10 @@ String editCnic;
     }//GEN-LAST:event_PenaltyActionPerformed
 
     private void displayvisitorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_displayvisitorActionPerformed
-         displayvisitor.setVisible(true);
+    VisitorData.setVisible(true);
     displayV.setVisible(true);
     Crimirecord.setVisible(false);
-    CriminalData.setVisible(true);
+    CriminalData.setVisible(false);
     crimestats.setVisible(false);
     CriminalDataPanel.setVisible(false);
     CriminalDataScrollPanel.setVisible(false);
@@ -3261,12 +3291,6 @@ String editCnic;
     chargesFrame.setVisible(false);
 
     String visitorName = searchNameField.getText(); // Assuming searchNameField is a JTextField for visitor name input
-
-    if (visitorName == null || visitorName.trim().isEmpty()) {
-        JOptionPane.showMessageDialog(this, "Please enter a visitor name", "Input Error", JOptionPane.ERROR_MESSAGE);
-        return;
-    }
-
     Connection conn = null;
     try {
         // Establish database connection
@@ -3276,11 +3300,11 @@ String editCnic;
         conn = DriverManager.getConnection(url, user, password);
         
         // Define the query to select all records from the visitors table
-        String query = "SELECT * FROM visitors WHERE visitorname = ?";
+        String query = "SELECT * FROM visitors";
         
         // Prepare the statement
         PreparedStatement pstmt = conn.prepareStatement(query);
-        pstmt.setString(1, visitorName);
+       
         
         // Execute the query and get the result set
         ResultSet rs = pstmt.executeQuery();
@@ -3362,7 +3386,8 @@ private void displayVisitorData(Connection conn, ResultSet rs, JPanel panel) {
 
 
     private void jToggleButton7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton7ActionPerformed
-        // TODO add your handling code here:
+       Menu.setVisible(true);
+       VisitorData.setVisible(false);
     }//GEN-LAST:event_jToggleButton7ActionPerformed
 private boolean checkCNICExists(Connection conn, String cnic) throws SQLException {
     String query = "SELECT COUNT(*) FROM criminal WHERE cnic = ?";
