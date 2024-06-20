@@ -622,6 +622,12 @@ public class HomePanel extends javax.swing.JFrame {
         jLabel63.setForeground(new java.awt.Color(170, 171, 171));
         jLabel63.setText("Enter CNIC:");
         editEnterCnic.add(jLabel63, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 130, 150, -1));
+
+        editCnicField.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                editCnicFieldActionPerformed(evt);
+            }
+        });
         editEnterCnic.add(editCnicField, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 120, 340, 40));
 
         jToggleButton5.setBackground(new java.awt.Color(22, 41, 42));
@@ -2802,7 +2808,23 @@ boolean b = false;
 
         String checkCnicSql = "SELECT COUNT(*) FROM criminal WHERE cnic = ?";
         String insertSql = "INSERT INTO visitors (visitorname, visitorcnic, timeallowed, visitorno, visitingplace, criminalname, criminalCnic) VALUES (?, ?, ?, ?, ?, ?, ?)";
+  if (visitorName.isEmpty() || visitorCnic.isEmpty() || visitTime.isEmpty() || visitorNum.isEmpty() ||
+            Place == null || criminalName.isEmpty() || criminalCnic.isEmpty()) {
+        JOptionPane.showMessageDialog(null, "All fields must be filled out.");
+        return;
+    }
 
+    // Validate that visitor CNIC and criminal CNIC are numeric
+    if (!isNumeric(visitorCnic) || !isNumeric(criminalCnic)) {
+        JOptionPane.showMessageDialog(null, "Visitor CNIC and Criminal CNIC must be numeric.");
+        return;
+    }
+
+    // Validate that visitor name and criminal name contain only alphabetic characters
+    if (!isAlphabetic(visitorName) || !isAlphabetic(criminalName)) {
+        JOptionPane.showMessageDialog(null, "Visitor Name and Criminal Name must contain only alphabetic characters.");
+        return;
+    }
         try (Connection conn = DriverManager.getConnection(url, username, password);
             PreparedStatement checkCnicStmt = conn.prepareStatement(checkCnicSql);
             PreparedStatement insertStmt = conn.prepareStatement(insertSql)) {
@@ -2901,10 +2923,18 @@ String editCnic;
   
 
     // Validate CNIC and name
-    if (editCnic.isEmpty() || name.isEmpty()) {
-        JOptionPane.showMessageDialog(null, "CNIC and name are required.");
+      if (name.isEmpty()) {
+        JOptionPane.showMessageDialog(null, "Name is required.");
         return;
     }
+
+    // Validate that the name contains only alphabetic characters
+    if (!isAlphabetic(name)) {
+        JOptionPane.showMessageDialog(null, "Name must contain only alphabetic characters.");
+        return;
+    }
+
+
 
     Connection conn = null;
     PreparedStatement pstmt = null;
@@ -3027,11 +3057,22 @@ Jail1.setSelectedItem(null);
    
 
     // Validate CNIC and ending date
-    if (editCnic.isEmpty() || endingDate.isEmpty()) {
+     if (editCnic.isEmpty() || endingDate.isEmpty()) {
         JOptionPane.showMessageDialog(null, "CNIC and ending date are required.");
         return;
     }
 
+    // Validate CNIC is numeric
+    if (!isNumeric(editCnic)) {
+        JOptionPane.showMessageDialog(null, "CNIC must be numeric.");
+        return;
+    }
+
+    // Validate date format and date validity
+    if (!isValidDateFormat(endingDate) || !isValidDate(endingDate)) {
+        JOptionPane.showMessageDialog(null, "Ending Date must be in the format dd/MM/yyyy and be a valid date.");
+        return;
+    }
     Connection conn = null;
     PreparedStatement pstmt = null;
 
@@ -3076,6 +3117,27 @@ Jail1.setSelectedItem(null);
     // Validate the input values
     if (offense == null || offenseDate.isEmpty() || offenseLocation.isEmpty() || penalty.isEmpty() || editCnic.isEmpty()) {
         JOptionPane.showMessageDialog(null, "All fields must be filled out.");
+        return;
+    }
+
+    // Validate each field
+    if (!isValidDateFormat(offenseDate) || !isValidDate(offenseDate)) {
+        JOptionPane.showMessageDialog(null, "Offense Date must be in the format dd/MM/yyyy and be a valid date.");
+        return;
+    }
+
+    if (!isAlphabetic(offenseLocation)) {
+        JOptionPane.showMessageDialog(null, "Offense Location must contain only alphabetic characters.");
+        return;
+    }
+
+    if (!isNumeric(penalty)) {
+        JOptionPane.showMessageDialog(null, "Penalty must be numeric.");
+        return;
+    }
+
+    if (!isNumeric(editCnic)) {
+        JOptionPane.showMessageDialog(null, "CNIC must be numeric.");
         return;
     }
 
@@ -3397,6 +3459,10 @@ private void displayVisitorData(Connection conn, ResultSet rs, JPanel panel) {
        Menu.setVisible(true);
        VisitorData.setVisible(false);
     }//GEN-LAST:event_jToggleButton7ActionPerformed
+
+    private void editCnicFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_editCnicFieldActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_editCnicFieldActionPerformed
 private boolean checkCNICExists(Connection conn, String cnic) throws SQLException {
     String query = "SELECT COUNT(*) FROM criminal WHERE cnic = ?";
     try (PreparedStatement pstmt = conn.prepareStatement(query)) {
