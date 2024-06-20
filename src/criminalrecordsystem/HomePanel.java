@@ -55,7 +55,7 @@ public class HomePanel extends javax.swing.JFrame {
     loadingScreen.setVisible(true);
 
     JPanel[] panels = {l1, l2, l3, l4, l5, l6, l7, l8, l9};
-    Timer timer = new Timer(600, new ActionListener() {
+    Timer timer = new Timer(0, new ActionListener() {
         private int index = 0;
 
         @Override
@@ -73,7 +73,6 @@ public class HomePanel extends javax.swing.JFrame {
     timer.setInitialDelay(0); // Start immediately
     timer.start();
 
-    // Hide other components
     CriminalDataScrollPanel.setVisible(false);
     Crimirecord.setVisible(false);
     CriminalData.setVisible(false);
@@ -82,9 +81,9 @@ public class HomePanel extends javax.swing.JFrame {
  
     crimestats.setVisible(false);
     VisitorRecord.setVisible(false);
+    VisitorData.setVisible(false);
     serverNotificationScroll.setVisible(false);
     settingPanel.setVisible(false);
-    displayvisitor.setVisible(false);
     // Start the server
     startServer(true);
         
