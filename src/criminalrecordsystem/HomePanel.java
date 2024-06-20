@@ -1923,7 +1923,7 @@ public static boolean isValidDate(String date) {
 }
 public static boolean isAlphabetic(String input) {
     // Regular expression that matches strings containing only alphabets (both lowercase and uppercase)
-    String regex = "^[a-zA-Z]+$";
+    String regex = "^[a-zA-Z ]+ ";
     return input.matches(regex);
 }
     private void criminaldataActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_criminaldataActionPerformed
@@ -2602,7 +2602,7 @@ private void addLabelToPanel(JPanel panel, String text, int x, int y, int width,
             conn = DriverManager.getConnection(url, user, password);
 
             // Call displaySavedData method with the provided CNIC
-            String query = "SELECT * FROM criminal c INNER JOIN charges ch ON c.cnic = ch.Ccnic WHERE c.Jail LIKE ?";
+            String query = "SELECT * FROM criminal c  c.Jail LIKE ?";
             displaySavedDataJail(conn, jail, query, JailSearchPanel);
 
         } catch (SQLException e) {
