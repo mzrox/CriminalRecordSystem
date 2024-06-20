@@ -17,6 +17,9 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.sql.ResultSet;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.Stack;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -323,7 +326,6 @@ public class HomePanel extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        setMaximumSize(new java.awt.Dimension(960, 540));
         setMinimumSize(new java.awt.Dimension(960, 540));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
@@ -476,7 +478,7 @@ public class HomePanel extends javax.swing.JFrame {
         OffenseField.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "     -- Select Offense -- ", "Homicide", "Assault", "Robbery", "Sexual Assault", "Kidnapping", "Burglary Theft", "Motor Vehicle Theft", "Arson", "Vandalism", "Fraud", "Embezzlement", "Identity Theft", "Money Laundering", "Counterfeiting", "Drug Possession", "Drug Trafficking", "Drug Manufacturing", "Possession of Drug Paraphernalia", "Weapons Offenses", "Illegal Possession of Firearms", "Possession of Weapons", "Unlawful Discharge of a Firearm", "Sex Offenses", "Rape", "Sexual Assault", "Sexual Abuse", "Indecent Exposure", "Traffic Violations", "Reckless Driving", "Driving Under the Influence (DUI)", "Hit and Run", "Insider Trading", "Tax Evasion", "Ponzi Schemes", "Corporate Fraud", "Hacking", "Phishing", "Cyberstalking", "Identity Theft (Online)", "Domestic Violence", "Spousal Abuse", "Child Abuse", "Elder Abuse", "Public Order Offenses", "Disorderly Conduct", "Public Intoxication", "Trespassing", "Illegal Dumping", "Pollution Violations", "Wildlife Trafficking" }));
         chargesFrame.getContentPane().add(OffenseField, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 50, 160, -1));
 
-        Crimirecord.add(chargesFrame, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 175, 420, 290));
+        Crimirecord.add(chargesFrame, new org.netbeans.lib.awtextra.AbsoluteConstraints(335, 175, 420, 290));
 
         addRecord.setBackground(new java.awt.Color(22, 41, 42));
         addRecord.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -1838,6 +1840,40 @@ private void Server() {
         System.err.println("Error fetching data: " + e.getMessage());
     }
 }
+    
+/**************
+********************
+VALIDATION FUNCTIONS***********
+********************
+**************/
+public static boolean isNumeric(String input) {
+       // Regular expression that matches strings containing only digits (0-9)
+       String regex = "^[0-9]+$";
+       return input.matches(regex);
+}
+ 
+public static boolean isValidDateFormat(String date) {
+    // Define a regular expression for dd/mm/yyyy format
+    String regex = "\\d{2}/\\d{2}/\\d{4}";
+    return date.matches(regex);
+}
+
+public static boolean isValidDate(String date) {
+    // Specify the date format
+    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    try {
+        // Parse the input date
+        LocalDate.parse(date, formatter);
+        return true;
+    } catch (DateTimeParseException e) {
+        return false;
+    }
+}
+public static boolean isAlphabetic(String input) {
+    // Regular expression that matches strings containing only alphabets (both lowercase and uppercase)
+    String regex = "^[a-zA-Z]+$";
+    return input.matches(regex);
+}
     private void criminaldataActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_criminaldataActionPerformed
          Crimirecord.setVisible(false);
         CriminalData.setVisible(true);
@@ -2024,6 +2060,48 @@ public void deleteRecordByCNIC(Connection connection, String cnic) throws SQLExc
         String jail = (String) Jail.getSelectedItem();
         String StartDate = startingdate.getText();
         String EndingDate = endingdate.getText();
+        if (!isNumeric(cnic)) {
+                JOptionPane.showMessageDialog(null, "CNIC should only be in numbers.");
+        }
+        if (!isAlphabetic(name)) {
+                JOptionPane.showMessageDialog(null, "NAME should only contains alphabets.");
+        }
+        if (StartDate == null||EndingDate == null || dob == null) {
+            // User canceled input dialog
+            JOptionPane.showMessageDialog(null, "Operation canceled.", "Information", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+
+        if (isValidDateFormat(dob)) {
+            if (isValidDate(dob)) {
+                JOptionPane.showMessageDialog(null, "Valid date: " + dob, "Information", JOptionPane.INFORMATION_MESSAGE);
+            } else {
+                JOptionPane.showMessageDialog(null, "Invalid date: " + dob, "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        } else {
+            JOptionPane.showMessageDialog(null, "Invalid date format. Please use dd/mm/yyyy.", "Error", JOptionPane.ERROR_MESSAGE);
+        }
+        
+        if (isValidDateFormat(EndingDate)) {
+            if (isValidDate(EndingDate)) {
+                JOptionPane.showMessageDialog(null, "Valid date: " + EndingDate, "Information", JOptionPane.INFORMATION_MESSAGE);
+            } else {
+                JOptionPane.showMessageDialog(null, "Invalid date: " + EndingDate, "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        } else {
+            JOptionPane.showMessageDialog(null, "Invalid date format. Please use dd/mm/yyyy.", "Error", JOptionPane.ERROR_MESSAGE);
+        }
+        
+        if (isValidDateFormat(StartDate)) {
+            if (isValidDate(StartDate)) {
+                JOptionPane.showMessageDialog(null, "Valid date: " + StartDate, "Information", JOptionPane.INFORMATION_MESSAGE);
+            } else {
+                JOptionPane.showMessageDialog(null, "Invalid date: " + StartDate, "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        } else {
+            JOptionPane.showMessageDialog(null, "Invalid date format. Please use dd/mm/yyyy.", "Error", JOptionPane.ERROR_MESSAGE);
+        }
+        
         if(name.equals("") || dob.equals("") || address.equals("") || cnic.equals("")){
             JOptionPane.showMessageDialog(this, "Please Fill all Fields");
             return;
@@ -2221,8 +2299,7 @@ private void displaySavedData(Connection conn, String cnic) {
     }//GEN-LAST:event_chargesAddButtonActionPerformed
 
     private void chargesAddNewButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chargesAddNewButtonActionPerformed
-        
-        if(OffenseField.getSelectedItem().equals("") || OffenseDateField.getText().equals("") || OffenseLocationField.getText().equals("") || PenaltyField.getText().equals("")){
+            if(OffenseField.getSelectedItem().equals("") || OffenseDateField.getText().equals("") || OffenseLocationField.getText().equals("") || PenaltyField.getText().equals("")){
             JOptionPane.showMessageDialog(this, "Fill all the input Fields");
             return;
         }
@@ -2230,6 +2307,23 @@ private void displaySavedData(Connection conn, String cnic) {
         addCriminal.charge[addI].OffenseDate = OffenseDateField.getText();
         addCriminal.charge[addI].OffenseLocation = OffenseLocationField.getText();
         addCriminal.charge[addI].penalty = PenaltyField.getText();
+        if (addCriminal.charge[addI].OffenseDate == null) {
+            // User canceled input dialog
+            JOptionPane.showMessageDialog(null, "Operation canceled.", "Information", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+        if (!isAlphabetic(addCriminal.charge[addI].OffenseLocation)||!isAlphabetic(addCriminal.charge[addI].penalty = PenaltyField.getText())) {
+                JOptionPane.showMessageDialog(null, "The input string contains characters other than alphabets.");
+        } 
+        if (isValidDateFormat(addCriminal.charge[addI].OffenseDate)) {
+            if (isValidDate(addCriminal.charge[addI].OffenseDate)) {
+                JOptionPane.showMessageDialog(null, "Valid date: " + addCriminal.charge[addI].OffenseDate, "Information", JOptionPane.INFORMATION_MESSAGE);
+            } else {
+                JOptionPane.showMessageDialog(null, "Invalid date: " + addCriminal.charge[addI].OffenseDate, "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        } else {
+            JOptionPane.showMessageDialog(null, "Invalid date format. Please use dd/mm/yyyy.", "Error", JOptionPane.ERROR_MESSAGE);
+        }
         addCriminal.setNoc(addI + 1);
         addI++;
         chargesFrame.setVisible(false);
