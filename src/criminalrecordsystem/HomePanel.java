@@ -1,4 +1,4 @@
-// Hel;o Friends Chayee Pee lo
+
 package criminalrecordsystem;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -79,10 +79,12 @@ public class HomePanel extends javax.swing.JFrame {
     CriminalData.setVisible(false);
     CriminalDataPanel.setVisible(false);
     chargesFrame.setVisible(false);
+ 
     crimestats.setVisible(false);
     VisitorRecord.setVisible(false);
     serverNotificationScroll.setVisible(false);
     settingPanel.setVisible(false);
+    displayvisitor.setVisible(false);
     // Start the server
     startServer(true);
         
@@ -292,6 +294,11 @@ public class HomePanel extends javax.swing.JFrame {
         jButton1 = new javax.swing.JButton();
         jToggleButton4 = new javax.swing.JToggleButton();
         jLabel56 = new javax.swing.JLabel();
+        VisitorData = new javax.swing.JPanel();
+        displayV = new javax.swing.JScrollPane();
+        datavisitors = new javax.swing.JPanel();
+        jToggleButton7 = new javax.swing.JToggleButton();
+        jLabel87 = new javax.swing.JLabel();
         crimestats = new javax.swing.JPanel();
         crime1 = new javax.swing.JButton();
         crime2 = new javax.swing.JButton();
@@ -321,6 +328,7 @@ public class HomePanel extends javax.swing.JFrame {
         crimestat = new javax.swing.JButton();
         criminaldata = new javax.swing.JButton();
         setting = new javax.swing.JButton();
+        displayvisitor = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
         BGimage = new javax.swing.JLabel();
 
@@ -1411,6 +1419,39 @@ public class HomePanel extends javax.swing.JFrame {
 
         getContentPane().add(VisitorRecord, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 960, 540));
 
+        VisitorData.setBackground(new java.awt.Color(24, 41, 42));
+        VisitorData.setMaximumSize(new java.awt.Dimension(960, 540));
+        VisitorData.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        displayV.setBackground(new java.awt.Color(22, 41, 42));
+        displayV.setForeground(new java.awt.Color(170, 171, 171));
+
+        datavisitors.setBackground(new java.awt.Color(22, 41, 42));
+        datavisitors.setMaximumSize(new java.awt.Dimension(960, 540));
+        datavisitors.setMinimumSize(new java.awt.Dimension(960, 540));
+        datavisitors.setPreferredSize(new java.awt.Dimension(960, 540));
+        datavisitors.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        displayV.setViewportView(datavisitors);
+
+        VisitorData.add(displayV, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 150, 960, 390));
+
+        jToggleButton7.setBackground(new java.awt.Color(22, 41, 42));
+        jToggleButton7.setForeground(new java.awt.Color(170, 171, 171));
+        jToggleButton7.setText("Back");
+        jToggleButton7.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jToggleButton7ActionPerformed(evt);
+            }
+        });
+        VisitorData.add(jToggleButton7, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 70, 20));
+
+        jLabel87.setBackground(new java.awt.Color(22, 41, 42));
+        jLabel87.setForeground(new java.awt.Color(22, 41, 42));
+        jLabel87.setIcon(new javax.swing.ImageIcon(getClass().getResource("/IMAGES/VISITOR-DETAIL.png"))); // NOI18N
+        VisitorData.add(jLabel87, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 960, 540));
+
+        getContentPane().add(VisitorData, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 960, 540));
+
         crimestats.setFocusTraversalPolicyProvider(true);
         crimestats.setMaximumSize(new java.awt.Dimension(960, 540));
         crimestats.setMinimumSize(new java.awt.Dimension(960, 540));
@@ -1604,7 +1645,7 @@ public class HomePanel extends javax.swing.JFrame {
                 criminalrecActionPerformed(evt);
             }
         });
-        Menu.add(criminalrec, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 440, 160, 30));
+        Menu.add(criminalrec, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 440, 130, 30));
 
         visitor.setBackground(new java.awt.Color(22, 41, 42));
         visitor.setFont(new java.awt.Font("SimSun", 1, 14)); // NOI18N
@@ -1616,7 +1657,7 @@ public class HomePanel extends javax.swing.JFrame {
                 visitorActionPerformed(evt);
             }
         });
-        Menu.add(visitor, new org.netbeans.lib.awtextra.AbsoluteConstraints(580, 440, 160, 30));
+        Menu.add(visitor, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 440, 130, 30));
 
         crimestat.setBackground(new java.awt.Color(22, 41, 42));
         crimestat.setFont(new java.awt.Font("SimSun", 1, 14)); // NOI18N
@@ -1628,7 +1669,7 @@ public class HomePanel extends javax.swing.JFrame {
                 crimestatActionPerformed(evt);
             }
         });
-        Menu.add(crimestat, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 440, 160, 30));
+        Menu.add(crimestat, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 440, 130, 30));
 
         criminaldata.setBackground(new java.awt.Color(22, 41, 42));
         criminaldata.setFont(new java.awt.Font("SimSun", 1, 14)); // NOI18N
@@ -1640,7 +1681,7 @@ public class HomePanel extends javax.swing.JFrame {
                 criminaldataActionPerformed(evt);
             }
         });
-        Menu.add(criminaldata, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 440, 160, 30));
+        Menu.add(criminaldata, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 440, 130, 30));
 
         setting.setBackground(new java.awt.Color(22, 41, 42));
         setting.setFont(new java.awt.Font("SimSun", 1, 14)); // NOI18N
@@ -1652,7 +1693,19 @@ public class HomePanel extends javax.swing.JFrame {
                 settingActionPerformed(evt);
             }
         });
-        Menu.add(setting, new org.netbeans.lib.awtextra.AbsoluteConstraints(770, 440, 160, 30));
+        Menu.add(setting, new org.netbeans.lib.awtextra.AbsoluteConstraints(780, 440, 130, 30));
+
+        displayvisitor.setBackground(new java.awt.Color(22, 41, 42));
+        displayvisitor.setFont(new java.awt.Font("SimSun", 1, 14)); // NOI18N
+        displayvisitor.setForeground(new java.awt.Color(170, 171, 171));
+        displayvisitor.setText("Visitor's Data");
+        displayvisitor.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        displayvisitor.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                displayvisitorActionPerformed(evt);
+            }
+        });
+        Menu.add(displayvisitor, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 440, 130, 30));
 
         jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/IMAGES/modern-desktop-background-geometric-blue-design-vector/handcuffs-png-40823.png"))); // NOI18N
         Menu.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 110, 470, 290));
@@ -1882,6 +1935,7 @@ public static boolean isAlphabetic(String input) {
         CriminalDataScrollPanel.setVisible(true);
          Menu.setVisible(false);
         chargesFrame.setVisible(false);
+       
             String name = searchNameField.getText(); // Assuming cnicField is a JTextField for CNIC input
 
         Connection conn = null;
@@ -1914,12 +1968,14 @@ public static boolean isAlphabetic(String input) {
         crimestats.setVisible(false);
         settingPanel.setVisible(true);
         Menu.setVisible(false);
+      
         changePasswordPanel.setVisible(false);
     }//GEN-LAST:event_settingActionPerformed
 
     private void visitorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_visitorActionPerformed
       Menu.setVisible(false);
         VisitorRecord.setVisible(true);
+         displayvisitor.setVisible(false);
     }//GEN-LAST:event_visitorActionPerformed
 
     private void criminalrecActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_criminalrecActionPerformed
@@ -1930,6 +1986,7 @@ public static boolean isAlphabetic(String input) {
       DeletePanel.setVisible(false);
         Crimirecord.setVisible(true);
         crimestats.setVisible(false);
+         displayvisitor.setVisible(false);
     }//GEN-LAST:event_criminalrecActionPerformed
 
     private void searchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchActionPerformed
@@ -1941,7 +1998,9 @@ public static boolean isAlphabetic(String input) {
     }//GEN-LAST:event_searchActionPerformed
 
     private void crimestatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_crimestatActionPerformed
-        Menu.setVisible(false);
+
+ displayvisitor.setVisible(false);
+ Menu.setVisible(false);
         crimestats.setVisible(true);
          burglary.setVisible(false);
        hurt.setVisible(false);
@@ -3190,6 +3249,122 @@ String editCnic;
     private void PenaltyActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PenaltyActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_PenaltyActionPerformed
+
+    private void displayvisitorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_displayvisitorActionPerformed
+         displayvisitor.setVisible(true);
+    displayV.setVisible(true);
+    Crimirecord.setVisible(false);
+    CriminalData.setVisible(true);
+    crimestats.setVisible(false);
+    CriminalDataPanel.setVisible(false);
+    CriminalDataScrollPanel.setVisible(false);
+    Menu.setVisible(false);
+    chargesFrame.setVisible(false);
+
+    String visitorName = searchNameField.getText(); // Assuming searchNameField is a JTextField for visitor name input
+
+    if (visitorName == null || visitorName.trim().isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Please enter a visitor name", "Input Error", JOptionPane.ERROR_MESSAGE);
+        return;
+    }
+
+    Connection conn = null;
+    try {
+        // Establish database connection
+        String url = "jdbc:mysql://localhost:3306/mysql";
+        String user = "root";
+        String password = "1234";
+        conn = DriverManager.getConnection(url, user, password);
+        
+        // Define the query to select all records from the visitors table
+        String query = "SELECT * FROM visitors WHERE visitorname = ?";
+        
+        // Prepare the statement
+        PreparedStatement pstmt = conn.prepareStatement(query);
+        pstmt.setString(1, visitorName);
+        
+        // Execute the query and get the result set
+        ResultSet rs = pstmt.executeQuery();
+        
+        // Call displayVisitorData method to display the data in the appropriate panel
+        displayVisitorData(conn, rs, datavisitors); // Assuming displayV is the panel where the data should be displayed
+
+    } catch (SQLException e) {
+        JOptionPane.showMessageDialog(this, "Error connecting to database: " + e.getMessage(), "Database Error", JOptionPane.ERROR_MESSAGE);
+    } finally {
+        // Close the database connection
+        if (conn != null) {
+            try {
+                conn.close();
+            } catch (SQLException e) {
+                System.err.println("Error closing connection: " + e.getMessage());
+            }
+        }
+    }
+    }//GEN-LAST:event_displayvisitorActionPerformed
+private void displayVisitorData(Connection conn, ResultSet rs, JPanel panel) {
+    try {
+        panel.removeAll();
+        panel.setLayout(null); 
+        int yPosition = 20; 
+        int lineHeight = 25; 
+        
+        // Add headers for the visitor data
+        addLabelToPanel(panel, "Visitor Name", 10, yPosition, 150, 25);
+        addLabelToPanel(panel, "Visitor No", 160, yPosition, 150, 25);
+        addLabelToPanel(panel, "Visitor CNIC", 320, yPosition, 150, 25);
+        addLabelToPanel(panel, "Time Allowed", 480, yPosition, 150, 25);
+        addLabelToPanel(panel, "Visiting Place", 640, yPosition, 150, 25);
+        addLabelToPanel(panel, "Criminal Name", 800, yPosition, 150, 25);
+        addLabelToPanel(panel, "Criminal CNIC", 960, yPosition, 150, 25);
+        yPosition += lineHeight;
+        
+        while (rs.next()) {
+            String visitorName = rs.getString("visitorname");
+            String visitorNo = rs.getString("visitorno");
+            String visitorCnic = rs.getString("visitorcnic");
+            String timeAllowed = rs.getString("timeallowed");
+            String visitingPlace = rs.getString("visitingplace");
+            String criminalName = rs.getString("criminalName");
+            String criminalCnic = rs.getString("criminalCnic");
+            
+            if (visitorName == null) visitorName = "N/A";
+            if (visitorNo == null) visitorNo = "N/A";
+            if (visitorCnic == null) visitorCnic = "N/A";
+            if (timeAllowed == null) timeAllowed = "N/A";
+            if (visitingPlace == null) visitingPlace = "N/A";
+            if (criminalName == null) criminalName = "N/A";
+            if (criminalCnic == null) criminalCnic = "N/A";
+            
+            // Create labels for each piece of data and add them to the panel
+            addLabelToPanel(panel, visitorName, 10, yPosition, 150, 25);
+            addLabelToPanel(panel, visitorNo, 160, yPosition, 150, 25);
+            addLabelToPanel(panel, visitorCnic, 320, yPosition, 150, 25);
+            addLabelToPanel(panel, timeAllowed, 480, yPosition, 150, 25);
+            addLabelToPanel(panel, visitingPlace, 640, yPosition, 150, 25);
+            addLabelToPanel(panel, criminalName, 800, yPosition, 150, 25);
+            addLabelToPanel(panel, criminalCnic, 960, yPosition, 150, 25);
+            
+            yPosition += lineHeight; // Move to the next row
+        }
+        
+        // Revalidate and repaint the panel to reflect changes
+        panel.revalidate();
+        panel.repaint();
+        
+        // Close ResultSet
+        rs.close();
+    } catch (SQLException e) {
+        System.err.println("Error fetching data: " + e.getMessage());
+    }
+}
+
+
+
+
+    private void jToggleButton7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton7ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jToggleButton7ActionPerformed
 private boolean checkCNICExists(Connection conn, String cnic) throws SQLException {
     String query = "SELECT COUNT(*) FROM criminal WHERE cnic = ?";
     try (PreparedStatement pstmt = conn.prepareStatement(query)) {
@@ -3266,6 +3441,7 @@ private boolean checkCNICExists(Connection conn, String cnic) throws SQLExceptio
     private javax.swing.JButton Save;
     private javax.swing.JTabbedPane SearchTab;
     private javax.swing.JTextField Vcnic;
+    private javax.swing.JPanel VisitorData;
     private javax.swing.JPanel VisitorRecord;
     private javax.swing.JTextField Vname;
     private javax.swing.JTextField Vnum;
@@ -3304,10 +3480,13 @@ private boolean checkCNICExists(Connection conn, String cnic) throws SQLExceptio
     private javax.swing.JPanel crimestats;
     private javax.swing.JButton criminaldata;
     private javax.swing.JButton criminalrec;
+    private javax.swing.JPanel datavisitors;
     private javax.swing.JTextField datefield;
     private javax.swing.JButton delete;
     private javax.swing.JButton deleteRecordButton;
     private javax.swing.JTextField deleteRecordField;
+    private javax.swing.JScrollPane displayV;
+    private javax.swing.JButton displayvisitor;
     private javax.swing.JLabel edate;
     private javax.swing.JButton edit;
     private javax.swing.JTextField editCnicField;
@@ -3411,6 +3590,7 @@ private boolean checkCNICExists(Connection conn, String cnic) throws SQLExceptio
     private javax.swing.JLabel jLabel77;
     private javax.swing.JLabel jLabel78;
     private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel87;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
@@ -3424,6 +3604,7 @@ private boolean checkCNICExists(Connection conn, String cnic) throws SQLExceptio
     private javax.swing.JToggleButton jToggleButton4;
     private javax.swing.JToggleButton jToggleButton5;
     private javax.swing.JToggleButton jToggleButton6;
+    private javax.swing.JToggleButton jToggleButton7;
     private javax.swing.JLabel kidnapping;
     private javax.swing.JPanel l1;
     private javax.swing.JPanel l2;
