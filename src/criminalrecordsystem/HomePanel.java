@@ -1929,7 +1929,7 @@ public static boolean isValidDate(String date) {
 }
 public static boolean isAlphabetic(String input) {
     // Regular expression that matches strings containing only alphabets (both lowercase and uppercase)
-    String regex = "^[a-zA-Z ]+$";
+    String regex = "^[a-zA-Z ]*$";
     return input.matches(regex);
 }
     private void criminaldataActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_criminaldataActionPerformed
