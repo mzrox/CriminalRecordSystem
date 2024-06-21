@@ -1923,7 +1923,7 @@ public static boolean isValidDate(String date) {
 }
 public static boolean isAlphabetic(String input) {
     // Regular expression that matches strings containing only alphabets (both lowercase and uppercase)
-    String regex = "^[a-zA-Z ]+ ";
+    String regex = "^[a-zA-Z ]+$";
     return input.matches(regex);
 }
     private void criminaldataActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_criminaldataActionPerformed
@@ -2120,9 +2120,11 @@ public void deleteRecordByCNIC(Connection connection, String cnic) throws SQLExc
         String EndingDate = endingdate.getText();
         if (!isNumeric(cnic)) {
                 JOptionPane.showMessageDialog(null, "CNIC should only be in numbers.");
+                return;
         }
         if (!isAlphabetic(name)) {
                 JOptionPane.showMessageDialog(null, "NAME should only contains alphabets.");
+                return;
         }
         if (StartDate == null||EndingDate == null || dob == null) {
             // User canceled input dialog
@@ -2383,6 +2385,7 @@ private void displaySavedData(Connection conn, String cnic) {
         }
         if (!isAlphabetic(addCriminal.charge[addI].OffenseLocation)||!isAlphabetic(addCriminal.charge[addI].penalty = PenaltyField.getText())) {
                 JOptionPane.showMessageDialog(null, "The input string contains characters other than alphabets.");
+                return;
         } 
         if (isValidDateFormat(addCriminal.charge[addI].OffenseDate)) {
             if (isValidDate(addCriminal.charge[addI].OffenseDate)) {
@@ -2853,7 +2856,11 @@ boolean b = false;
 String editCnic;
     private void jToggleButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton5ActionPerformed
     
-        editCnic = editCnicField.getText();
+    editCnic = editCnicField.getText();
+    if(!isNumeric(editCnic)){
+        JOptionPane.showMessageDialog(null, "CNIC Should be in Number only.");
+            return;
+    }
     Connection conn = null;
     try { 
         String url = "jdbc:mysql://localhost:3306/mysql";
@@ -2866,6 +2873,7 @@ String editCnic;
             editEnterCnic.setVisible(false);
         } else {
             JOptionPane.showMessageDialog(null, "No such CNIC found", "Error", JOptionPane.ERROR_MESSAGE);
+            return;
         }
     } catch (SQLException ex) {
         Logger.getLogger(HomePanel.class.getName()).log(Level.SEVERE, null, ex);
