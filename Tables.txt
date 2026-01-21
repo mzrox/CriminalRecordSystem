@@ -11,8 +11,3 @@ create table charges(
  Ccnic varchar(100),
  offense varchar(200),
  offenseDate varchar(100),
- offenseLocation varchar(200),
- penalty varchar(200),
- foreign key (Ccnic) references criminal (cnic),
- primary key (Ccnic, offense)
-);
