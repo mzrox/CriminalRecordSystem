@@ -923,14 +923,7 @@ public class HomePanel extends javax.swing.JFrame {
         });
         jPanel2.add(jButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 60, -1, -1));
 
-        jLabel23.setFont(new java.awt.Font("SimSun", 1, 24)); // NOI18N
-        jLabel23.setForeground(new java.awt.Color(170, 171, 171));
-        jLabel23.setText("Search Record");
-        jPanel2.add(jLabel23, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 10, -1, -1));
-
-        NameSearchScrollPanel.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_ALWAYS);
-        NameSearchScrollPanel.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
-
+   
         NameSearchPanel.setBackground(new java.awt.Color(22, 41, 42));
         NameSearchPanel.setForeground(new java.awt.Color(170, 171, 171));
         NameSearchPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
