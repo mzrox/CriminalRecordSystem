@@ -10,14 +10,7 @@ public class Criminal {
     private int noOfCharges;
     public Charges[] charge = new Charges[100];
     public void setCriminal(){
-        
-    }
-    Criminal(){
-        for(int i=0; i<20;i++){
-          this.charge[i] = new Criminal.Charges();        
-        }
-    }
-    public void setNoc(int noc){
+
         this.noOfCharges = noc;
     }
     public String getName(){
